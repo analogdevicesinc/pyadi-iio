@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE context [
+<!ELEMENT context (device | context-attribute)*>
+<!ELEMENT context-attribute EMPTY>
+<!ELEMENT device (channel | attribute | debug-attribute | buffer-attribute)*>
+<!ELEMENT channel (scan-element? , attribute*)>
+<!ELEMENT attribute EMPTY>
+<!ELEMENT scan-element EMPTY>
+<!ELEMENT debug-attribute EMPTY>
+<!ELEMENT buffer-attribute EMPTY>
+<!ATTLIST context name CDATA #REQUIRED>
+<!ATTLIST context description CDATA #IMPLIED>
+<!ATTLIST context-attribute name CDATA #REQUIRED>
+<!ATTLIST context-attribute value CDATA #REQUIRED>
+<!ATTLIST device id CDATA #REQUIRED>
+<!ATTLIST device name CDATA #IMPLIED>
+<!ATTLIST channel id CDATA #REQUIRED>
+<!ATTLIST channel type (input | output) #REQUIRED>
+<!ATTLIST channel name CDATA #IMPLIED>
+<!ATTLIST channel label CDATA #IMPLIED>
+<!ATTLIST scan-element index CDATA #REQUIRED>
+<!ATTLIST scan-element format CDATA #REQUIRED>
+<!ATTLIST scan-element scale CDATA #IMPLIED>
+<!ATTLIST attribute name CDATA #REQUIRED>
+<!ATTLIST attribute filename CDATA #IMPLIED>
+<!ATTLIST attribute value CDATA #IMPLIED>
+<!ATTLIST debug-attribute name CDATA #REQUIRED>
+<!ATTLIST debug-attribute value CDATA #IMPLIED>
+<!ATTLIST buffer-attribute name CDATA #REQUIRED>
+<!ATTLIST buffer-attribute value CDATA #IMPLIED>
+]>
+<context name="network">
+  <device id="iio:device0" name="ad9910">
+    <channel id="altcurrent120" label="parallel_amplitude" type="output">
+      <scan-element index="0" format="le:u14/16&gt;&gt;2" scale="0.001225"/>
+      <attribute name="sampling_frequency" filename="out_altcurrent120_sampling_frequency" value="250000000.000000"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="phase120" label="parallel_phase" type="output">
+      <scan-element index="1" format="le:U16/16&gt;&gt;0" scale="0.000096"/>
+      <attribute name="sampling_frequency" filename="out_phase120_sampling_frequency" value="250000000.000000"/>
+      <attribute name="scale" filename="out_phase120_scale" value="0.000095873"/>
+    </channel>
+    <channel id="frequency120" label="parallel_frequency" type="output">
+      <scan-element index="2" format="le:U16/16&gt;&gt;0" scale="0.232831"/>
+      <attribute name="offset" filename="out_frequency120_offset" value="0.000000"/>
+      <attribute name="sampling_frequency" filename="out_frequency120_sampling_frequency" value="250000000.000000"/>
+      <attribute name="scale" filename="out_frequency120_scale" value="0.232830644"/>
+    </channel>
+    <channel id="altcurrent121" label="parallel_polar_amplitude" type="output">
+      <scan-element index="3" format="le:U8/8&gt;&gt;0" scale="0.078398"/>
+      <attribute name="offset" filename="out_altcurrent121_offset" value="0.000000"/>
+      <attribute name="sampling_frequency" filename="out_altcurrent121_sampling_frequency" value="250000000.000000"/>
+      <attribute name="scale" filename="out_altcurrent121_scale" value="0.078398437"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.078398437"/>
+    </channel>
+    <channel id="phase121" label="parallel_polar_phase" type="output">
+      <scan-element index="4" format="le:U8/8&gt;&gt;0" scale="0.024544"/>
+      <attribute name="offset" filename="out_phase121_offset" value="0.000000"/>
+      <attribute name="sampling_frequency" filename="out_phase121_sampling_frequency" value="250000000.000000"/>
+      <attribute name="scale" filename="out_phase121_scale" value="0.024543692"/>
+    </channel>
+    <channel id="altcurrent116" label="profile6" type="output">
+      <attribute name="en" filename="out_altcurrent116_en" value="0"/>
+      <attribute name="frequency" filename="out_altcurrent116_frequency" value="0.000000"/>
+      <attribute name="phase" filename="out_altcurrent116_phase" value="0.000000"/>
+      <attribute name="raw" filename="out_altcurrent116_raw" value="16383"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="frequency130" label="drg_frequency" type="output">
+      <attribute name="en" filename="out_frequency130_en" value="0"/>
+      <attribute name="scale" filename="out_frequency130_scale" value="0.232830643654"/>
+    </channel>
+    <channel id="frequency132" label="drg_falling_frequency" type="output">
+      <attribute name="dwell_en" filename="out_frequency132_dwell_en" value="1"/>
+      <attribute name="integration_time" filename="out_frequency132_integration_time" value="0.000100000"/>
+      <attribute name="raw" filename="out_frequency132_raw" value="319438193"/>
+      <attribute name="raw_roc" filename="out_frequency132_raw_roc" value="805250000000"/>
+      <attribute name="sampling_frequency" filename="out_frequency132_sampling_frequency" value="250000000.000000"/>
+    </channel>
+    <channel id="altcurrent110" label="profile0" type="output">
+      <attribute name="en" filename="out_altcurrent110_en" value="1"/>
+      <attribute name="frequency" filename="out_altcurrent110_frequency" value="79062500.037252"/>
+      <attribute name="phase" filename="out_altcurrent110_phase" value="0.000000"/>
+      <attribute name="raw" filename="out_altcurrent110_raw" value="16383"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="altcurrent113" label="profile3" type="output">
+      <attribute name="en" filename="out_altcurrent113_en" value="0"/>
+      <attribute name="frequency" filename="out_altcurrent113_frequency" value="0.000000"/>
+      <attribute name="phase" filename="out_altcurrent113_phase" value="0.000000"/>
+      <attribute name="raw" filename="out_altcurrent113_raw" value="16383"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="phase131" label="drg_rising_phase" type="output">
+      <attribute name="dwell_en" filename="out_phase131_dwell_en" value="1"/>
+      <attribute name="integration_time" filename="out_phase131_integration_time" value="0.000100000"/>
+      <attribute name="raw" filename="out_phase131_raw" value="359703511"/>
+      <attribute name="raw_roc" filename="out_phase131_raw_roc" value="805250000000"/>
+      <attribute name="sampling_frequency" filename="out_phase131_sampling_frequency" value="250000000.000000"/>
+    </channel>
+    <channel id="altcurrent132" label="drg_falling_amplitude" type="output">
+      <attribute name="dwell_en" filename="out_altcurrent132_dwell_en" value="1"/>
+      <attribute name="integration_time" filename="out_altcurrent132_integration_time" value="0.000100000"/>
+      <attribute name="raw" filename="out_altcurrent132_raw" value="319438193"/>
+      <attribute name="raw_roc" filename="out_altcurrent132_raw_roc" value="805250000000"/>
+      <attribute name="sampling_frequency" filename="out_altcurrent132_sampling_frequency" value="250000000.000000"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="altcurrent150" label="osk" type="output">
+      <attribute name="en" filename="out_altcurrent150_en" value="0"/>
+      <attribute name="raw" filename="out_altcurrent150_raw" value="0"/>
+      <attribute name="raw_roc" filename="out_altcurrent150_raw_roc" value="0"/>
+      <attribute name="raw_roc_available" filename="out_altcurrent150_raw_roc_available" value="0 250000000 500000000 1000000000 2000000000 4095750000000"/>
+      <attribute name="sampling_frequency" filename="out_altcurrent150_sampling_frequency" value="250000000.000000"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="altcurrent131" label="drg_rising_amplitude" type="output">
+      <attribute name="dwell_en" filename="out_altcurrent131_dwell_en" value="1"/>
+      <attribute name="integration_time" filename="out_altcurrent131_integration_time" value="0.000100000"/>
+      <attribute name="raw" filename="out_altcurrent131_raw" value="359703511"/>
+      <attribute name="raw_roc" filename="out_altcurrent131_raw_roc" value="805250000000"/>
+      <attribute name="sampling_frequency" filename="out_altcurrent131_sampling_frequency" value="250000000.000000"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="phase130" label="drg_phase" type="output">
+      <attribute name="en" filename="out_phase130_en" value="0"/>
+      <attribute name="scale" filename="out_phase130_scale" value="0.000000001463"/>
+    </channel>
+    <channel id="frequency131" label="drg_rising_frequency" type="output">
+      <attribute name="dwell_en" filename="out_frequency131_dwell_en" value="1"/>
+      <attribute name="integration_time" filename="out_frequency131_integration_time" value="0.000100000"/>
+      <attribute name="raw" filename="out_frequency131_raw" value="359703511"/>
+      <attribute name="raw_roc" filename="out_frequency131_raw_roc" value="805250000000"/>
+      <attribute name="sampling_frequency" filename="out_frequency131_sampling_frequency" value="250000000.000000"/>
+    </channel>
+    <channel id="altcurrent117" label="profile7" type="output">
+      <attribute name="en" filename="out_altcurrent117_en" value="0"/>
+      <attribute name="frequency" filename="out_altcurrent117_frequency" value="0.000000"/>
+      <attribute name="phase" filename="out_altcurrent117_phase" value="0.000000"/>
+      <attribute name="raw" filename="out_altcurrent117_raw" value="16383"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="altcurrent130" label="drg_amplitude" type="output">
+      <attribute name="en" filename="out_altcurrent130_en" value="0"/>
+      <attribute name="scale" filename="out_altcurrent130_scale" value="0.000000004673"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.000000004673"/>
+    </channel>
+    <channel id="altcurrent100" label="phy" type="output">
+      <attribute name="powerdown" filename="out_altcurrent100_powerdown" value="0"/>
+      <attribute name="sampling_frequency" filename="out_altcurrent100_sampling_frequency" value="1000000000"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="altcurrent112" label="profile2" type="output">
+      <attribute name="en" filename="out_altcurrent112_en" value="0"/>
+      <attribute name="frequency" filename="out_altcurrent112_frequency" value="0.000000"/>
+      <attribute name="phase" filename="out_altcurrent112_phase" value="0.000000"/>
+      <attribute name="raw" filename="out_altcurrent112_raw" value="16383"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="altcurrent111" label="profile1" type="output">
+      <attribute name="en" filename="out_altcurrent111_en" value="0"/>
+      <attribute name="frequency" filename="out_altcurrent111_frequency" value="0.000000"/>
+      <attribute name="phase" filename="out_altcurrent111_phase" value="0.000000"/>
+      <attribute name="raw" filename="out_altcurrent111_raw" value="16383"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="altcurrent114" label="profile4" type="output">
+      <attribute name="en" filename="out_altcurrent114_en" value="0"/>
+      <attribute name="frequency" filename="out_altcurrent114_frequency" value="0.000000"/>
+      <attribute name="phase" filename="out_altcurrent114_phase" value="0.000000"/>
+      <attribute name="raw" filename="out_altcurrent114_raw" value="16383"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="phase132" label="drg_falling_phase" type="output">
+      <attribute name="dwell_en" filename="out_phase132_dwell_en" value="1"/>
+      <attribute name="integration_time" filename="out_phase132_integration_time" value="0.000100000"/>
+      <attribute name="raw" filename="out_phase132_raw" value="319438193"/>
+      <attribute name="raw_roc" filename="out_phase132_raw_roc" value="805250000000"/>
+      <attribute name="sampling_frequency" filename="out_phase132_sampling_frequency" value="250000000.000000"/>
+    </channel>
+    <channel id="altcurrent115" label="profile5" type="output">
+      <attribute name="en" filename="out_altcurrent115_en" value="0"/>
+      <attribute name="frequency" filename="out_altcurrent115_frequency" value="0.000000"/>
+      <attribute name="phase" filename="out_altcurrent115_phase" value="0.000000"/>
+      <attribute name="raw" filename="out_altcurrent115_raw" value="16383"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <channel id="altcurrent140" label="ram" type="output">
+      <attribute name="en" filename="out_altcurrent140_en" value="0"/>
+      <attribute name="frequency" filename="out_altcurrent140_frequency" value="0.000000"/>
+      <attribute name="phase" filename="out_altcurrent140_phase" value="0.000000"/>
+      <attribute name="sampling_frequency" filename="out_altcurrent140_sampling_frequency" value="10000000.000000"/>
+      <attribute name="scale" filename="out_altcurrent_scale" value="0.001224975"/>
+    </channel>
+    <attribute name="waiting_for_supplier" value="0"/>
+    <buffer-attribute name="data_available" value="0"/>
+    <buffer-attribute name="direction" value="out"/>
+    <buffer-attribute name="length_align_bytes" value="8"/>
+    <debug-attribute name="amplitude_source" value="profile0"/>
+    <debug-attribute name="phase_source" value="profile0"/>
+    <debug-attribute name="frequency_source" value="profile0"/>
+    <debug-attribute name="direct_reg_access" value="0x2"/>
+  </device>
+</context>
