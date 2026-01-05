@@ -161,6 +161,14 @@ ad9172:
       - filename: ad9172.xml
       - data_devices:
           - iio:device2
+ad9910:
+  - ad9910
+  - pyadi_iio_class_support:
+      - ad9910
+  - emulate:
+      - filename: ad9910.xml
+      - data_devices:
+          - iio:device0
 adf41513:
   - adf41513
   - pyadi_iio_class_support:
