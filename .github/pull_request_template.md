@@ -47,6 +47,8 @@ Skip this section if the PR does not add a new device class. New hardware classe
 
 Maintainers do not review PRs until all required CI checks are green. Do not request review until CI has completed successfully; if a check cannot run, explain why and resolve it before requesting review.
 
+Codacy docstring checks follow the Google convention configured in `.prospector.yaml`: put the summary on the first line of the docstring and use `Args:` sections without dashed underlines.
+
 # Checklist
 
 - [ ] `invoke precommit` passes locally
