@@ -34,13 +34,18 @@ State explicitly whether this was tested against **real hardware**, an **emulate
 
 # New device class interfaces
 
-Skip this section if the PR does not add a new device class.
+Skip this section if the PR does not add a new device class. New hardware classes **must** include emulation-backed tests that run in CI; a class implementation, an emulation XML file, or manual hardware testing alone is not sufficient.
 
 - [ ] Class extends one of the common base classes in `adi.device_base` (`rx_chan_comp`, `tx_chan_comp`, or a `_no_buff` variant). If not, explain why in the description. See the [Device Base Classes](https://analogdevicesinc.github.io/pyadi-iio/dev/device_base.html) developer doc page.
 - [ ] `compatible_parts` lists every part number this class supports
 - [ ] Part numbers added to `supported_parts.md` (verify with `invoke checkparts`)
 - [ ] Emulation context (xml_gen, not iio_genxml) added under `test/emu/` and referenced from a test
-- [ ] Tests added that run against the emulation context in CI
+- [ ] Tests exercise the new class through that emulation context and run in CI
+- [ ] Test commands and their results are recorded above; `not run` is not acceptable for a new device class
+
+# Review readiness
+
+Maintainers do not review PRs until all required CI checks are green. Do not request review until CI has completed successfully; if a check cannot run, explain why and resolve it before requesting review.
 
 # Checklist
 
