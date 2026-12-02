@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta content="Bases: attribute, context_manager" name="description" />
+<meta content="Bases: attribute, device_base" name="description" />
 
     <title>adrf5720 &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
@@ -99,7 +99,7 @@
 <li><a class="reference internal" href="#">adrf5720</a><ul>
 <li><a class="reference internal" href="#adi.adrf5720.adrf5720"><code class="docutils literal notranslate"><span class="pre">adrf5720</span></code></a><ul>
 <li><a class="reference internal" href="#adi.adrf5720.adrf5720.attenuation"><code class="docutils literal notranslate"><span class="pre">adrf5720.attenuation</span></code></a></li>
-<li><a class="reference internal" href="#adi.adrf5720.adrf5720.channel"><code class="docutils literal notranslate"><span class="pre">adrf5720.channel</span></code></a></li>
+<li><a class="reference internal" href="#adi.adrf5720.adrf5720.compatible_parts"><code class="docutils literal notranslate"><span class="pre">adrf5720.compatible_parts</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -218,6 +218,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -323,7 +324,7 @@ Content on this topic
 <dl class="py class">
 <dt class="sig sig-object py" id="adi.adrf5720.adrf5720">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.adrf5720.</span></span><span class="sig-name descname"><span class="pre">adrf5720</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adrf5720.adrf5720" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">context_manager</span></code></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">device_base</span></code></p>
 <p>ADRF5720 Digital Attenuator.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adrf5720.adrf5720.attenuation">
@@ -332,8 +333,8 @@ Content on this topic
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="adi.adrf5720.adrf5720.channel">
-<span class="sig-name descname"><span class="pre">channel</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'voltage0'</span></span><a class="headerlink" href="#adi.adrf5720.adrf5720.channel" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="adi.adrf5720.adrf5720.compatible_parts">
+<span class="sig-name descname"><span class="pre">compatible_parts</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['adrf5702',</span> <span class="pre">'adrf5703',</span> <span class="pre">'adrf5720',</span> <span class="pre">'adrf5730',</span> <span class="pre">'adrf5731']</span></span><a class="headerlink" href="#adi.adrf5720.adrf5720.compatible_parts" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
