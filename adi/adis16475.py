@@ -30,7 +30,7 @@ class adis16475_channel_with_offset(attribute):
 
     @property
     def scale(self):
-        """ADIS165x channel scale(gain)."""
+        """ADIS165x channel scale factor (gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
 
@@ -49,7 +49,7 @@ class adis16475_channel(attribute):
 
     @property
     def scale(self):
-        """ADIS165x channel scale(gain)."""
+        """ADIS165x channel scale factor (gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
 

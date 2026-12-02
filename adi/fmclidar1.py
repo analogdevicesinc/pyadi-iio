@@ -119,7 +119,9 @@ class fmclidar1(ad5627, ad9094, phy):
 
     @channel_sequencer_enable_disable.setter
     def channel_sequencer_enable_disable(self, status):
-        """Enable/disable the channel sequencer. Status = 0 to disable, 1 to enable the
+        """Enable/disable the channel sequencer.
+
+        Status = 0 to disable, 1 to enable the
         sequencer.
         """
         self._set_iio_dev_attr_str("sequencer_en", status, self._ctrl)
@@ -131,8 +133,10 @@ class fmclidar1(ad5627, ad9094, phy):
 
     @channel_sequencer_opmode.setter
     def channel_sequencer_opmode(self, mode):
-        """Set the channel sequencer operation mode. mode = \"auto\" for auto mode and
-        \"manual\" for manual mode.
+        """Set the channel sequencer operation mode.
+
+        mode = "auto" for auto mode and
+        "manual" for manual mode.
         """
         self._set_iio_dev_attr_str("sequencer_mode", mode, self._ctrl)
 
@@ -143,8 +147,10 @@ class fmclidar1(ad5627, ad9094, phy):
 
     @channel_sequencer_order_auto_mode.setter
     def channel_sequencer_order_auto_mode(self, order):
-        """Set the channels order when in auto mode. Order is a string with the four
-        channels separated by spaces (i.e. \"3 2 0 1\").
+        """Set the channels order when in auto mode.
+
+        Order is a string with the four
+        channels separated by spaces (i.e. "3 2 0 1").
         """
         self._set_iio_dev_attr_str("sequencer_auto_cfg", order, self._ctrl)
 
@@ -155,8 +161,10 @@ class fmclidar1(ad5627, ad9094, phy):
 
     @channel_sequencer_order_manual_mode.setter
     def channel_sequencer_order_manual_mode(self, order):
-        """Set the channels order when in manual mode. Order is a string with the four
-        channels separated by spaces (i.e. \"3 2 0 1\").
+        """Set the channels order when in manual mode.
+
+        Order is a string with the four
+        channels separated by spaces (i.e. "3 2 0 1").
         """
         self._set_iio_dev_attr_str("sequencer_manual_chsel", order, self._ctrl)
 

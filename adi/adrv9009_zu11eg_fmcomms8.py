@@ -8,7 +8,7 @@ from adi.adrv9009_zu11eg import adrv9009_zu11eg
 class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
     """ADRV9009-ZU11EG System-On-Module + FMCOMMS8.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of context with ADRV9009-ZU11EG
         jesd_monitor: type=boolean
@@ -118,7 +118,9 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def gain_control_mode_chan0_chip_c(self):
-        """gain_control_mode_chan0_chip_c: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan0_chip_c: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self._get_iio_attr_str(
@@ -131,7 +133,9 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def gain_control_mode_chan1_chip_c(self):
-        """gain_control_mode_chan1_chip_c: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan1_chip_c: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self._get_iio_attr_str(
@@ -144,7 +148,9 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def rx_hardwaregain_chan0_chip_c(self):
-        """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 0.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage0", "hardwaregain", False, self._ctrl_c)
@@ -156,7 +162,9 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def rx_hardwaregain_chan1_chip_c(self):
-        """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 1.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage1", "hardwaregain", False, self._ctrl_c)
@@ -255,7 +263,9 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def gain_control_mode_chan0_chip_d(self):
-        """gain_control_mode_chan0_chip_d: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan0_chip_d: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self._get_iio_attr_str(
@@ -268,7 +278,9 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def gain_control_mode_chan1_chip_d(self):
-        """gain_control_mode_chan1_chip_d: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan1_chip_d: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self._get_iio_attr_str(
@@ -281,7 +293,9 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def rx_hardwaregain_chan0_chip_d(self):
-        """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 0.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage0", "hardwaregain", False, self._ctrl_d)
@@ -293,7 +307,9 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def rx_hardwaregain_chan1_chip_d(self):
-        """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 1.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage1", "hardwaregain", False, self._ctrl_d)

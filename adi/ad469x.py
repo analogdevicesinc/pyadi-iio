@@ -69,7 +69,7 @@ class ad4691_channel(ad469x_channel):
 
     @property
     def scale(self):
-        """AD4691 channel scale (device-level, shared by all channels)."""
+        """AD4691 channel scale factor, device-level and shared by all channels."""
         return float(self._get_iio_dev_attr_str("scale"))
 
     @scale.setter

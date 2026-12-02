@@ -57,8 +57,9 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def gain_control_mode(self):
-        """gain_control_mode: Mode of receive path AGC. Options are:
-        automatic, hybrid, manual.
+        """gain_control_mode: Mode of receive path AGC.
+
+        Options are: automatic, hybrid, manual.
         """
         return self._get_iio_attr_str("voltage0", "gain_control_mode", False)
 
@@ -86,8 +87,9 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_hardwaregain_chan0(self):
-        """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
-        gain_control_mode is set to 'manual'.
+        """rx_hardwaregain: Gain applied to RX path channel 0.
+
+        Only applicable when gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage0", "hardwaregain", False)
 
@@ -98,8 +100,9 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_hardwaregain_chan1(self):
-        """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
-        gain_control_mode is set to 'manual'.
+        """rx_hardwaregain: Gain applied to RX path channel 1.
+
+        Only applicable when gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage1", "hardwaregain", False)
 
@@ -110,7 +113,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_temp_comp_gain_chan0(self):
-        """rx_temp_comp_gain_chan0:"""
+        """rx_temp_comp_gain_chan0."""
         return self._get_iio_attr("voltage0", "temp_comp_gain", False)
 
     @rx_temp_comp_gain_chan0.setter
@@ -119,7 +122,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_temp_comp_gain_chan1(self):
-        """rx_temp_comp_gain_chan1:"""
+        """rx_temp_comp_gain_chan1."""
         return self._get_iio_attr("voltage1", "temp_comp_gain", False)
 
     @rx_temp_comp_gain_chan1.setter
@@ -240,7 +243,8 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_sample_rate(self):
-        """rx_sample_rate: Sample rate RX path in samples per second
+        """rx_sample_rate: Sample rate RX path in samples per second.
+
         This value will reflect the correct value when 8x decimator is enabled.
         """
         dec = 8 if self.rx_enable_dec8 else 1
@@ -248,7 +252,8 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def orx_sample_rate(self):
-        """orx_sample_rate: Sample rate ORX path in samples per second
+        """orx_sample_rate: Sample rate ORX path in samples per second.
+
         This value will reflect the correct value when 8x decimator is enabled.
         """
         dec = 8 if self.rx_enable_dec8 else 1
@@ -256,7 +261,8 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def tx_sample_rate(self):
-        """tx_sample_rate: Sample rate TX path in samples per second
+        """tx_sample_rate: Sample rate TX path in samples per second.
+
         This value will reflect the correct value when 8x interpolator is enabled.
         """
         dec = 8 if self.tx_enable_int8 else 1
@@ -291,8 +297,9 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def obs_gain_control_mode(self):
-        """obs_gain_control_mode: Mode of Obs/Sniffer receive path AGC. Options are:
-        automatic, hybrid, manual.
+        """obs_gain_control_mode: Mode of Obs/Sniffer receive path AGC.
+
+        Options are: automatic, hybrid, manual.
         """
         return self._get_iio_attr_str("voltage2", "gain_control_mode", False)
 
@@ -302,8 +309,9 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def obs_hardwaregain(self):
-        """obs_hardwaregain: Gain applied to Obs/Sniffer receive path chan0. Only applicable when
-        obs_gain_control_mode is set to 'manual'.
+        """obs_hardwaregain: Gain applied to Obs/Sniffer receive path chan0.
+
+        Only applicable when obs_gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage2", "hardwaregain", False)
 
@@ -314,7 +322,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def obs_temp_comp_gain(self):
-        """obs_temp_comp_gain:"""
+        """obs_temp_comp_gain."""
         return self._get_iio_attr("voltage2", "temp_comp_gain", False)
 
     @obs_temp_comp_gain.setter
@@ -332,8 +340,9 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def obs_rf_port_select(self):
-        """obs_rf_port_select: Observation path source. Options are:
+        """obs_rf_port_select: Observation path source.
 
+        Options are:
         - OFF - SnRx path is disabled
         - ORX1_TX_LO – SnRx operates in observation mode on ORx1 with Tx LO synthesizer
         - ORX2_TX_LO – SnRx operates in observation mode on ORx2 with Tx LO synthesizer
@@ -400,6 +409,7 @@ class ad9375(ad9371):
     @property
     def tx_clgc_current_gain_chan1(self):
         """tx_clgc_current_gain: Current measured gain in 1/100ths dB scale in channel 1.
+
         Current GaindB = currentGain/100.
         """
         if self.tx_clgc_tracking_en_chan1 == 1:
@@ -409,6 +419,7 @@ class ad9375(ad9371):
     @property
     def tx_clgc_desired_gain_chan0(self):
         """tx_clgc_desired_gain: Desired gain from channel 0 output to orx input.
+
         Desired_gain (dB) = Desired_gain/100.
         """
         if self.tx_clgc_tracking_en_chan0 == 1:
@@ -423,6 +434,7 @@ class ad9375(ad9371):
     @property
     def tx_clgc_desired_gain_chan1(self):
         """tx_clgc_desired_gain: Desired gain from channel 1 output to orx input.
+
         Desired_gain (dB) = Desired_gain/100.
         """
         if self.tx_clgc_tracking_en_chan1 == 1:
@@ -445,7 +457,8 @@ class ad9375(ad9371):
 
     @property
     def tx_clgc_track_count_chan0(self):
-        """tx_clgc_track_count: The control reads back the number of times the CLGC has successfully run since
+        """tx_clgc_track_count: The control reads back the number of times the CLGC has successfully run since.
+
         CLGC initialization calibration for channel 0.
         """
         if self.tx_clgc_tracking_en_chan0 == 1:
@@ -454,7 +467,8 @@ class ad9375(ad9371):
 
     @property
     def tx_clgc_track_count_chan1(self):
-        """tx_clgc_track_count: The control reads back the number of times the CLGC has successfully run since
+        """tx_clgc_track_count: The control reads back the number of times the CLGC has successfully run since.
+
         CLGC initialization calibration for channel 1.
         """
         if self.tx_clgc_tracking_en_chan1 == 1:
@@ -464,6 +478,7 @@ class ad9375(ad9371):
     @property
     def tx_clgc_tx_gain_chan0(self):
         """tx_clgc_tx_gain: It controls the current channel 0 attenuation for a channel in 0.05 dB resolution.
+
         Tx_Attenuation(dB) = Tx_gain/200.
         """
         if self.tx_clgc_tracking_en_chan0 == 1:
@@ -625,7 +640,8 @@ class ad9375(ad9371):
 
     @property
     def tx_dpd_track_count_chan0(self):
-        """tx_dpd_track_count: It reads back the number of times the DPD has successfully run since
+        """tx_dpd_track_count: It reads back the number of times the DPD has successfully run since.
+
         DPD initialization calibration for channel 0.
         """
         if self.tx_dpd_tracking_en_chan0 == 1:
@@ -634,7 +650,8 @@ class ad9375(ad9371):
 
     @property
     def tx_dpd_track_count_chan1(self):
-        """tx_dpd_track_count: It reads back the number of times the DPD has successfully run since
+        """tx_dpd_track_count: It reads back the number of times the DPD has successfully run since.
+
         DPD initialization calibration for channel 1.
         """
         if self.tx_dpd_tracking_en_chan1 == 1:
@@ -822,7 +839,8 @@ class ad9375(ad9371):
 
     @property
     def tx_vswr_track_count_chan1(self):
-        """tx_vswr_track_count: The control reads back the number of times the VSWR has successfully run since
+        """tx_vswr_track_count: The control reads back the number of times the VSWR has successfully run since.
+
         VSWR initialization calibration for channel 1.
         """
         if self.tx_vswr_tracking_en_chan1 == 1:

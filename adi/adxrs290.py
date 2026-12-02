@@ -23,7 +23,7 @@ class adxrs290_channel(attribute):
 
     @property
     def scale(self):
-        """ADXRS290 channel scale(gain)."""
+        """ADXRS290 channel scale factor (gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
 

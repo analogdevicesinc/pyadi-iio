@@ -75,7 +75,7 @@ class ad9081_mc(ad9081):
         This class is a generic interface for boards that utilize multiple AD9081
         devices.
 
-    parameters:
+    Parameters:
         uri: type=string
             Optional parameter for the URI of IIO context with AD9081(s).
         phy_dev_name: type=string
@@ -342,7 +342,7 @@ class ad9081_mc(ad9081):
 class QuadMxFE(ad9081_mc):
     """Quad AD9081 Mixed-Signal Front End (MxFE) Development System.
 
-    parameters:
+    Parameters:
         uri: type=string
             Optional parameter for the URI of IIO context with QuadMxFE.
     """

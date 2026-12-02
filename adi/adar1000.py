@@ -11,7 +11,7 @@ from adi.context_manager import context_manager
 class adar1000(attribute, context_manager):
     """ADAR1000 Beamformer.
 
-    parameters:
+    Parameters:
         uri: type=string
             Optional parameter for the URI of IIO context with ADAR1000(s). If
             not given,
@@ -68,11 +68,13 @@ class adar1000(attribute, context_manager):
     _BIAS_CODE_TO_VOLTAGE_SCALE = -0.018824
 
     class adar1000_channel:
-        """Class for each channel of the ADAR1000. This class is not meant
+        """Class for each channel of the ADAR1000.
+
+        This class is not meant
         to be instantiated directly. adar1000 objects will create their
         own handles of this class, one for each channel.
 
-        parameters:
+        Parameters:
             adar1000_parent: type=adar1000
                 Parent ADAR1000 instance
             adar_channel: type=int
@@ -203,8 +205,9 @@ class adar1000(attribute, context_manager):
 
         @property
         def rx_beam_state(self):
-            """Get/Set the Channel Rx beam position used by RAM when
-            all channels point to individual states. Valid states are 0-120.
+            """Get/Set the Channel Rx beam position used by RAM.
+
+            Used when all channels point to individual states. Valid states are 0-120.
             """
             return self.adar1000_parent._get_iio_attr(
                 f"voltage{self.adar1000_channel}", "beam_pos_load", False
@@ -212,8 +215,9 @@ class adar1000(attribute, context_manager):
 
         @rx_beam_state.setter
         def rx_beam_state(self, value):
-            """Get/Set the Channel Rx beam position used by RAM when
-            all channels point to individual states. Valid states are 0-120.
+            """Get/Set the Channel Rx beam position used by RAM.
+
+            Used when all channels point to individual states. Valid states are 0-120.
             """
             self.adar1000_parent._set_iio_attr(
                 f"voltage{self.adar1000_channel}", "beam_pos_load", False, value
@@ -283,8 +287,9 @@ class adar1000(attribute, context_manager):
 
         @property
         def tx_beam_state(self):
-            """Get/Set the Channel Tx beam position used by RAM when
-            all channels point to individual states. Valid states are 0-120.
+            """Get/Set the Channel Tx beam position used by RAM.
+
+            Used when all channels point to individual states. Valid states are 0-120.
             """
             return self.adar1000_parent._get_iio_attr(
                 f"voltage{self.adar1000_channel}", "beam_pos_load", True
@@ -292,8 +297,9 @@ class adar1000(attribute, context_manager):
 
         @tx_beam_state.setter
         def tx_beam_state(self, value):
-            """Get/Set the Channel Tx beam position used by RAM when
-            all channels point to individual states. Valid states are 0-120.
+            """Get/Set the Channel Tx beam position used by RAM.
+
+            Used when all channels point to individual states. Valid states are 0-120.
             """
             self.adar1000_parent._set_iio_attr(
                 f"voltage{self.adar1000_channel}", "beam_pos_load", True, value
@@ -349,7 +355,7 @@ class adar1000(attribute, context_manager):
         def save_rx_beam(self, state, attenuator, gain, phase):
             """Save a beam to an Rx memory position.
 
-            parameters:
+            Args:
                 state: int
                     State number to save. Valid options are 0 to 120
                 attenuator: bool
@@ -368,7 +374,7 @@ class adar1000(attribute, context_manager):
         def save_tx_beam(self, state, attenuator, gain, phase):
             """Save a beam to a Tx memory position.
 
-            parameters:
+            Args:
                 state: int
                     State number to save. Valid options are 0 to 120
                 attenuator: bool
@@ -481,8 +487,10 @@ class adar1000(attribute, context_manager):
 
     @property
     def bias_dac_mode(self):
-        """Get/Set BIAS_CTRL bit (Register 0x30[6]) which controls whether the bias DACs stay at "ON" value,
-        or toggle with respect to T/R state.
+        """Get/Set BIAS_CTRL bit (Register 0x30[6]).
+
+        Controls whether the bias DACs stay at "ON" value, or toggle with respect
+        to T/R state.
         """
         value = bool(self._get_iio_dev_attr("bias_ctrl", self._ctrl))
         if value:
@@ -492,8 +500,10 @@ class adar1000(attribute, context_manager):
 
     @bias_dac_mode.setter
     def bias_dac_mode(self, value):
-        """Get/Set BIAS_CTRL bit (Register 0x30[6]) which controls whether the bias DACs stay at "ON" value,
-        or toggle with respect to T/R state.
+        """Get/Set BIAS_CTRL bit (Register 0x30[6]).
+
+        Controls whether the bias DACs stay at "ON" value, or toggle with respect
+        to T/R state.
         """
         if value.lower() == "toggle":
             set_value = 1
@@ -541,50 +551,60 @@ class adar1000(attribute, context_manager):
 
     @property
     def chip_id(self):
-        """Chip ID including CSB and hardware address. Of the form "csbX_chipX" where csbX indicates the CSB
+        """Chip ID including CSB and hardware address.
+
+        Of the form "csbX_chipX" where csbX indicates the CSB
         line for the IC and chipX indicating the hardware address of the chip, 1-4.
         """
         return self._chip_id
 
     @property
     def common_mem_enable(self):
-        """Get/Set the CHX_RAM_BYPASS bits to use either a common beam state for all channels set by registers 0x39
-        and 0x3A, or individual beam states set by registers 0x3D to 0x44.
+        """Get/Set the CHX_RAM_BYPASS bits.
+
+        Use either a common beam state for all channels set by registers 0x39 and
+        0x3A, or individual beam states set by registers 0x3D to 0x44.
         """
         return bool(self._get_iio_dev_attr("common_mem_enable", self._ctrl))
 
     @common_mem_enable.setter
     def common_mem_enable(self, value):
-        """Get/Set the CHX_RAM_BYPASS bits to use either a common beam state for all channels set by registers 0x39
-        and 0x3A, or individual beam states set by registers 0x3D to 0x44.
+        """Get/Set the CHX_RAM_BYPASS bits.
+
+        Use either a common beam state for all channels set by registers 0x39 and
+        0x3A, or individual beam states set by registers 0x3D to 0x44.
         """
         self._set_iio_dev_attr_str("bias_enable", int(value), self._ctrl)
 
     @property
     def common_rx_beam_state(self):
-        """Get/Set the Rx beam position used by RAM when all
-        channels point to a common state. Valid states are 0-120.
+        """Get/Set the Rx beam position used by RAM.
+
+        Used when all channels point to a common state. Valid states are 0-120.
         """
         return self._get_iio_dev_attr_str("static_rx_beam_pos_load", self._ctrl)
 
     @common_rx_beam_state.setter
     def common_rx_beam_state(self, value):
-        """Get/Set the Rx beam position used by RAM when all
-        channels point to a common state. Valid states are 0-120.
+        """Get/Set the Rx beam position used by RAM.
+
+        Used when all channels point to a common state. Valid states are 0-120.
         """
         self._set_iio_dev_attr_str("static_rx_beam_pos_load", value, self._ctrl)
 
     @property
     def common_tx_beam_state(self):
-        """Get/Set the Tx beam position used by RAM when all
-        channels point to a common state. Valid states are 0-120.
+        """Get/Set the Tx beam position used by RAM.
+
+        Used when all channels point to a common state. Valid states are 0-120.
         """
         return self._get_iio_dev_attr_str("static_tx_beam_pos_load", self._ctrl)
 
     @common_tx_beam_state.setter
     def common_tx_beam_state(self, value):
-        """Get/Set the Tx beam position used by RAM when all
-        channels point to a common state. Valid states are 0-120.
+        """Get/Set the Tx beam position used by RAM.
+
+        Used when all channels point to a common state. Valid states are 0-120.
         """
         self._set_iio_dev_attr_str("static_tx_beam_pos_load", value, self._ctrl)
 
@@ -612,6 +632,7 @@ class adar1000(attribute, context_manager):
     @property
     def external_tr_polarity(self):
         """Get/Set polarity of the T/R switch driver compared to the T/R state of the ADAR1000.
+
         True outputs 0V in Rx mode, False outputs either 3.3V or -5V, depending on which T/R switch driver is enabled.
         """
         return bool(self._get_iio_dev_attr("sw_drv_tr_state", self._ctrl))
@@ -619,6 +640,7 @@ class adar1000(attribute, context_manager):
     @external_tr_polarity.setter
     def external_tr_polarity(self, value):
         """Get/Set polarity of the T/R switch driver compared to the T/R state of the ADAR1000.
+
         True outputs 0V in Rx mode, False outputs either 3.3V or -5V, depending on which T/R switch driver is enabled.
         """
         self._set_iio_dev_attr_str("sw_drv_tr_state", int(value), self._ctrl)
@@ -863,7 +885,9 @@ class adar1000(attribute, context_manager):
 
     @property
     def _tr(self):
-        """Get/Set the status of the T/R input to the device. Valid options are "tx" or "rx". This property must be
+        """Get/Set the status of the T/R input to the device.
+
+        Valid options are "tx" or "rx". This property must be
         overwritten to use the external T/R input, as GPIO control is not included in this wrapper. This property
         should not be used directly, as it is controlled by the "mode" property.
         """
@@ -878,7 +902,9 @@ class adar1000(attribute, context_manager):
 
     @_tr.setter
     def _tr(self, value):
-        """Get/Set the status of the T/R input to the device. Valid options are "tx" or "rx". This property must be
+        """Get/Set the status of the T/R input to the device.
+
+        Valid options are "tx" or "rx". This property must be
         overwritten to use the external T/R input, as GPIO control is not included in this wrapper. This property
         should not be used directly, as it is controlled by the "mode" property.
         """
@@ -1062,7 +1088,7 @@ class adar1000(attribute, context_manager):
     def initialize(self, pa_off=-2.5, pa_on=-2.5, lna_off=-2, lna_on=-2):
         """Suggested initialization routine after powerup.
 
-        parameters:
+        Args:
             pa_off: float
                 Voltage to set the PA_BIAS_OFF values to during initialization
             pa_on: float
@@ -1154,7 +1180,7 @@ class adar1000(attribute, context_manager):
     ):
         """Save a bias setting to an Rx memory position.
 
-        parameters:
+        Args:
             state: int
                 State number to save. Valid options are 1 to 7
             lna_bias_off: float
@@ -1190,7 +1216,7 @@ class adar1000(attribute, context_manager):
     ):
         """Save a bias setting to a Tx memory position.
 
-        parameters:
+        Args:
             state: int
                 State number to save. Valid options are 1 to 7
             pa1_bias_off: float
@@ -1211,7 +1237,7 @@ class adar1000(attribute, context_manager):
                 PA4_BIAS_ON voltage
             tx_vga_vm_bias_current: int
                 Bias current setting for the Tx VGA and Vector Modulator
-            tx_lna_bias_current: int
+            tx_pa_bias_current: int
                 Bias current setting for the Tx PA
         """
         # Convert the PA bias settings to dac codes:
@@ -1236,7 +1262,7 @@ class adar1000(attribute, context_manager):
 class adar1000_array(context_manager):
     """ADAR1000 Beamformer Array.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of IIO context with ADAR1000 array
         chip_ids: type=list[string]
@@ -1348,6 +1374,7 @@ class adar1000_array(context_manager):
     @property
     def all_rx_attenuators(self):
         """Get/Set all Rx Attenuator settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1362,6 +1389,7 @@ class adar1000_array(context_manager):
     @all_rx_attenuators.setter
     def all_rx_attenuators(self, value):
         """Get/Set all Rx Attenuator settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1372,6 +1400,7 @@ class adar1000_array(context_manager):
     @property
     def all_rx_gains(self):
         """Get/Set all Rx Gain settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1386,6 +1415,7 @@ class adar1000_array(context_manager):
     @all_rx_gains.setter
     def all_rx_gains(self, value):
         """Get/Set all Rx Gain settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1396,6 +1426,7 @@ class adar1000_array(context_manager):
     @property
     def all_rx_phases(self):
         """Get/Set all Rx Phase settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1410,6 +1441,7 @@ class adar1000_array(context_manager):
     @all_rx_phases.setter
     def all_rx_phases(self, value):
         """Get/Set all Rx Phase settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1420,6 +1452,7 @@ class adar1000_array(context_manager):
     @property
     def all_tx_attenuators(self):
         """Get/Set all Tx Attenuator settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1434,6 +1467,7 @@ class adar1000_array(context_manager):
     @all_tx_attenuators.setter
     def all_tx_attenuators(self, value):
         """Get/Set all Tx Attenuator settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1444,6 +1478,7 @@ class adar1000_array(context_manager):
     @property
     def all_tx_gains(self):
         """Get/Set all Tx Gain settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1458,6 +1493,7 @@ class adar1000_array(context_manager):
     @all_tx_gains.setter
     def all_tx_gains(self, value):
         """Get/Set all Tx Gain settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1468,6 +1504,7 @@ class adar1000_array(context_manager):
     @property
     def all_tx_phases(self):
         """Get/Set all Tx Phase settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1482,6 +1519,7 @@ class adar1000_array(context_manager):
     @all_tx_phases.setter
     def all_tx_phases(self, value):
         """Get/Set all Tx Phase settings in the array.
+
         The format is a list of lists where each row in the
         array is a list entry in the larger list.
         """
@@ -1492,6 +1530,7 @@ class adar1000_array(context_manager):
     @property
     def devices(self):
         """Dictionary representing all of the connected ADAR1000s.
+
         The dictionary key is the chip_id for each device.
         """
         return {device.array_device_number: device for device in self._devices.values()}
@@ -1504,6 +1543,7 @@ class adar1000_array(context_manager):
     @property
     def elements(self):
         """Dictionary representing all of the connected ADAR1000 elements sorted by element number.
+
         The dictionary key is the element number for each device.
         """
         dictionary = {
@@ -1584,8 +1624,9 @@ class adar1000_array(context_manager):
         return self._tx_elevation_phi
 
     def _steer(self, rx_or_tx, azimuth, elevation):
-        """Steer the array
-        parameters:
+        """Steer the array.
+
+        Args:
             rx_or_tx: string
                 Sets which parameters are updated, Rx or Tx.
             azimuth: float
@@ -1631,9 +1672,11 @@ class adar1000_array(context_manager):
     """ Public Methods """
 
     def calculate_phi(self, azimuth, elevation):
-        """Calculate the Φ angles to steer the array in a particular direction. This method assumes that the entire
-            array is one analog beam.
-        parameters:
+        """Calculate the Φ angles to steer the array in a particular direction.
+
+        This method assumes that the entire array is one analog beam.
+
+        Args:
             azimuth: float
                 Desired beam angle in degrees for the horizontal direction.
             elevation: float
@@ -1652,7 +1695,7 @@ class adar1000_array(context_manager):
     def initialize_devices(self, pa_off=-2.5, pa_on=-2.5, lna_off=-2, lna_on=-2):
         """Suggested initialization routine after powerup.
 
-        parameters:
+        Args:
             pa_off: float
                 Voltage to set the PA_BIAS_OFF values to during initialization
             pa_on: float
@@ -1680,7 +1723,7 @@ class adar1000_array(context_manager):
     def steer_rx(self, azimuth, elevation):
         """Steer the Rx array in a particular direction. This method assumes that the entire array is one analog beam.
 
-        parameters:
+        Args:
             azimuth: float
                 Desired beam angle in degrees for the horizontal direction.
             elevation: float
@@ -1691,7 +1734,7 @@ class adar1000_array(context_manager):
     def steer_tx(self, azimuth, elevation):
         """Steer the Tx array in a particular direction. This method assumes that the entire array is one analog beam.
 
-        parameters:
+        Args:
             azimuth: float
                 Desired beam angle in degrees for the horizontal direction.
             elevation: float

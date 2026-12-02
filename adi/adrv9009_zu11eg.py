@@ -8,7 +8,7 @@ from adi.adrv9009 import adrv9009
 class adrv9009_zu11eg(adrv9009):
     """ADRV9009-ZU11EG System-On-Module.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of context with ADRV9009-ZU11EG
         jesd_monitor: type=boolean
@@ -133,7 +133,9 @@ class adrv9009_zu11eg(adrv9009):
 
     @property
     def gain_control_mode_chan0_chip_b(self):
-        """gain_control_mode_chan0_chip_b: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan0_chip_b: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self._get_iio_attr_str(
@@ -146,7 +148,9 @@ class adrv9009_zu11eg(adrv9009):
 
     @property
     def gain_control_mode_chan1_chip_b(self):
-        """gain_control_mode_chan1_chip_b: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan1_chip_b: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self._get_iio_attr_str(
@@ -159,7 +163,9 @@ class adrv9009_zu11eg(adrv9009):
 
     @property
     def rx_hardwaregain_chan0_chip_b(self):
-        """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 0.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage0", "hardwaregain", False, self._ctrl_b)
@@ -171,7 +177,9 @@ class adrv9009_zu11eg(adrv9009):
 
     @property
     def rx_hardwaregain_chan1_chip_b(self):
-        """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 1.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage1", "hardwaregain", False, self._ctrl_b)

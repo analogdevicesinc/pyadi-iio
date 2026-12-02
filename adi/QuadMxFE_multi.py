@@ -11,7 +11,7 @@ from adi.ad9081_mc import QuadMxFE
 class QuadMxFE_multi(object):
     """ADQUADMXFExEBZ Multi-SOM Manager.
 
-    parameters:
+    Parameters:
         primary_uri: type=string
             URI of primary ADQUADMXFExEBZ. Parent HMC7044 is connected
             to this SOM
@@ -185,9 +185,9 @@ class QuadMxFE_multi(object):
         return vals
 
     def hmc7044_set_cap_sel(self, vals):
-        """hmc7044_set_cap_sel:
+        """hmc7044_set_cap_sel.
 
-        parameters:
+        Args:
             vals: type=list
                 Forces certain Capacitor bank selections.
                 Typically the list returned form hmc7044_cap_sel
@@ -198,9 +198,11 @@ class QuadMxFE_multi(object):
         self.primary._clock_chip_ext.reg_write(0xB2, vals.pop(0) << 2 | 1)
 
     def hmc7044_ext_output_delay(self, chan, digital, analog_ps):
-        """hmc7044_ext_output_delay:
+        """hmc7044_ext_output_delay.
 
-        parameters:
+        Args:
+            chan: type=int
+                Output channel index, from 0 to 13.
             digital: type=int
                 Digital delay. Adjusts the phase of the divider signal
                 by up to 17 half cycles of the VCO.
@@ -222,9 +224,11 @@ class QuadMxFE_multi(object):
         self.primary._clock_chip_ext.reg_write(0xCC + offs, int(digital) & 0x1F)
 
     def hmc7044_car_output_delay(self, chan, digital, analog_ps):
-        """hmc7044_car_output_delay:
+        """hmc7044_car_output_delay.
 
-        parameters:
+        Args:
+            chan: type=int
+                Output channel index, from 0 to 13.
             digital: type=int
                 Digital delay. Adjusts the phase of the divider signal
                 by up to 17 half cycles of the VCO.

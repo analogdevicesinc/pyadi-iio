@@ -12,7 +12,7 @@ from adi.sync_start import sync_start
 class adrv9009(rx_tx, context_manager, sync_start):
     """ADRV9009 Transceiver.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of context with ADRV9009
         jesd_monitor: type=boolean
@@ -124,7 +124,9 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def gain_control_mode_chan0(self):
-        """gain_control_mode_chan0: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan0: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self._get_iio_attr_str("voltage0", "gain_control_mode", False)
@@ -135,7 +137,9 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def gain_control_mode_chan1(self):
-        """gain_control_mode_chan1: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan1: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self._get_iio_attr_str("voltage1", "gain_control_mode", False)
@@ -186,7 +190,9 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def rx_hardwaregain_chan0(self):
-        """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 0.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage0", "hardwaregain", False)
@@ -198,7 +204,9 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def rx_hardwaregain_chan1(self):
-        """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 1.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage1", "hardwaregain", False)
@@ -239,8 +247,9 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def obs_rf_port_select(self):
-        """obs_rf_port_select: Observation path source for ORX. Options are:
+        """obs_rf_port_select: Observation path source for ORX.
 
+        Options are:
         - OBS_TX_LO -
         - OBS_AUX_LO -
 
@@ -313,7 +322,8 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def orx_sample_rate(self):
-        """orx_sample_rate: Sample rate ORX path in samples per second
+        """orx_sample_rate: Sample rate ORX path in samples per second.
+
         This value will reflect the correct value when 8x decimator is enabled.
         """
         return self._get_iio_attr("voltage2", "sampling_frequency", False)
@@ -448,7 +458,9 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def gain_control_mode_chan0(self):
-        """gain_control_mode_chan0: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan0: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self.adrv9009.gain_control_mode_chan0
@@ -459,7 +471,9 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def gain_control_mode_chan1(self):
-        """gain_control_mode_chan1: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan1: Mode of receive path AGC.
+
+        Options are:
         slow_attack, manual.
         """
         return self.adrv9009.gain_control_mode_chan1
@@ -510,7 +524,9 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def rx_hardwaregain_chan0(self):
-        """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 0.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self.adrv9009.rx_hardwaregain_chan0
@@ -522,7 +538,9 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def rx_hardwaregain_chan1(self):
-        """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
+        """rx_hardwaregain: Gain applied to RX path channel 1.
+
+        Only applicable when
         gain_control_mode is set to 'manual'.
         """
         return self.adrv9009.rx_hardwaregain_chan1
@@ -709,8 +727,9 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def obs_rf_port_select(self):
-        """obs_rf_port_select: Observation path source for ORX. Options are:
+        """obs_rf_port_select: Observation path source for ORX.
 
+        Options are:
         - OBS_TX_LO -
         - OBS_AUX_LO -
 
@@ -732,7 +751,8 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def orx_sample_rate(self):
-        """orx_sample_rate: Sample rate ORX path in samples per second
+        """orx_sample_rate: Sample rate ORX path in samples per second.
+
         This value will reflect the correct value when 8x decimator is enabled.
         """
         return self.adrv9009.orx_sample_rate

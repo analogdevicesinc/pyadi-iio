@@ -17,7 +17,7 @@ class cn0565(ad5940, adg2128):
     These combined functionalities are utilized for Electrical
     Impedance Tomography.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of the platform
     """
@@ -65,7 +65,8 @@ class cn0565(ad5940, adg2128):
 
     @property
     def switch_sequence(self):
-        """switch_sequence: type=np.array
+        """switch_sequence: type=np.array.
+
         Sequence of combinations of forcing electrodes and sensing electrodes in the form of
         f+, s+, s-, s+.
         """
@@ -88,7 +89,8 @@ class cn0565(ad5940, adg2128):
 
     @property
     def all_voltages(self):
-        """all_voltages: type=np.array
+        """all_voltages: type=np.array.
+
         Voltage readings from different electrode combinations.
         """
         if self._switch_sequence is None:
@@ -114,7 +116,8 @@ class cn0565(ad5940, adg2128):
 
     @property
     def electrode_count_available(self):
-        """electrode_count_available: type=np.array
+        """electrode_count_available: type=np.array.
+
         Supported Electrode Counts.
         """
         return np.array([8, 16, 32])

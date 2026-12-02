@@ -58,7 +58,7 @@ class ad5686_channel(attribute):
 
     @property
     def scale(self) -> Decimal:
-        """AD5686 channel scale(gain)."""
+        """AD5686 channel scale factor (gain)."""
         return Decimal(self._get_iio_attr_str(self.name, "scale", True))
 
     @scale.setter

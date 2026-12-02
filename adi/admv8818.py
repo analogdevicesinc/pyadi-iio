@@ -9,7 +9,7 @@ from adi.context_manager import context_manager
 class admv8818(attribute, context_manager):
     """ADMV8818 2 GHz to 18 GHz, Digitally Tunable, High-Pass and Low-Pass Filter.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of IIO context with ADMV8818
     """

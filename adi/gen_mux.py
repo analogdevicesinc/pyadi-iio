@@ -7,10 +7,11 @@ from adi.context_manager import context_manager
 
 
 class genmux(attribute, context_manager):
-    """GEN-MUX Generic IIO Mux device
+    """GEN-MUX Generic IIO Mux device.
+
     Control MUX devices via IIO device attributes.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of IIO context with GEN-MUX
     """

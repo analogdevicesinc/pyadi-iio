@@ -14,7 +14,7 @@ from adi.jesd import jesd as jesd_api
 class adrv9009_zu11eg_multi(object):
     """ADRV9009-ZU11EG Multi-SOM Manager.
 
-    parameters:
+    Parameters:
         primary_uri: type=string
             URI of primary ADRV9009-ZU11EG. Parent HMC7044 is connected
             to this SOM
@@ -249,9 +249,9 @@ class adrv9009_zu11eg_multi(object):
         return vals
 
     def hmc7044_set_cap_sel(self, vals):
-        """hmc7044_set_cap_sel:
+        """hmc7044_set_cap_sel.
 
-        parameters:
+        Args:
             vals: type=list
                 Forces certain Capacitor bank selections.
                 Typically the list returned form hmc7044_cap_sel
@@ -265,9 +265,11 @@ class adrv9009_zu11eg_multi(object):
         self.primary._clock_chip_ext.reg_write(0xB2, vals.pop(0) << 2 | 1)
 
     def hmc7044_ext_output_delay(self, chan, digital, analog_ps):
-        """hmc7044_ext_output_delay:
+        """hmc7044_ext_output_delay.
 
-        parameters:
+        Args:
+            chan: type=int
+                Output channel index, from 0 to 13.
             digital: type=int
                 Digital delay. Adjusts the phase of the divider signal
                 by up to 17 half cycles of the VCO.
@@ -289,9 +291,11 @@ class adrv9009_zu11eg_multi(object):
         self.primary._clock_chip_ext.reg_write(0xCC + offs, int(digital) & 0x1F)
 
     def hmc7044_car_output_delay(self, chan, digital, analog_ps):
-        """hmc7044_car_output_delay:
+        """hmc7044_car_output_delay.
 
-        parameters:
+        Args:
+            chan: type=int
+                Output channel index, from 0 to 13.
             digital: type=int
                 Digital delay. Adjusts the phase of the divider signal
                 by up to 17 half cycles of the VCO.
@@ -336,9 +340,9 @@ class adrv9009_zu11eg_multi(object):
             self.primary._clock_chip_ext.attrs["sysref_request"].value = "1"
 
     def set_trx_lo_frequency(self, freq):
-        """set_trx_lo_frequency:
+        """set_trx_lo_frequency.
 
-        parameters:
+        Args:
             freq: type=int
                 Frequency in hertz to be applied to all LOs
         """

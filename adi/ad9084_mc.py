@@ -87,7 +87,7 @@ class ad9084_mc(ad9084):
         This class is a generic interface for boards that utilize multiple ad9084
         or ad9088 devices.
 
-    parameters:
+    Parameters:
         uri: type=string
             Optional parameter for the URI of IIO context with ad9084/ad9088(s).
         phy_dev_name: type=string
@@ -347,7 +347,7 @@ class ad9084_mc(ad9084):
 class Triton(ad9084_mc):
     """Quad ad9084 Mixed-Signal Front End (MxFE) Development System.
 
-    parameters:
+    Parameters:
         uri: type=string
             Optional parameter for the URI of IIO context with QuadMxFE.
     """

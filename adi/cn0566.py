@@ -21,7 +21,7 @@ class CN0566(adf4159, adar1000_array):
     CN0566.sdr property is an instance of a Pluto SDR with updated firmware,
     and updated to 2t2r.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of Raspberry Pi attached to the phaser board
         verbose: type=boolean
@@ -149,7 +149,9 @@ class CN0566(adf4159, adar1000_array):
         )  # PLL MUXOUT, assign to PLL lock in the future
 
     def set_tx_sw_div(self, div_ratio):
-        """Set TX switch toggle divide ratio. Possible values are:
+        """Set TX switch toggle divide ratio.
+
+        Possible values are:
         0 (direct TX_OUT control via gpio_tx_sw)
         divide by 2, 4, 8, 16, 32, 64, 128.
         """
@@ -475,9 +477,8 @@ class CN0566(adf4159, adar1000_array):
     def set_beam_phase_diff(self, Ph_Diff):
         """Set phase difference between the adjacent channels of devices.
 
-        Parameters
-        ----------
-        Ph-Diff: type=float
+        Args:
+            Ph_Diff: type=float
                 Ph_diff is the phase difference b/w the adjacent channels of devices
 
         Notes:
@@ -517,11 +518,13 @@ class CN0566(adf4159, adar1000_array):
         self.latch_rx_settings()
 
     def SDR_init(self, SampleRate, TX_freq, RX_freq, Rx_gain, Tx_gain, buffer_size):
-        """Initialize Pluto rev C for operation with the phaser. This is a convenience
-            method that sets several default values, and provides a handle for a few
-            other CN0566 methods that need access (i.e. set_rx_hardwaregain()).
+        """Initialize Pluto rev C for operation with the phaser.
 
-        parameters
+        This is a convenience method that sets several default values, and
+        provides a handle for a few other CN0566 methods that need access
+        (i.e. set_rx_hardwaregain()).
+
+        Parameters
         ----------
         SampleRate: type=int
             ADC/DAC sample rate.

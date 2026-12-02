@@ -31,7 +31,8 @@ class attribute:
         }
 
     def _set_iio_attr_multi_dev(self, channel_names, attr_name, output, values, ctrls):
-        """Set the same channel attribute across multiple devices
+        """Set the same channel attribute across multiple devices.
+
         Unique parameters:
             values: type=list
                 Must be of length <= len(ctrls)*len(channel_names).
@@ -47,7 +48,8 @@ class attribute:
     def _set_iio_attr_float_multi_dev(
         self, channel_names, attr_name, output, values, ctrls
     ):
-        """Set the same float channel attribute(s) across multiple devices
+        """Set the same float channel attribute(s) across multiple devices.
+
         Unique parameters:
             values: type=list
                 Must be of length <= len(ctrls)*len(channel_names).
