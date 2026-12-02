@@ -1,0 +1,138 @@
+"""Synthetic-signal tests for the ADSY1100 RF analysis helpers.
+
+These need no hardware: they check that the numbers the loopback tests record
+(tone level, frequency error, SFDR, cabling decisions) are right for signals
+whose answer is known in advance.
+"""
+import json
+import os
+
+import numpy as np
+import pytest
+import rf_utils
+
+FS = 400e6
+N = 2 ** 14
+FULL_SCALE = 2 ** 15
+
+
+def _tone(freq, amplitude, n=N, fs=FS):
+    t = np.arange(n) / fs
+    return amplitude * FULL_SCALE * np.exp(2j * np.pi * freq * t)
+
+
+def _noise(level_dbfs, n=N, seed=0):
+    rng = np.random.default_rng(seed)
+    sigma = FULL_SCALE * 10 ** (level_dbfs / 20) / np.sqrt(2)
+    return sigma * (rng.standard_normal(n) + 1j * rng.standard_normal(n))
+
+
+def test_coherent_bin_is_on_the_fft_grid():
+    freq = rf_utils.coherent_bin(40e6, FS, N)
+    assert abs(freq - 40e6) <= FS / N
+    assert (freq * N / FS) == pytest.approx(round(freq * N / FS))
+
+
+@pytest.mark.parametrize("amplitude, expected_dbfs", [(1.0, 0.0), (0.5, -6.02)])
+def test_tone_level_reads_true_dbfs_off_bin(amplitude, expected_dbfs):
+    # 40.0037 MHz is deliberately between bins: the window gain correction
+    # must still give the tone's real level.
+    data = _tone(40.0037e6, amplitude)
+    result = rf_utils.tone_level(data, FS, 40.0037e6)
+    assert result["peak_dbfs"] == pytest.approx(expected_dbfs, abs=0.5)
+    assert abs(result["freq_err_hz"]) <= 2 * FS / N
+    assert result["expected_dbfs"] == pytest.approx(expected_dbfs, abs=0.5)
+
+
+def test_tone_level_negative_frequency():
+    data = _tone(-25e6, 0.25)
+    result = rf_utils.tone_level(data, FS, -25e6)
+    assert result["peak_hz"] == pytest.approx(-25e6, abs=2 * FS / N)
+    assert result["peak_dbfs"] == pytest.approx(-12.04, abs=0.5)
+
+
+def test_tone_level_reports_miss_when_tone_is_elsewhere():
+    data = _tone(90e6, 0.5) + _noise(-80)
+    result = rf_utils.tone_level(data, FS, 40e6)
+    # The strongest tone is not where we expected it ...
+    assert abs(result["freq_err_hz"]) > 40e6
+    # ... and only noise sits at the expected frequency.
+    assert result["expected_dbfs"] < -60
+
+
+def test_tone_level_noise_only_is_low():
+    result = rf_utils.tone_level(_noise(-70), FS, 40e6)
+    assert result["expected_dbfs"] < -70
+
+
+def test_measure_sfdr_known_spur():
+    main = rf_utils.coherent_bin(40e6, FS, N)
+    spur = rf_utils.coherent_bin(-120e6, FS, N)
+    data = _tone(main, 0.5) + _tone(spur, 0.5 * 10 ** (-60 / 20))
+    assert rf_utils.measure_sfdr(data, FS) == pytest.approx(60.0, abs=1.0)
+
+
+def test_measure_sfdr_clean_tone_is_high():
+    main = rf_utils.coherent_bin(40e6, FS, N)
+    data = _tone(main, 0.5) + _noise(-90)
+    assert rf_utils.measure_sfdr(data, FS) > 80
+
+
+def test_best_pairs_finds_cabled_channels():
+    matrix = {
+        "A0": {"A0": -12.0, "A1": -70.0, "B0": -75.0, "B1": -80.0},
+        "A1": {"A0": -68.0, "A1": -14.0, "B0": -77.0, "B1": -79.0},
+        # crossed cable: B0 comes back on B1
+        "B0": {"A0": -80.0, "A1": -81.0, "B0": -72.0, "B1": -11.0},
+        # nothing connected: only leakage, no clear winner
+        "B1": {"A0": -79.0, "A1": -78.0, "B0": -76.0, "B1": -80.0},
+    }
+    pairs = {p["tx"]: p for p in rf_utils.best_pairs(matrix)}
+    assert pairs["A0"]["rx"] == "A0" and pairs["A0"]["cabled"]
+    assert pairs["A1"]["rx"] == "A1" and pairs["A1"]["cabled"]
+    assert pairs["B0"]["rx"] == "B1" and pairs["B0"]["cabled"]
+    assert not pairs["B1"]["cabled"]
+    assert pairs["A0"]["margin_db"] == pytest.approx(58.0)
+
+
+def test_best_pairs_rejects_strong_margin_below_level_floor():
+    # Clear winner, but far too weak to be a cable: that is crosstalk.
+    matrix = {"A0": {"A0": -65.0, "A1": -95.0}}
+    (pair,) = rf_utils.best_pairs(matrix, min_level_dbfs=-50.0)
+    assert pair["rx"] == "A0"
+    assert not pair["cabled"]
+
+
+def test_best_pairs_ignores_missing_measurements():
+    matrix = {"A0": {"A0": None, "A1": -20.0}, "A1": {}}
+    pairs = {p["tx"]: p for p in rf_utils.best_pairs(matrix)}
+    assert pairs["A0"]["rx"] == "A1"
+    assert pairs["A1"]["rx"] is None and not pairs["A1"]["cabled"]
+
+
+def test_format_matrix_lists_every_tx_and_rx():
+    text = rf_utils.format_matrix({"A0": {"A0": -12.34, "B0": None}})
+    assert "A0" in text and "B0" in text
+    assert "-12.3" in text
+
+
+def test_write_report_round_trips(tmp_path):
+    path = tmp_path / "logs" / "rf_report.json"
+    report = {"config": "uc47_revB", "level": np.float64(-12.5), "n": np.int64(3)}
+    rf_utils.write_report(report, str(path))
+    assert json.loads(path.read_text()) == {
+        "config": "uc47_revB",
+        "level": -12.5,
+        "n": 3,
+    }
+
+
+def test_plots_are_written(tmp_path):
+    data = _tone(40e6, 0.5) + _noise(-80)
+    spectrum = str(tmp_path / "img" / "spectrum.png")
+    rf_utils.save_spectrum_png(data, FS, "tone", spectrum, expected_hz=40e6)
+    assert os.path.getsize(spectrum) > 0
+
+    heatmap = str(tmp_path / "img" / "matrix.png")
+    rf_utils.save_matrix_png({"A0": {"A0": -12.0, "A1": None}}, "matrix", heatmap)
+    assert os.path.getsize(heatmap) > 0

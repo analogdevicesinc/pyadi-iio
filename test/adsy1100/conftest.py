@@ -52,6 +52,12 @@ def pytest_addoption(parser):
         default=DEFAULT_XML_PATH,
         help=f"Path to XML context when no hardware URI is supplied (default: {DEFAULT_XML_PATH})",
     )
+    _add_safe(
+        "--rf-config",
+        default=os.environ.get("HW_TEST_CONFIG", ""),
+        help="CI configuration name used to look up RF loopback limits in rf_limits.py "
+        "(e.g. uc47_revB). Unknown or empty: RF tests run report-only",
+    )
 
 
 def _wait_for_iiod_ready(uri: str, timeout: float = 30.0) -> None:
@@ -179,3 +185,43 @@ def iio_filter_config(request):
         "is_device_match": is_device_match,
         "is_attr_skipped": is_attr_skipped,
     }
+
+
+def _labgrid_configured(config) -> bool:
+    return bool(
+        getattr(getattr(config, "option", None), "lg_env", None)
+        or os.environ.get("LG_ENV")
+    )
+
+
+@pytest.fixture(scope="module")
+def rf_uri(request, resolved_iio_uri):
+    """IIO URI of real hardware for the RF tests.
+
+    The mock XML context cannot stream samples, so RF tests skip on it. When a
+    labgrid environment was given the board is expected to be there: falling
+    back to the mock is then a failure, not a quiet skip.
+    """
+    uri = resolved_iio_uri
+    if uri and not uri.startswith("xml:"):
+        return uri
+    if _labgrid_configured(request.config):
+        pytest.fail(
+            "A labgrid environment is configured but no hardware IIO URI was "
+            f"resolved (got {uri!r}); RF loopback tests cannot run"
+        )
+    pytest.skip("RF loopback tests need real hardware (--uri or --lg-env)")
+
+
+@pytest.fixture(scope="module")
+def rf_config(request):
+    """CI configuration name the RF limits are keyed by ('' if not given)."""
+    return request.config.getoption("--rf-config") or ""
+
+
+@pytest.fixture(scope="module")
+def rf_limits(rf_config):
+    """Limits entry for this configuration, or None for a report-only run."""
+    import rf_limits as limits_table
+
+    return limits_table.get_limits(rf_config)

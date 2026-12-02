@@ -1,0 +1,561 @@
+"""ADSY1100 RF loopback and basic SFDR tests.
+
+Every test drives a tone out of one TX port and looks for it on an RX port, so
+they need TX->RX loopback cables on the rig:
+
+* ``test_rf_loopback_matrix``   one TX at a time, level seen on every RX. This
+  is what shows which ports are cabled together.
+* ``test_nco_tone_loopback``    tone from the AD9084's own NCO test-tone generator
+* ``test_dds_tone_loopback``    tone from the FPGA DDS (skipped when the build has none)
+* ``test_dma_cw_loopback``      tone played from a cyclic DMA buffer
+* ``test_sfdr``                 SFDR of that DMA tone
+
+The carrier and tone frequencies are derived from the rates the device
+reports, so the same tests run on every JESD profile.
+
+Limits come from ``rf_limits.py``, keyed by ``--rf-config``. Without an entry
+the run is report-only: values are measured, printed, attached to the JUnit
+report and written to ``boot_logs/rf_report.json`` and ``images/``, but only
+the captures themselves have to succeed. See ``rf_limits.py`` for calibration.
+
+The file name sorts after ``test_iio_info.py`` on purpose: it reuses that
+module's boot instead of power-cycling the board again.
+"""
+import collections
+import contextlib
+import os
+import time
+
+import numpy as np
+import pytest
+import rf_utils
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+IMAGE_DIR = os.path.join(HERE, "images")
+REPORT_PATH = os.path.join(HERE, "boot_logs", "rf_report.json")
+
+N = 2 ** 14  # samples per capture and per DMA tone period
+TONE_SCALE = 0.5  # stimulus amplitude relative to full scale
+TONE_FRACTION = 0.1  # baseband tone offset as a fraction of the sample rate
+SETTLE_S = 0.5  # wait after changing a stimulus
+FLUSH = 3  # buffers read per capture; the last one is kept
+
+# Largest layout the tests are parametrised for; ports a build does not have skip.
+PORT_NAMES = [side + str(index) for side in "AB" for index in range(4)]
+
+# name:   side + index within the side, e.g. "A0"
+# buffer: 1 = rx()/tx() device, 2 = rx2()/tx2() device
+# index:  complex channel index within that buffer
+# ctrl:   channel id on the control device holding this port's NCO attributes
+Port = collections.namedtuple("Port", "name buffer index ctrl output")
+
+_RX_NCO_ATTRS = ["main_nco_frequency", "channel_nco_frequency"]
+_TX_NCO_ATTRS = [
+    "main_nco_frequency",
+    "channel_nco_frequency",
+    "channel_nco_test_tone_en",
+    "channel_nco_test_tone_scale",
+    "main_nco_test_tone_en",
+]
+
+
+def pick_carrier(adc_frequency, dac_frequency, limits=None):
+    """Main NCO frequency to test at: inside the first Nyquist zone of both converters."""
+    if limits and limits.get("carrier_hz"):
+        return int(limits["carrier_hz"])
+    return int(min(1e9, 0.2 * adc_frequency, 0.2 * dac_frequency))
+
+
+class Bench:
+    """One ``adi.ad9084`` instance plus the port bookkeeping the tests need."""
+
+    def __init__(self, uri):
+        import adi
+
+        self.dev = adi.ad9084(uri=uri)
+        self.rx_ports = self._discover_ports(output=False)
+        self.tx_ports = self._discover_ports(output=True)
+        self.rx_fs = float(self.dev.rx_sample_rate)
+        self.tx_fs = float(self.dev.tx_sample_rate)
+        self.adc_frequency = float(self.dev.adc_frequency)
+        self.dac_frequency = float(self.dev.dac_frequency)
+        self._saved = self._snapshot()
+
+    # -- ports -------------------------------------------------------------
+
+    def _discover_ports(self, output):
+        dev = self.dev
+        if output:
+            buffers = [dev._tx_channel_names, dev._tx2_channel_names]
+        else:
+            buffers = [dev._rx_channel_names, dev._rx2_channel_names]
+        counts = [len(names) // 2 for names in buffers]
+        ports = []
+        per_side = collections.Counter()
+        for buffer_number, count in enumerate(counts, start=1):
+            for index in range(count):
+                # The control device numbers its channels across both links:
+                # buffer 1's channels first, then buffer 2's.
+                ctrl_index = index if buffer_number == 1 else counts[0] + index
+                ctrl = "voltage{}_i".format(ctrl_index)
+                side = "A" if buffer_number == 1 else "B"
+                channel = dev._ctrl.find_channel(ctrl, output)
+                if channel is None:
+                    ctrl = None
+                elif "label" in channel.attrs:
+                    # e.g. "Side-B:FDDC0->CDDC0->ADC0"
+                    label = channel.attrs["label"].value
+                    if label.startswith("Side-") and len(label) > 5:
+                        side = label[5]
+                name = "{}{}".format(side, per_side[side])
+                per_side[side] += 1
+                ports.append(Port(name, buffer_number, index, ctrl, output))
+        return ports
+
+    def rx_port(self, name):
+        return next((p for p in self.rx_ports if p.name == name), None)
+
+    def tx_port(self, name):
+        return next((p for p in self.tx_ports if p.name == name), None)
+
+    def has_dds(self, port):
+        names = (
+            self.dev._dds_channel_names
+            if port.buffer == 1
+            else self.dev._dds2_channel_names
+        )
+        return len(names) > 0
+
+    # -- NCO attributes ----------------------------------------------------
+
+    def _get(self, port, attr):
+        return self.dev._get_iio_attr(port.ctrl, attr, port.output)
+
+    def _set(self, port, attr, value):
+        self.dev._set_iio_attr(port.ctrl, attr, port.output, value)
+
+    def _snapshot(self):
+        saved = []
+        for ports, attrs in ((self.rx_ports, _RX_NCO_ATTRS), (self.tx_ports, _TX_NCO_ATTRS)):
+            for port in ports:
+                if port.ctrl is None:
+                    continue
+                for attr in attrs:
+                    try:
+                        value = self.dev._get_iio_attr_str(port.ctrl, attr, port.output)
+                    except Exception as exc:  # attribute missing on this build
+                        print("[rf] cannot read {} {}: {}".format(port.name, attr, exc))
+                        continue
+                    saved.append((port, attr, value))
+        return saved
+
+    def configure(self, carrier_hz):
+        """Put every RX and TX on the same carrier with tones and fine NCOs off."""
+        for port in self.tx_ports:
+            if port.ctrl is None:
+                continue
+            self._set(port, "channel_nco_test_tone_en", 0)
+            self._set(port, "main_nco_test_tone_en", 0)
+            self._set(port, "channel_nco_frequency", 0)
+            self._set(port, "main_nco_frequency", int(carrier_hz))
+        for port in self.rx_ports:
+            if port.ctrl is None:
+                continue
+            self._set(port, "channel_nco_frequency", 0)
+            self._set(port, "main_nco_frequency", int(carrier_hz))
+
+    def restore(self):
+        """Stop every stimulus and put the NCO attributes back as found."""
+        for prefix in ("tx", "tx2", "rx", "rx2"):
+            destroy = getattr(self.dev, prefix + "_destroy_buffer", None)
+            if destroy is not None:
+                with contextlib.suppress(Exception):
+                    destroy()
+        with contextlib.suppress(Exception):
+            self._dds_off(1)
+        with contextlib.suppress(Exception):
+            self._dds_off(2)
+        for port, attr, value in self._saved:
+            try:
+                self._set(port, attr, value)
+            except Exception as exc:
+                print("[rf] cannot restore {} {}: {}".format(port.name, attr, exc))
+
+    def nco_frequency(self, port):
+        """Total NCO frequency (main + channel) currently set on ``port``, in Hz."""
+        if port.ctrl is None:
+            return 0.0
+        return float(self._get(port, "main_nco_frequency")) + float(
+            self._get(port, "channel_nco_frequency")
+        )
+
+    def expected_offset(self, tx, rx):
+        """Baseband frequency at ``rx`` of an unmodulated carrier from ``tx``."""
+        return self.nco_frequency(tx) - self.nco_frequency(rx)
+
+    # -- stimuli -----------------------------------------------------------
+
+    def _dds_off(self, buffer_number):
+        if buffer_number == 1:
+            self.dev.disable_dds()
+        elif getattr(self.dev, "_tx2", None) is not None:
+            self.dev._tx2.disable_dds()
+
+    def _tx_prefix(self, port):
+        return "tx" if port.buffer == 1 else "tx2"
+
+    @contextlib.contextmanager
+    def nco_tone(self, tx, offset_hz, scale=TONE_SCALE):
+        """Chip NCO test tone on ``tx``, ``offset_hz`` above the carrier."""
+        self._set(tx, "channel_nco_frequency", int(offset_hz))
+        self._set(tx, "channel_nco_test_tone_scale", float(scale))
+        self._set(tx, "channel_nco_test_tone_en", 1)
+        try:
+            time.sleep(SETTLE_S)
+            yield
+        finally:
+            self._set(tx, "channel_nco_test_tone_en", 0)
+            self._set(tx, "channel_nco_frequency", 0)
+
+    @contextlib.contextmanager
+    def dds_tone(self, tx, freq_hz, scale=TONE_SCALE):
+        """FPGA DDS single tone on ``tx`` at baseband frequency ``freq_hz``."""
+        getattr(self.dev, self._tx_prefix(tx) + "_destroy_buffer")()
+        single_tone = (
+            self.dev.dds_single_tone if tx.buffer == 1 else self.dev.dds2_single_tone
+        )
+        single_tone(int(freq_hz), scale, channel=tx.index)
+        try:
+            time.sleep(SETTLE_S)
+            yield
+        finally:
+            self._dds_off(tx.buffer)
+
+    @contextlib.contextmanager
+    def dma_tone(self, tx, freq_hz, scale=TONE_SCALE):
+        """Cyclic DMA buffer holding one tone on ``tx`` at baseband ``freq_hz``."""
+        prefix = self._tx_prefix(tx)
+        t = np.arange(N) / self.tx_fs
+        iq = scale * rf_utils.FULL_SCALE * np.exp(2j * np.pi * freq_hz * t)
+        getattr(self.dev, prefix + "_destroy_buffer")()
+        setattr(self.dev, prefix + "_cyclic_buffer", True)
+        setattr(self.dev, prefix + "_enabled_channels", [tx.index])
+        try:
+            (self.dev.tx if tx.buffer == 1 else self.dev.tx2)(iq)
+            time.sleep(SETTLE_S)
+            yield
+        finally:
+            getattr(self.dev, prefix + "_destroy_buffer")()
+
+    # -- capture -----------------------------------------------------------
+
+    def capture(self, ports):
+        """Capture ``N`` samples from each RX port. Returns ``{port name: samples}``."""
+        captured = {}
+        for buffer_number in (1, 2):
+            group = sorted(
+                (p for p in ports if p.buffer == buffer_number), key=lambda p: p.index
+            )
+            if not group:
+                continue
+            prefix = "rx" if buffer_number == 1 else "rx2"
+            getattr(self.dev, prefix + "_destroy_buffer")()
+            setattr(self.dev, prefix + "_enabled_channels", [p.index for p in group])
+            setattr(self.dev, prefix + "_buffer_size", N)
+            read = self.dev.rx if buffer_number == 1 else self.dev.rx2
+            try:
+                for _ in range(FLUSH):
+                    data = read()
+            finally:
+                getattr(self.dev, prefix + "_destroy_buffer")()
+            if len(group) == 1:
+                data = [data]
+            for port, samples in zip(group, data):
+                captured[port.name] = np.asarray(samples)
+        return captured
+
+
+class Run:
+    """State shared by the tests of one run: limits, results and the report."""
+
+    def __init__(self, bench, config, limits):
+        self.bench = bench
+        self.config = config or "unknown"
+        self.limits = limits
+        self.carrier_hz = pick_carrier(bench.adc_frequency, bench.dac_frequency, limits)
+        self.matrix_pairs = {}
+        self.report = {
+            "config": self.config,
+            "mode": "enforced" if limits is not None else "report-only",
+            "limits": limits,
+            "device": {
+                "rx_sample_rate": bench.rx_fs,
+                "tx_sample_rate": bench.tx_fs,
+                "adc_frequency": bench.adc_frequency,
+                "dac_frequency": bench.dac_frequency,
+                "carrier_hz": self.carrier_hz,
+                "rx_ports": [p._asdict() for p in bench.rx_ports],
+                "tx_ports": [p._asdict() for p in bench.tx_ports],
+                "dds": {p.name: bench.has_dds(p) for p in bench.tx_ports},
+            },
+            "tests": {},
+        }
+
+    @property
+    def enforced(self):
+        return self.limits is not None
+
+    def save(self):
+        rf_utils.write_report(self.report, REPORT_PATH)
+
+    def image_path(self, name):
+        return os.path.join(IMAGE_DIR, "rf_{}_{}.png".format(self.config, name))
+
+    def limit_pairs(self):
+        return dict(self.limits.get("pairs", [])) if self.enforced else {}
+
+    def peak_floor(self, kind):
+        floor = self.limits["peak_min_dbfs"]
+        return floor[kind] if isinstance(floor, dict) else floor
+
+    def target(self, tx_name):
+        """Return ``(tx, rx)`` ports to test for ``tx_name``, or skip the test."""
+        bench = self.bench
+        tx = bench.tx_port(tx_name)
+        if tx is None:
+            pytest.skip("this build has no TX port {}".format(tx_name))
+        if tx.ctrl is None:
+            pytest.skip("no control channel found for TX port {}".format(tx_name))
+        if self.enforced:
+            rx_name = self.limit_pairs().get(tx_name)
+            if rx_name is None:
+                pytest.skip(
+                    "TX {} has no loopback cable on {}".format(tx_name, self.config)
+                )
+            rx = bench.rx_port(rx_name)
+            assert rx is not None, "rf_limits names RX {} but the build has {}".format(
+                rx_name, [p.name for p in bench.rx_ports]
+            )
+            return tx, rx
+        # Report-only: measure wherever the matrix saw this TX best, falling
+        # back to the same-named RX port.
+        rx = bench.rx_port(self.matrix_pairs.get(tx_name) or tx_name)
+        if rx is None and bench.rx_ports:
+            rx = bench.rx_ports[0]
+        if rx is None:
+            pytest.skip("this build has no RX ports")
+        return tx, rx
+
+
+@pytest.fixture(scope="module")
+def bench(rf_uri):
+    instance = Bench(rf_uri)
+    yield instance
+    instance.restore()
+
+
+@pytest.fixture(scope="module")
+def rf_run(bench, rf_config, rf_limits):
+    run = Run(bench, rf_config, rf_limits)
+    bench.configure(run.carrier_hz)
+    run.report["device"]["nco_readback_hz"] = {
+        "rx": {p.name: bench.nco_frequency(p) for p in bench.rx_ports},
+        "tx": {p.name: bench.nco_frequency(p) for p in bench.tx_ports},
+    }
+    print(
+        "[rf] config={} mode={} carrier={:.3f} MHz rx_fs={:.3f} MSPS tx_fs={:.3f} MSPS".format(
+            run.config,
+            run.report["mode"],
+            run.carrier_hz / 1e6,
+            bench.rx_fs / 1e6,
+            bench.tx_fs / 1e6,
+        )
+    )
+    print("[rf] rx ports: {}".format([p.name for p in bench.rx_ports]))
+    print("[rf] tx ports: {}".format([p.name for p in bench.tx_ports]))
+    run.save()
+    yield run
+    run.save()
+
+
+def _frequency_tolerance(expected_hz, fs):
+    return max(abs(expected_hz) * 0.01, 2 * fs / N)
+
+
+def _tone_test(kind, tx_name, rf_run, record_property, with_sfdr=False):
+    """Drive one stimulus from ``tx_name``, measure it on its RX, record, enforce."""
+    bench = rf_run.bench
+    tx, rx = rf_run.target(tx_name)
+
+    if kind == "nco":
+        offset = int(bench.rx_fs * TONE_FRACTION)
+        stimulus = bench.nco_tone(tx, offset)
+        baseband = 0.0
+    else:
+        baseband = rf_utils.coherent_bin(
+            min(bench.rx_fs, bench.tx_fs) * TONE_FRACTION, bench.tx_fs, N
+        )
+        if kind == "dds":
+            if not bench.has_dds(tx):
+                pytest.skip("this build has no FPGA DDS on TX {}".format(tx_name))
+            stimulus = bench.dds_tone(tx, baseband)
+        else:
+            stimulus = bench.dma_tone(tx, baseband)
+
+    with stimulus:
+        expected = bench.expected_offset(tx, rx) + baseband
+        data = bench.capture([rx])[rx.name]
+
+    result = rf_utils.tone_level(data, bench.rx_fs, expected)
+    result.update(tx=tx.name, rx=rx.name, expected_hz=expected, stimulus=kind)
+    if with_sfdr:
+        result["sfdr_dbc"] = rf_utils.measure_sfdr(data, bench.rx_fs)
+
+    label = "sfdr" if with_sfdr else kind
+    title = "{} {} TX {} -> RX {}: {:.1f} dBFS @ {:.3f} MHz".format(
+        rf_run.config, label, tx.name, rx.name, result["peak_dbfs"], result["peak_hz"] / 1e6
+    )
+    if with_sfdr:
+        title += ", SFDR {:.1f} dBc".format(result["sfdr_dbc"])
+    print("[rf] " + title)
+    rf_utils.save_spectrum_png(
+        data,
+        bench.rx_fs,
+        title,
+        rf_run.image_path("{}_{}_to_{}".format(label, tx.name, rx.name)),
+        expected_hz=expected,
+    )
+    for key in ("peak_dbfs", "peak_hz", "freq_err_hz", "expected_hz", "sfdr_dbc"):
+        if key in result:
+            record_property("rf_" + key, round(result[key], 3))
+    record_property("rf_rx", rx.name)
+    rf_run.report["tests"]["{}/{}".format(label, tx.name)] = result
+    rf_run.save()
+
+    if not rf_run.enforced:
+        return result
+
+    tolerance = _frequency_tolerance(expected, bench.rx_fs)
+    assert abs(result["freq_err_hz"]) <= tolerance, (
+        "{} tone from TX {} expected at {:.0f} Hz on RX {}, strongest tone is at "
+        "{:.0f} Hz ({:.1f} dBFS)".format(
+            kind, tx.name, expected, rx.name, result["peak_hz"], result["peak_dbfs"]
+        )
+    )
+    floor = rf_run.peak_floor(kind)
+    assert result["peak_dbfs"] >= floor, (
+        "{} tone from TX {} is {:.1f} dBFS on RX {}, limit is {:.1f} dBFS".format(
+            kind, tx.name, result["peak_dbfs"], rx.name, floor
+        )
+    )
+    if with_sfdr:
+        sfdr_min = rf_run.limits["sfdr_min_dbc"]
+        assert result["sfdr_dbc"] >= sfdr_min, (
+            "SFDR from TX {} on RX {} is {:.1f} dBc, limit is {:.1f} dBc".format(
+                tx.name, rx.name, result["sfdr_dbc"], sfdr_min
+            )
+        )
+    return result
+
+
+def test_rf_loopback_matrix(rf_run, record_property):
+    """Level of each TX's NCO test tone on every RX: shows what is cabled to what."""
+    bench = rf_run.bench
+    assert bench.tx_ports and bench.rx_ports, "no TX or RX ports found on the device"
+    offset = int(bench.rx_fs * TONE_FRACTION)
+
+    # Reference: what every RX sees at the tone frequency with all tones off.
+    idle = bench.capture(bench.rx_ports)
+    baseline = {
+        rx.name: rf_utils.tone_level(idle[rx.name], bench.rx_fs, offset)["expected_dbfs"]
+        for rx in bench.rx_ports
+    }
+
+    matrix = {}
+    errors = {}
+    for tx in bench.tx_ports:
+        row = {rx.name: None for rx in bench.rx_ports}
+        try:
+            if tx.ctrl is None:
+                raise RuntimeError("no control channel for TX port " + tx.name)
+            with bench.nco_tone(tx, offset):
+                expected = {
+                    rx.name: bench.expected_offset(tx, rx) for rx in bench.rx_ports
+                }
+                data = bench.capture(bench.rx_ports)
+            for rx in bench.rx_ports:
+                row[rx.name] = rf_utils.tone_level(
+                    data[rx.name], bench.rx_fs, expected[rx.name]
+                )["expected_dbfs"]
+        except Exception as exc:  # keep going: the other rows are still useful
+            errors[tx.name] = "{}: {}".format(type(exc).__name__, exc)
+        matrix[tx.name] = row
+
+    pairs = rf_utils.best_pairs(matrix)
+    rf_run.matrix_pairs = {p["tx"]: p["rx"] for p in pairs if p["rx"] is not None}
+    rf_run.report.update(
+        matrix_dbfs=matrix,
+        matrix_baseline_dbfs=baseline,
+        matrix_pairs=pairs,
+        matrix_errors=errors,
+        matrix_tone_offset_hz=offset,
+    )
+    rf_run.save()
+    rf_utils.save_matrix_png(
+        matrix,
+        "{}: NCO test tone level, TX -> RX (dBFS)".format(rf_run.config),
+        rf_run.image_path("loopback_matrix"),
+    )
+    print("[rf] loopback matrix (dBFS), rows TX, columns RX")
+    print(rf_utils.format_matrix(dict(matrix, idle=baseline)))
+    for pair in pairs:
+        print("[rf] pair {}".format(pair))
+        record_property(
+            "rf_pair_" + pair["tx"],
+            "{} ({})".format(pair["rx"], "cabled" if pair["cabled"] else "not cabled"),
+        )
+
+    assert not errors, "stimulus or capture failed for TX ports: {}".format(errors)
+    if not rf_run.enforced:
+        return
+    by_tx = {p["tx"]: p for p in pairs}
+    floor = rf_run.peak_floor("nco")
+    for tx_name, rx_name in rf_run.limit_pairs().items():
+        pair = by_tx.get(tx_name)
+        assert pair is not None, "TX {} is in rf_limits but not on this build".format(
+            tx_name
+        )
+        assert pair["rx"] == rx_name, (
+            "TX {} should loop back to RX {} but is strongest on RX {} ({:.1f} dBFS)".format(
+                tx_name, rx_name, pair["rx"], pair["level_dbfs"]
+            )
+        )
+        assert pair["level_dbfs"] >= floor, (
+            "TX {} -> RX {} is {:.1f} dBFS, limit is {:.1f} dBFS".format(
+                tx_name, rx_name, pair["level_dbfs"], floor
+            )
+        )
+
+
+@pytest.mark.parametrize("tx_name", PORT_NAMES)
+def test_nco_tone_loopback(tx_name, rf_run, record_property):
+    """AD9084 NCO test tone from one TX arrives on its RX at the right frequency and level."""
+    _tone_test("nco", tx_name, rf_run, record_property)
+
+
+@pytest.mark.parametrize("tx_name", PORT_NAMES)
+def test_dds_tone_loopback(tx_name, rf_run, record_property):
+    """FPGA DDS tone from one TX arrives on its RX at the right frequency and level."""
+    _tone_test("dds", tx_name, rf_run, record_property)
+
+
+@pytest.mark.parametrize("tx_name", PORT_NAMES)
+def test_dma_cw_loopback(tx_name, rf_run, record_property):
+    """Tone played from a cyclic DMA buffer arrives on its RX at the right frequency and level."""
+    _tone_test("dma", tx_name, rf_run, record_property)
+
+
+@pytest.mark.parametrize("tx_name", PORT_NAMES)
+def test_sfdr(tx_name, rf_run, record_property):
+    """SFDR of a half-scale DMA tone looped from one TX to its RX."""
+    _tone_test("dma", tx_name, rf_run, record_property, with_sfdr=True)
