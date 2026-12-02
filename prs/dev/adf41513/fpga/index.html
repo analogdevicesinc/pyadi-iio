@@ -740,17 +740,17 @@ Content on this topic
 <dl class="py class">
 <dt class="sig sig-object py" id="adi.dds.dds">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.dds.</span></span><span class="sig-name descname"><span class="pre">dds</span></span><a class="headerlink" href="#adi.dds.dds" title="Link to this definition"></a></dt>
-<dd><p>DDS Signal generators: Each reference design contains two DDSs per channel.
-this allows for two complex tones to be generated per complex channel.</p>
+<dd><p>DDS Signal generators: Each reference design contains two DDSs per channel.</p>
+<p>this allows for two complex tones to be generated per complex channel.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.dds.dds.dds_dual_tone">
 <span class="sig-name descname"><span class="pre">dds_dual_tone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclusive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.dds.dds.dds_dual_tone" title="Link to this definition"></a></dt>
-<dd><p>Generate two tones simultaneously using the DDSs
-For complex data devices this will create two complex
+<dd><p>Generate two tones simultaneously using the DDSs.</p>
+<p>For complex data devices this will create two complex
 or single sided tones spectrally using four DDSs.
 For non-complex devices the tone will use two DDSs.</p>
 <dl class="simple">
-<dt>parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>frequency1: type=integer</dt><dd><p>Frequency of first tone in hertz of the generated tone.
 This must be less than 1/2 the sample rate.</p>
 </dd>
@@ -781,38 +781,38 @@ several channels with repeated calls.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.dds.dds.dds_enabled">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dds_enabled</span></span><a class="headerlink" href="#adi.dds.dds.dds_enabled" title="Link to this definition"></a></dt>
-<dd><p>DDS generator enable state</p>
+<dd><p>DDS generator enable state.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.dds.dds.dds_frequencies">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dds_frequencies</span></span><a class="headerlink" href="#adi.dds.dds.dds_frequencies" title="Link to this definition"></a></dt>
-<dd><p>Frequencies of DDSs in Hz</p>
+<dd><p>Frequencies of DDSs in Hz.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.dds.dds.dds_phases">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dds_phases</span></span><a class="headerlink" href="#adi.dds.dds.dds_phases" title="Link to this definition"></a></dt>
-<dd><p>Phases of DDS signal generators.
-Range in millidegrees [0,360000]</p>
+<dd><p>Phases of DDS signal generators.</p>
+<p>Range in millidegrees [0,360000].</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.dds.dds.dds_scales">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dds_scales</span></span><a class="headerlink" href="#adi.dds.dds.dds_scales" title="Link to this definition"></a></dt>
-<dd><p>Scale of DDS signal generators
-Ranges [0,1]</p>
+<dd><p>Scale of DDS signal generators.</p>
+<p>Ranges [0,1].</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.dds.dds.dds_single_tone">
 <span class="sig-name descname"><span class="pre">dds_single_tone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclusive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.dds.dds.dds_single_tone" title="Link to this definition"></a></dt>
-<dd><p>Generate a single tone using the DDSs
-For complex data devices this will create a complex
+<dd><p>Generate a single tone using the DDSs.</p>
+<p>For complex data devices this will create a complex
 or single sided tone spectrally using two DDSs.
 For non-complex devices the tone will use a single DDS.</p>
 <dl class="simple">
-<dt>parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>frequency: type=integer</dt><dd><p>Frequency in hertz of the generated tone. This must be
 less than 1/2 the sample rate.</p>
 </dd>
@@ -868,7 +868,7 @@ between transmit and receive data movement or captures.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.sync_start.sync_start.rx_sync_start">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_sync_start</span></span><a class="headerlink" href="#adi.sync_start.sync_start.rx_sync_start" title="Link to this definition"></a></dt>
-<dd><p>rx_sync_start: Issue a synchronisation request</p>
+<dd><p>rx_sync_start: Issue a synchronisation request.</p>
 <dl class="simple">
 <dt>Possible values are:</dt><dd><ul class="simple">
 <li><p><strong>arm</strong>: Writing this key will arm the trigger mechanism sensitive to an
@@ -891,13 +891,13 @@ This key self clears.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.sync_start.sync_start.rx_sync_start_available">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_sync_start_available</span></span><a class="headerlink" href="#adi.sync_start.sync_start.rx_sync_start_available" title="Link to this definition"></a></dt>
-<dd><p>rx_sync_start_available: Returns a list of possible keys used for rx_sync_start</p>
+<dd><p>rx_sync_start_available: Returns a list of possible keys used for rx_sync_start.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.sync_start.sync_start.tx_sync_start">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tx_sync_start</span></span><a class="headerlink" href="#adi.sync_start.sync_start.tx_sync_start" title="Link to this definition"></a></dt>
-<dd><p>tx_sync_start: Issue a synchronisation request</p>
+<dd><p>tx_sync_start: Issue a synchronisation request.</p>
 <dl class="simple">
 <dt>Possible values are:</dt><dd><ul class="simple">
 <li><p><strong>arm</strong>: Writing this key will arm the trigger mechanism sensitive to an
@@ -920,7 +920,7 @@ This key self clears.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.sync_start.sync_start.tx_sync_start_available">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tx_sync_start_available</span></span><a class="headerlink" href="#adi.sync_start.sync_start.tx_sync_start_available" title="Link to this definition"></a></dt>
-<dd><p>tx_sync_start_available: Returns a list of possible keys used for tx_sync_start</p>
+<dd><p>tx_sync_start_available: Returns a list of possible keys used for tx_sync_start.</p>
 </dd></dl>
 
 </dd></dl>
@@ -933,7 +933,7 @@ between transmit and receive data movement or captures.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.sync_start.sync_start_b.rx_b_sync_start">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_b_sync_start</span></span><a class="headerlink" href="#adi.sync_start.sync_start_b.rx_b_sync_start" title="Link to this definition"></a></dt>
-<dd><p>rx_b_sync_start: Issue a synchronisation request</p>
+<dd><p>rx_b_sync_start: Issue a synchronisation request.</p>
 <dl class="simple">
 <dt>Possible values are:</dt><dd><ul class="simple">
 <li><p><strong>arm</strong>: Writing this key will arm the trigger mechanism sensitive to an
@@ -956,13 +956,13 @@ This key self clears.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.sync_start.sync_start_b.rx_b_sync_start_available">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_b_sync_start_available</span></span><a class="headerlink" href="#adi.sync_start.sync_start_b.rx_b_sync_start_available" title="Link to this definition"></a></dt>
-<dd><p>rx_sync_start_available: Returns a list of possible keys used for rx_sync_start</p>
+<dd><p>rx_sync_start_available: Returns a list of possible keys used for rx_sync_start.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.sync_start.sync_start_b.tx_b_sync_start">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tx_b_sync_start</span></span><a class="headerlink" href="#adi.sync_start.sync_start_b.tx_b_sync_start" title="Link to this definition"></a></dt>
-<dd><p>tx_b_sync_start: Issue a synchronisation request</p>
+<dd><p>tx_b_sync_start: Issue a synchronisation request.</p>
 <dl class="simple">
 <dt>Possible values are:</dt><dd><ul class="simple">
 <li><p><strong>arm</strong>: Writing this key will arm the trigger mechanism sensitive to an
@@ -985,7 +985,7 @@ This key self clears.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.sync_start.sync_start_b.tx_b_sync_start_available">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tx_b_sync_start_available</span></span><a class="headerlink" href="#adi.sync_start.sync_start_b.tx_b_sync_start_available" title="Link to this definition"></a></dt>
-<dd><p>tx_sync_start_available: Returns a list of possible keys used for tx_sync_start</p>
+<dd><p>tx_sync_start_available: Returns a list of possible keys used for tx_sync_start.</p>
 </dd></dl>
 
 </dd></dl>

@@ -321,20 +321,20 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.ad5592r.ad5592r">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.ad5592r.</span></span><span class="sig-name descname"><span class="pre">ad5592r</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad5592r.ad5592r" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="../../buffers/#adi.rx_tx.rx" title="adi.rx_tx.rx"><code class="xref py py-class docutils literal notranslate"><span class="pre">rx</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">context_manager</span></code></p>
-<p>AD5592R and AD5593R SPI / I2C interface, 8-channel, 12-bit Confiburable ADC/DAC, digital GPIO</p>
-<dl>
-<dt>Analog I/O pins are configured in the device tree and can be ADC, DAC, or both. Channel attributes are as follows, where X corresponds to device channel number:</dt><dd><p>voltageX_adc.raw:              Raw 12-bit ADC code. read only for ADC channels</p>
-<p>voltageX_adc.scale:            ADC scale, millivolts per lsb</p>
-<p>voltageX_adc.scale_available:  Available scales, corresponding to Vref*1, Vref*2</p>
-<p>voltageX():                    Returns ADC reading in millivolts (read only)</p>
-<p>voltageX_dac.raw:              Raw 12-bit DAC code. read/write for DAC channels</p>
-<p>voltageX_dac.scale:            ADC scale, millivolts per lsb</p>
-<p>voltageX_dac.scale_available:  Available scales (corresponding to 1X/2X gain)</p>
-<p>voltageX(1234.5):              Sets/Returns ADC reading in millivolts</p>
-<p>temp.raw:                      Temperature raw value</p>
-<p>temp.scale:                    Temperature scale value</p>
-<p>temp.offset                    Temperature offset value</p>
-<p>temp():                        Returns temperature in degrees Celsius</p>
+<p>AD5592R and AD5593R SPI / I2C interface, 8-channel, 12-bit Confiburable ADC/DAC, digital GPIO.</p>
+<dl class="simple">
+<dt>Analog I/O pins are configured in the device tree and can be ADC, DAC, or both. Channel attributes are as follows, where X corresponds to device channel number:</dt><dd><p>voltageX_adc.raw:              Raw 12-bit ADC code. read only for ADC channels
+voltageX_adc.scale:            ADC scale, millivolts per lsb
+voltageX_adc.scale_available:  Available scales, corresponding to Vref*1, Vref*2
+voltageX():                    Returns ADC reading in millivolts (read only)
+voltageX_dac.raw:              Raw 12-bit DAC code. read/write for DAC channels
+voltageX_dac.scale:            ADC scale, millivolts per lsb
+voltageX_dac.scale_available:  Available scales (corresponding to 1X/2X gain)
+voltageX(1234.5):              Sets/Returns ADC reading in millivolts
+temp.raw:                      Temperature raw value
+temp.scale:                    Temperature scale value
+temp.offset                    Temperature offset value
+temp():                        Returns temperature in degrees Celsius</p>
 </dd>
 </dl>
 </dd></dl>
