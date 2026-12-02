@@ -22,6 +22,11 @@ from typing import Dict, List, Optional
 import iio
 import pytest
 
+# Reading every attribute can leave the device in a state the other tests
+# cannot work with, and the board is booted only once per session, so
+# conftest.py moves these tests to the end of the run.
+pytestmark = pytest.mark.run_last
+
 DEFAULT_XML_PATH = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "emu", "devices", "adsy1100.xml")
 )

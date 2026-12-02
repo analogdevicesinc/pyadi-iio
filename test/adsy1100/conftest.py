@@ -60,6 +60,28 @@ def pytest_addoption(parser):
     )
 
 
+def pytest_configure(config):
+    config.addinivalue_line(
+        "markers",
+        "run_last: run after every other collected test "
+        "(tests that can leave the device in a state other tests cannot use)",
+    )
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_collection_modifyitems(config, items):
+    """Move ``run_last`` tests to the end of the session, keeping their order.
+
+    The board is booted once per session, so a test that can upset the device
+    (the IIO attribute sweep reads every attribute, debug ones included) must
+    not run ahead of the tests that need a working datapath.
+    """
+    last = [item for item in items if item.get_closest_marker("run_last")]
+    if last:
+        rest = [item for item in items if not item.get_closest_marker("run_last")]
+        items[:] = rest + last
+
+
 def _wait_for_iiod_ready(uri: str, timeout: float = 30.0) -> None:
     """Poll until iiod accepts a libiio context."""
     if uri.startswith("xml:"):

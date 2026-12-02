@@ -29,7 +29,8 @@ spectrum viewer) and a PNG, the matrix test a Plotly figure JSON and a PNG.
 
 The board is booted once per session by the ``board`` fixture in
 ``conftest.py``; this module shares that boot with the smoke and IIO
-attribute tests.
+attribute tests. The IIO attribute tests are marked ``run_last`` and run after
+this module, because their sweep can leave the device in an unusable state.
 """
 import collections
 import contextlib
