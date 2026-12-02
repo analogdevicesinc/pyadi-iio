@@ -8,7 +8,7 @@ from adi.context_manager import context_manager
 
 
 class adf4159(context_manager, attribute):
-    """ADF4159 is a 13 GHz Fractional-N Frequency Synthesizer"""
+    """ADF4159 is a 13 GHz Fractional-N Frequency Synthesizer."""
 
     _device_name = "adf4159"
 
@@ -29,7 +29,6 @@ class adf4159(context_manager, attribute):
     @ramp_mode.setter
     def ramp_mode(self, value):
         """Get/Set the Ramp output mode."""
-
         valid = self._get_iio_attr_str(
             "altvoltage0", "ramp_mode_available", True, self._ctrl
         )

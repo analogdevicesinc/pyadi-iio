@@ -8,7 +8,7 @@ from adi.rx_tx import rx
 
 
 class ad5592r(rx, context_manager):
-    """AD5592R and AD5593R SPI / I2C interface, 8-channel, 12-bit Confiburable ADC/DAC, digital GPIO
+    """AD5592R and AD5593R SPI / I2C interface, 8-channel, 12-bit Confiburable ADC/DAC, digital GPIO.
 
     Analog I/O pins are configured in the device tree and can be ADC, DAC, or both. Channel attributes are as follows, where X corresponds to device channel number:
         voltageX_adc.raw:              Raw 12-bit ADC code. read only for ADC channels\n
@@ -90,7 +90,7 @@ ad5592r(uri="{self.uri}, device_name={self._device_name})"
             rx.__init__(self)
 
     class _channel_adc(attribute):
-        """AD5592R Input Voltage Channels"""
+        """AD5592R Input Voltage Channels."""
 
         # AD559XR ADC channel
         def __init__(self, ctrl, channel_name, output):
@@ -124,18 +124,19 @@ ad5592r(uri="{self.uri}, device_name={self._device_name})"
 
         @property
         def scale_available(self):
-            """Available scales"""
+            """Available scales."""
             return self._get_iio_attr(self.name, "scale_available", self._output)
 
         def __call__(self, mV=None):
-            """Convenience function, set / get voltages in SI units (millivolts)"""
+            """Convenience function, set / get voltages in SI units (millivolts)."""
             if mV is not None:
                 self.raw = int(float(mV) / float(self.scale))
             return self.raw * self.scale
 
     class _channel_dac(_channel_adc):
         """AD5592R Output Voltage Channels
-        (Add setter to raw property)"""
+        (Add setter to raw property).
+        """
 
         # AD559XR DAC channel
         def __init__(self, ctrl, channel_name, output):
@@ -151,7 +152,7 @@ ad5592r(uri="{self.uri}, device_name={self._device_name})"
             self._set_iio_attr(self.name, "raw", self._output, value)
 
     class _channel_temp(attribute):
-        """AD5592R Temperature Channel"""
+        """AD5592R Temperature Channel."""
 
         # AD559XR voltage channel
         def __init__(self, ctrl, channel_name, output):
@@ -175,5 +176,5 @@ ad5592r(uri="{self.uri}, device_name={self._device_name})"
             return self._get_iio_attr(self.name, "offset", self._output)
 
         def __call__(self, mV=None):
-            """Convenience function, get temperature in SI units (Degrees C)"""
+            """Convenience function, get temperature in SI units (Degrees C)."""
             return ((self.raw + self.offset) * self.scale) / 1000

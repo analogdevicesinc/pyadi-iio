@@ -6,7 +6,7 @@ from adi.device_base import rx_chan_comp
 
 
 class maxm86161(rx_chan_comp):
-    """MAXM86161 Integrated Optical Data Acquisition System (PPG AFE)
+    """MAXM86161 Integrated Optical Data Acquisition System (PPG AFE).
 
     Args:
         uri:

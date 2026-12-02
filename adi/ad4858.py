@@ -11,7 +11,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad4858_channel(attribute):
-    """ad4858 channel"""
+    """ad4858 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -95,7 +95,7 @@ class ad4858_channel(attribute):
 
 
 class ad4858(rx_chan_comp):
-    """AD4858 ADC"""
+    """AD4858 ADC."""
 
     channel = []  # type: ignore
     compatible_parts = ["ad4858"]

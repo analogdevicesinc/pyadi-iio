@@ -10,7 +10,7 @@ from adi.sync_start import sync_start
 
 
 class adrv9009(rx_tx, context_manager, sync_start):
-    """ADRV9009 Transceiver
+    """ADRV9009 Transceiver.
 
     parameters:
         uri: type=string
@@ -45,7 +45,8 @@ class adrv9009(rx_tx, context_manager, sync_start):
     @property
     def ensm_mode(self):
         """ensm_mode: Enable State Machine State Allows real time control over
-        the current state of the device. Options are: radio_on, radio_off"""
+        the current state of the device. Options are: radio_on, radio_off.
+        """
         return self._get_iio_dev_attr_str("ensm_mode")
 
     @ensm_mode.setter
@@ -54,7 +55,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def profile(self):
-        """Load profile file. Provide path to profile file to attribute"""
+        """Load profile file. Provide path to profile file to attribute."""
         return self._get_iio_dev_attr("profile_config")
 
     @profile.setter
@@ -69,7 +70,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def frequency_hopping_mode(self):
-        """frequency_hopping_mode: Set Frequency Hopping Mode"""
+        """frequency_hopping_mode: Set Frequency Hopping Mode."""
         return self._get_iio_attr("TRX_LO", "frequency_hopping_mode", True)
 
     @frequency_hopping_mode.setter
@@ -78,7 +79,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def frequency_hopping_mode_en(self):
-        """frequency_hopping_mode_en: Enable Frequency Hopping Mode"""
+        """frequency_hopping_mode_en: Enable Frequency Hopping Mode."""
         return self._get_iio_attr("TRX_LO", "frequency_hopping_mode_enable", True)
 
     @frequency_hopping_mode_en.setter
@@ -87,7 +88,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def calibrate_rx_phase_correction_en(self):
-        """calibrate_rx_phase_correction_en: Enable RX Phase Correction Calibration"""
+        """calibrate_rx_phase_correction_en: Enable RX Phase Correction Calibration."""
         return self._get_iio_dev_attr("calibrate_rx_phase_correction_en")
 
     @calibrate_rx_phase_correction_en.setter
@@ -96,7 +97,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def calibrate_rx_qec_en(self):
-        """calibrate_rx_qec_en: Enable RX QEC Calibration"""
+        """calibrate_rx_qec_en: Enable RX QEC Calibration."""
         return self._get_iio_dev_attr("calibrate_rx_qec_en")
 
     @calibrate_rx_qec_en.setter
@@ -105,7 +106,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def calibrate_tx_qec_en(self):
-        """calibrate_tx_qec_en: Enable TX QEC Calibration"""
+        """calibrate_tx_qec_en: Enable TX QEC Calibration."""
         return self._get_iio_dev_attr("calibrate_tx_qec_en")
 
     @calibrate_tx_qec_en.setter
@@ -114,7 +115,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def calibrate(self):
-        """calibrate: Trigger Calibration"""
+        """calibrate: Trigger Calibration."""
         return self._get_iio_dev_attr("calibrate")
 
     @calibrate.setter
@@ -124,7 +125,8 @@ class adrv9009(rx_tx, context_manager, sync_start):
     @property
     def gain_control_mode_chan0(self):
         """gain_control_mode_chan0: Mode of receive path AGC. Options are:
-        slow_attack, manual"""
+        slow_attack, manual.
+        """
         return self._get_iio_attr_str("voltage0", "gain_control_mode", False)
 
     @gain_control_mode_chan0.setter
@@ -134,7 +136,8 @@ class adrv9009(rx_tx, context_manager, sync_start):
     @property
     def gain_control_mode_chan1(self):
         """gain_control_mode_chan1: Mode of receive path AGC. Options are:
-        slow_attack, manual"""
+        slow_attack, manual.
+        """
         return self._get_iio_attr_str("voltage1", "gain_control_mode", False)
 
     @gain_control_mode_chan1.setter
@@ -143,7 +146,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def rx_quadrature_tracking_en_chan0(self):
-        """Enable Quadrature tracking calibration for RX1"""
+        """Enable Quadrature tracking calibration for RX1."""
         return self._get_iio_attr("voltage0", "quadrature_tracking_en", False)
 
     @rx_quadrature_tracking_en_chan0.setter
@@ -152,7 +155,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def rx_quadrature_tracking_en_chan1(self):
-        """Enable Quadrature tracking calibration for RX2"""
+        """Enable Quadrature tracking calibration for RX2."""
         return self._get_iio_attr("voltage1", "quadrature_tracking_en", False)
 
     @rx_quadrature_tracking_en_chan1.setter
@@ -162,7 +165,8 @@ class adrv9009(rx_tx, context_manager, sync_start):
     @property
     def rx_powerdown_en_chan0(self):
         """rx_powerdown_en_chan0: Enables/disables the RX1 signal paths
-        while in the ENSM radio_on state"""
+        while in the ENSM radio_on state.
+        """
         return self._get_iio_attr("voltage0", "powerdown", False)
 
     @rx_powerdown_en_chan0.setter
@@ -172,7 +176,8 @@ class adrv9009(rx_tx, context_manager, sync_start):
     @property
     def rx_powerdown_en_chan1(self):
         """rx_powerdown_en_chan1: Enables/disables the RX2 signal paths
-        while in the ENSM radio_on state"""
+        while in the ENSM radio_on state.
+        """
         return self._get_iio_attr("voltage1", "powerdown", False)
 
     @rx_powerdown_en_chan1.setter
@@ -182,7 +187,8 @@ class adrv9009(rx_tx, context_manager, sync_start):
     @property
     def rx_hardwaregain_chan0(self):
         """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage0", "hardwaregain", False)
 
     @rx_hardwaregain_chan0.setter
@@ -193,7 +199,8 @@ class adrv9009(rx_tx, context_manager, sync_start):
     @property
     def rx_hardwaregain_chan1(self):
         """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage1", "hardwaregain", False)
 
     @rx_hardwaregain_chan1.setter
@@ -204,7 +211,8 @@ class adrv9009(rx_tx, context_manager, sync_start):
     @property
     def obs_powerdown_en(self):
         """obs_powerdown_en: Enables/disables the ORX signal paths
-        while in the ENSM radio_on state"""
+        while in the ENSM radio_on state.
+        """
         return self._get_iio_attr("voltage2", "powerdown", False)
 
     @obs_powerdown_en.setter
@@ -213,7 +221,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def aux_obs_lo(self):
-        """aux_obs_lo: Carrier frequency of ORx path"""
+        """aux_obs_lo: Carrier frequency of ORx path."""
         return self._get_iio_attr("altvoltage1", "frequency", True)
 
     @aux_obs_lo.setter
@@ -222,7 +230,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def obs_quadrature_tracking_en(self):
-        """Enable Quadrature tracking calibration for ORX"""
+        """Enable Quadrature tracking calibration for ORX."""
         return self._get_iio_attr("voltage2", "quadrature_tracking_en", False)
 
     @obs_quadrature_tracking_en.setter
@@ -254,7 +262,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def tx_quadrature_tracking_en_chan0(self):
-        """Enable Quadrature tracking calibration for TX1"""
+        """Enable Quadrature tracking calibration for TX1."""
         return self._get_iio_attr("voltage0", "quadrature_tracking_en", True)
 
     @tx_quadrature_tracking_en_chan0.setter
@@ -263,7 +271,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def tx_quadrature_tracking_en_chan1(self):
-        """Enable Quadrature tracking calibration for TX2"""
+        """Enable Quadrature tracking calibration for TX2."""
         return self._get_iio_attr("voltage1", "quadrature_tracking_en", True)
 
     @tx_quadrature_tracking_en_chan1.setter
@@ -272,7 +280,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def tx_hardwaregain_chan0(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 0"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 0."""
         return self._get_iio_attr("voltage0", "hardwaregain", True)
 
     @tx_hardwaregain_chan0.setter
@@ -281,7 +289,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def tx_hardwaregain_chan1(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 1"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 1."""
         return self._get_iio_attr("voltage1", "hardwaregain", True)
 
     @tx_hardwaregain_chan1.setter
@@ -290,34 +298,34 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def rx_rf_bandwidth(self):
-        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path"""
+        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", False)
 
     @property
     def tx_rf_bandwidth(self):
-        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path"""
+        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", True)
 
     @property
     def rx_sample_rate(self):
-        """rx_sample_rate: Sample rate RX path in samples per second"""
+        """rx_sample_rate: Sample rate RX path in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", False)
 
     @property
     def orx_sample_rate(self):
         """orx_sample_rate: Sample rate ORX path in samples per second
-        This value will reflect the correct value when 8x decimator is enabled
+        This value will reflect the correct value when 8x decimator is enabled.
         """
         return self._get_iio_attr("voltage2", "sampling_frequency", False)
 
     @property
     def tx_sample_rate(self):
-        """tx_sample_rate: Sample rate TX path in samples per second"""
+        """tx_sample_rate: Sample rate TX path in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", True)
 
     @property
     def trx_lo(self):
-        """trx_lo: Carrier frequency of TX and RX path"""
+        """trx_lo: Carrier frequency of TX and RX path."""
         return self._get_iio_attr("altvoltage0", "frequency", True)
 
     @trx_lo.setter
@@ -326,7 +334,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def jesd204_fsm_ctrl(self):
-        """jesd204_fsm_ctrl: jesd204-fsm control"""
+        """jesd204_fsm_ctrl: jesd204-fsm control."""
         return self._get_iio_dev_attr("jesd204_fsm_ctrl")
 
     @jesd204_fsm_ctrl.setter
@@ -335,7 +343,7 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def jesd204_fsm_resume(self):
-        """jesd204_fsm_resume: jesd204-fsm resume"""
+        """jesd204_fsm_resume: jesd204-fsm resume."""
         return self._get_iio_dev_attr("jesd204_fsm_resume")
 
     @jesd204_fsm_resume.setter
@@ -344,22 +352,22 @@ class adrv9009(rx_tx, context_manager, sync_start):
 
     @property
     def jesd204_fsm_state(self):
-        """jesd204_fsm_state: jesd204-fsm state"""
+        """jesd204_fsm_state: jesd204-fsm state."""
         return self._get_iio_dev_attr_str("jesd204_fsm_state")
 
     @property
     def jesd204_fsm_paused(self):
-        """jesd204_fsm_paused: jesd204-fsm paused"""
+        """jesd204_fsm_paused: jesd204-fsm paused."""
         return self._get_iio_dev_attr("jesd204_fsm_paused")
 
     @property
     def jesd204_fsm_error(self):
-        """jesd204_fsm_error: jesd204-fsm error"""
+        """jesd204_fsm_error: jesd204-fsm error."""
         return self._get_iio_dev_attr("jesd204_fsm_error")
 
 
 class adrv9008_1(rx, context_manager, sync_start):
-    """ADRV9008-1 Receiver"""
+    """ADRV9008-1 Receiver."""
 
     def __init__(self, uri="", jesd_monitor=False, jesd=None):
         self.adrv9009 = adrv9009(uri, jesd_monitor, jesd)
@@ -376,7 +384,8 @@ class adrv9008_1(rx, context_manager, sync_start):
     @property
     def ensm_mode(self):
         """ensm_mode: Enable State Machine State Allows real time control over
-        the current state of the device. Options are: radio_on, radio_off"""
+        the current state of the device. Options are: radio_on, radio_off.
+        """
         return self.adrv9009.ensm_mode
 
     @ensm_mode.setter
@@ -385,7 +394,7 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def profile(self):
-        """Load profile file. Provide path to profile file to attribute"""
+        """Load profile file. Provide path to profile file to attribute."""
         return self.adrv9009.profile
 
     @profile.setter
@@ -394,7 +403,7 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def frequency_hopping_mode(self):
-        """frequency_hopping_mode: Set Frequency Hopping Mode"""
+        """frequency_hopping_mode: Set Frequency Hopping Mode."""
         return self._get_iio_attr("RX_LO", "frequency_hopping_mode", True)
 
     @frequency_hopping_mode.setter
@@ -403,7 +412,7 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def frequency_hopping_mode_en(self):
-        """frequency_hopping_mode_en: Enable Frequency Hopping Mode"""
+        """frequency_hopping_mode_en: Enable Frequency Hopping Mode."""
         return self._get_iio_attr("RX_LO", "frequency_hopping_mode_enable", True)
 
     @frequency_hopping_mode_en.setter
@@ -412,7 +421,7 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def calibrate_rx_phase_correction_en(self):
-        """calibrate_rx_phase_correction_en: Enable RX Phase Correction Calibration"""
+        """calibrate_rx_phase_correction_en: Enable RX Phase Correction Calibration."""
         return self.adrv9009.calibrate_rx_phase_correction_en
 
     @calibrate_rx_phase_correction_en.setter
@@ -421,7 +430,7 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def calibrate_rx_qec_en(self):
-        """calibrate_rx_qec_en: Enable RX QEC Calibration"""
+        """calibrate_rx_qec_en: Enable RX QEC Calibration."""
         return self.adrv9009.calibrate_rx_qec_en
 
     @calibrate_rx_qec_en.setter
@@ -430,7 +439,7 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def calibrate(self):
-        """calibrate: Trigger Calibration"""
+        """calibrate: Trigger Calibration."""
         return self.adrv9009.calibrate
 
     @calibrate.setter
@@ -440,7 +449,8 @@ class adrv9008_1(rx, context_manager, sync_start):
     @property
     def gain_control_mode_chan0(self):
         """gain_control_mode_chan0: Mode of receive path AGC. Options are:
-        slow_attack, manual"""
+        slow_attack, manual.
+        """
         return self.adrv9009.gain_control_mode_chan0
 
     @gain_control_mode_chan0.setter
@@ -450,7 +460,8 @@ class adrv9008_1(rx, context_manager, sync_start):
     @property
     def gain_control_mode_chan1(self):
         """gain_control_mode_chan1: Mode of receive path AGC. Options are:
-        slow_attack, manual"""
+        slow_attack, manual.
+        """
         return self.adrv9009.gain_control_mode_chan1
 
     @gain_control_mode_chan1.setter
@@ -459,7 +470,7 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def rx_quadrature_tracking_en_chan0(self):
-        """Enable Quadrature tracking calibration for RX1"""
+        """Enable Quadrature tracking calibration for RX1."""
         return self.adrv9009.rx_quadrature_tracking_en_chan0
 
     @rx_quadrature_tracking_en_chan0.setter
@@ -468,7 +479,7 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def rx_quadrature_tracking_en_chan1(self):
-        """Enable Quadrature tracking calibration for RX2"""
+        """Enable Quadrature tracking calibration for RX2."""
         return self.adrv9009.rx_quadrature_tracking_en_chan1
 
     @rx_quadrature_tracking_en_chan1.setter
@@ -478,7 +489,8 @@ class adrv9008_1(rx, context_manager, sync_start):
     @property
     def rx_powerdown_en_chan0(self):
         """rx_powerdown_en_chan0: Enables/disables the RX1 signal paths
-        while in the ENSM radio_on state"""
+        while in the ENSM radio_on state.
+        """
         return self.adrv9009.rx_powerdown_en_chan0
 
     @rx_powerdown_en_chan0.setter
@@ -488,7 +500,8 @@ class adrv9008_1(rx, context_manager, sync_start):
     @property
     def rx_powerdown_en_chan1(self):
         """rx_powerdown_en_chan1: Enables/disables the RX2 signal paths
-        while in the ENSM radio_on state"""
+        while in the ENSM radio_on state.
+        """
         return self.adrv9009.rx_powerdown_en_chan1
 
     @rx_powerdown_en_chan1.setter
@@ -498,7 +511,8 @@ class adrv9008_1(rx, context_manager, sync_start):
     @property
     def rx_hardwaregain_chan0(self):
         """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        gain_control_mode is set to 'manual'.
+        """
         return self.adrv9009.rx_hardwaregain_chan0
 
     @rx_hardwaregain_chan0.setter
@@ -509,7 +523,8 @@ class adrv9008_1(rx, context_manager, sync_start):
     @property
     def rx_hardwaregain_chan1(self):
         """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        gain_control_mode is set to 'manual'.
+        """
         return self.adrv9009.rx_hardwaregain_chan1
 
     @rx_hardwaregain_chan1.setter
@@ -519,17 +534,17 @@ class adrv9008_1(rx, context_manager, sync_start):
 
     @property
     def rx_rf_bandwidth(self):
-        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path"""
+        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path."""
         return self.adrv9009.rx_rf_bandwidth
 
     @property
     def rx_sample_rate(self):
-        """rx_sample_rate: Sample rate RX path in samples per second"""
+        """rx_sample_rate: Sample rate RX path in samples per second."""
         return self.adrv9009.rx_sample_rate
 
     @property
     def trx_lo(self):
-        """trx_lo: Carrier frequency of TX and RX path"""
+        """trx_lo: Carrier frequency of TX and RX path."""
         return self.adrv9009.trx_lo
 
     @trx_lo.setter
@@ -538,7 +553,7 @@ class adrv9008_1(rx, context_manager, sync_start):
 
 
 class adrv9008_2(tx, context_manager, sync_start):
-    """ADRV9008-2 Transmitter"""
+    """ADRV9008-2 Transmitter."""
 
     def __init__(self, uri="", jesd_monitor=False, jesd=None):
         self.adrv9009 = adrv9009(uri, jesd_monitor, jesd)
@@ -555,7 +570,8 @@ class adrv9008_2(tx, context_manager, sync_start):
     @property
     def ensm_mode(self):
         """ensm_mode: Enable State Machine State Allows real time control over
-        the current state of the device. Options are: radio_on, radio_off"""
+        the current state of the device. Options are: radio_on, radio_off.
+        """
         return self.adrv9009.ensm_mode
 
     @ensm_mode.setter
@@ -564,7 +580,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def profile(self):
-        """Load profile file. Provide path to profile file to attribute"""
+        """Load profile file. Provide path to profile file to attribute."""
         return self.adrv9009.profile
 
     @profile.setter
@@ -573,7 +589,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def frequency_hopping_mode(self):
-        """frequency_hopping_mode: Set Frequency Hopping Mode"""
+        """frequency_hopping_mode: Set Frequency Hopping Mode."""
         return self._get_iio_attr("TX_LO", "frequency_hopping_mode", True)
 
     @frequency_hopping_mode.setter
@@ -582,7 +598,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def frequency_hopping_mode_en(self):
-        """frequency_hopping_mode_en: Enable Frequency Hopping Mode"""
+        """frequency_hopping_mode_en: Enable Frequency Hopping Mode."""
         return self._get_iio_attr("TX_LO", "frequency_hopping_mode_enable", True)
 
     @frequency_hopping_mode_en.setter
@@ -591,7 +607,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def calibrate_tx_qec_en(self):
-        """calibrate_tx_qec_en: Enable TX QEC Calibration"""
+        """calibrate_tx_qec_en: Enable TX QEC Calibration."""
         return self.adrv9009.calibrate_tx_qec_en
 
     @calibrate_tx_qec_en.setter
@@ -600,7 +616,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def calibrate(self):
-        """calibrate: Trigger Calibration"""
+        """calibrate: Trigger Calibration."""
         return self.adrv9009.calibrate
 
     @calibrate.setter
@@ -609,7 +625,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def tx_quadrature_tracking_en_chan0(self):
-        """Enable Quadrature tracking calibration for TX1"""
+        """Enable Quadrature tracking calibration for TX1."""
         return self.adrv9009.tx_quadrature_tracking_en_chan0
 
     @tx_quadrature_tracking_en_chan0.setter
@@ -618,7 +634,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def tx_quadrature_tracking_en_chan1(self):
-        """Enable Quadrature tracking calibration for TX2"""
+        """Enable Quadrature tracking calibration for TX2."""
         return self.adrv9009.tx_quadrature_tracking_en_chan1
 
     @tx_quadrature_tracking_en_chan1.setter
@@ -627,7 +643,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def tx_hardwaregain_chan0(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 0"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 0."""
         return self.adrv9009.tx_hardwaregain_chan0
 
     @tx_hardwaregain_chan0.setter
@@ -636,7 +652,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def tx_hardwaregain_chan1(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 1"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 1."""
         return self.adrv9009.tx_hardwaregain_chan1
 
     @tx_hardwaregain_chan1.setter
@@ -645,17 +661,17 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def tx_rf_bandwidth(self):
-        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path"""
+        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path."""
         return self.adrv9009.tx_rf_bandwidth
 
     @property
     def tx_sample_rate(self):
-        """tx_sample_rate: Sample rate TX path in samples per second"""
+        """tx_sample_rate: Sample rate TX path in samples per second."""
         return self.adrv9009.tx_sample_rate
 
     @property
     def trx_lo(self):
-        """trx_lo: Carrier frequency of TX and RX path"""
+        """trx_lo: Carrier frequency of TX and RX path."""
         return self.adrv9009.trx_lo
 
     @trx_lo.setter
@@ -665,7 +681,8 @@ class adrv9008_2(tx, context_manager, sync_start):
     @property
     def obs_powerdown_en(self):
         """obs_powerdown_en: Enables/disables the ORX signal paths
-        while in the ENSM radio_on state"""
+        while in the ENSM radio_on state.
+        """
         return self.adrv9009.obs_powerdown_en
 
     @obs_powerdown_en.setter
@@ -674,7 +691,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def aux_obs_lo(self):
-        """aux_obs_lo: Carrier frequency of ORx path"""
+        """aux_obs_lo: Carrier frequency of ORx path."""
         return self.adrv9009.aux_obs_lo
 
     @aux_obs_lo.setter
@@ -683,7 +700,7 @@ class adrv9008_2(tx, context_manager, sync_start):
 
     @property
     def obs_quadrature_tracking_en(self):
-        """Enable Quadrature tracking calibration for ORX"""
+        """Enable Quadrature tracking calibration for ORX."""
         return self.adrv9009.obs_quadrature_tracking_en
 
     @obs_quadrature_tracking_en.setter
@@ -716,6 +733,6 @@ class adrv9008_2(tx, context_manager, sync_start):
     @property
     def orx_sample_rate(self):
         """orx_sample_rate: Sample rate ORX path in samples per second
-        This value will reflect the correct value when 8x decimator is enabled
+        This value will reflect the correct value when 8x decimator is enabled.
         """
         return self.adrv9009.orx_sample_rate

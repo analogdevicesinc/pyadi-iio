@@ -8,8 +8,7 @@ from adi.context_manager import context_manager
 
 
 class hmc7044(context_manager, attribute):
-    """
-    hmc7044 IIO Device Interface
+    """hmc7044 IIO Device Interface
     This class provides a Python interface for interacting with the HMC7044
     device via the Industrial I/O (IIO) framework.
     It allows users to access and modify device and channel attributes, as well

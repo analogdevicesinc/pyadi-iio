@@ -11,7 +11,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad405x_channel(attribute):
-    """AD405x channel"""
+    """AD405x channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -19,12 +19,12 @@ class ad405x_channel(attribute):
 
     @property
     def raw(self):
-        """AD405x channel raw value"""
+        """AD405x channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def offset(self):
-        """AD405x channel system calibration"""
+        """AD405x channel system calibration."""
         return self._get_iio_attr_str(self.name, "offset", False)
 
     @offset.setter
@@ -33,7 +33,7 @@ class ad405x_channel(attribute):
 
     @property
     def scale(self):
-        """AD405x channel scale"""
+        """AD405x channel scale."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     @scale.setter
@@ -42,7 +42,7 @@ class ad405x_channel(attribute):
 
 
 class ad405x(rx_chan_comp):
-    """AD405x ADC"""
+    """AD405x ADC."""
 
     compatible_parts = ["ad4052", "ad4050", "ad4062", "ad4060"]
     _device_name = ""
@@ -137,7 +137,7 @@ class ad405x(rx_chan_comp):
         self._set_iio_dev_attr("sampling_frequency", value)
 
     def to_volts(self, index, val):
-        """Converts raw value to SI"""
+        """Converts raw value to SI."""
         _scale = self.channel[index].scale
 
         ret = None

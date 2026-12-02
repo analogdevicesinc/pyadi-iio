@@ -9,7 +9,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ltc2378_channel(attribute):
-    """LTC2378 channel"""
+    """LTC2378 channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize an LTC2378 channel."""
@@ -18,27 +18,27 @@ class ltc2378_channel(attribute):
 
     @property
     def scale(self):
-        """Get scale value"""
+        """Get scale value."""
         return self._get_iio_attr(self.name, "scale", False)
 
     @scale.setter
     def scale(self, value):
-        """Set scale value"""
+        """Set scale value."""
         self._set_iio_attr(self.name, "scale", False, str(Decimal(value).real))
 
     @property
     def sampling_frequency(self):
-        """Get sampling frequency"""
+        """Get sampling frequency."""
         return self._get_iio_dev_attr("sampling_frequency", False)
 
     @sampling_frequency.setter
     def sampling_frequency(self, value):
-        """Set sampling frequency"""
+        """Set sampling frequency."""
         self._set_iio_dev_attr("sampling_frequency", value)
 
 
 class ltc2378(rx_chan_comp):
-    """LTC2378 ADC"""
+    """LTC2378 ADC."""
 
     _complex_data = False
     _device_name = ""
@@ -68,10 +68,10 @@ class ltc2378(rx_chan_comp):
 
     @property
     def sampling_frequency(self):
-        """Get sampling frequency"""
+        """Get sampling frequency."""
         return self._get_iio_dev_attr("sampling_frequency")
 
     @sampling_frequency.setter
     def sampling_frequency(self, value):
-        """Set sampling frequency"""
+        """Set sampling frequency."""
         self._set_iio_dev_attr("sampling_frequency", value)

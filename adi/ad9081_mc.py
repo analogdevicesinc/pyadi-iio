@@ -70,7 +70,7 @@ def _find_dev_with_buffers(ctx, output=False, contains=""):
 
 
 class ad9081_mc(ad9081):
-    """AD9081 Mixed-Signal Front End (MxFE) Multi-Chip Interface
+    """AD9081 Mixed-Signal Front End (MxFE) Multi-Chip Interface.
 
         This class is a generic interface for boards that utilize multiple AD9081
         devices.
@@ -340,7 +340,7 @@ class ad9081_mc(ad9081):
 
 
 class QuadMxFE(ad9081_mc):
-    """Quad AD9081 Mixed-Signal Front End (MxFE) Development System
+    """Quad AD9081 Mixed-Signal Front End (MxFE) Development System.
 
     parameters:
         uri: type=string
@@ -363,7 +363,7 @@ class QuadMxFE(ad9081_mc):
 
     @property
     def rx_dsa_gain(self):
-        """rx_dsa_gain: Receiver digital step attenuator gain"""
+        """rx_dsa_gain: Receiver digital step attenuator gain."""
         return self._get_iio_attr("voltage0", "hardwaregain", True, self._rx_dsa)
 
     @rx_dsa_gain.setter

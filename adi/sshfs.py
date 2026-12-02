@@ -8,7 +8,7 @@ import paramiko
 
 
 class sshfs:
-    """Minimal sshfs replacement"""
+    """Minimal sshfs replacement."""
 
     def __init__(self, address, username, password, sshargs=None):
         if address.startswith("ip:"):

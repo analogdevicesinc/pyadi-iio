@@ -12,7 +12,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ltc2983(rx_chan_comp):
-    """LTC2983 Multi-Sensor Temperature Measurement System"""
+    """LTC2983 Multi-Sensor Temperature Measurement System."""
 
     channel: OrderedDict = None
     _complex_data = False
@@ -37,7 +37,7 @@ class ltc2983(rx_chan_comp):
         )
 
     class _channel(attribute):
-        """LTC2983 channel"""
+        """LTC2983 channel."""
 
         def __init__(self, ctrl, channel_name):
             """Initialize an LTC2983 channel wrapper."""
@@ -46,21 +46,21 @@ class ltc2983(rx_chan_comp):
 
         @property
         def raw(self):
-            """Channel raw value"""
+            """Channel raw value."""
             return self._get_iio_attr(self.name, "raw", False)
 
         @property
         def scale(self):
-            """Channel scale factor"""
+            """Channel scale factor."""
             return float(self._get_iio_attr_str(self.name, "scale", False))
 
         @property
         def value(self):
-            """Value in real units"""
+            """Value in real units."""
             return self.raw * self.scale
 
     def convert(self, channel_name, val):
-        """Convert raw value(s) to real units"""
+        """Convert raw value(s) to real units."""
         if isinstance(channel_name, numbers.Integral):
             # self.channel is ordered
             channel_name = list(self.channel.keys())[channel_name]

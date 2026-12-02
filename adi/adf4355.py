@@ -7,7 +7,7 @@ from adi.context_manager import context_manager
 
 
 class adf4355(attribute, context_manager):
-    """ADF4355 Microwave Wideband Synthesizer with Integrated VCO
+    """ADF4355 Microwave Wideband Synthesizer with Integrated VCO.
 
     parameters:
         uri: type=string

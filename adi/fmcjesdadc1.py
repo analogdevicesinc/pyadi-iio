@@ -9,7 +9,7 @@ from adi.rx_tx import rx
 
 
 class fmcjesdadc1(ad9250):
-    """FMCJESDADC1 Four-Channel High Speed Data Acquisition FMC Board"""
+    """FMCJESDADC1 Four-Channel High Speed Data Acquisition FMC Board."""
 
     _split_cores = True
     _rx_channel_names = ["voltage0", "voltage1"]  # Recheck RX Channel Names
@@ -27,7 +27,8 @@ class fmcjesdadc1(ad9250):
     @property
     def test_mode_chan0(self):
         """test_mode_chan0: Select Test Mode. Options are:
-        off midscale_short pos_fullscale neg_fullscale checkerboard pn_long pn_short one_zero_toggle user ramp"""
+        off midscale_short pos_fullscale neg_fullscale checkerboard pn_long pn_short one_zero_toggle user ramp.
+        """
         return self._get_iio_attr("voltage0", "test_mode", False)
 
     @test_mode_chan0.setter
@@ -37,7 +38,8 @@ class fmcjesdadc1(ad9250):
     @property
     def test_mode_chan1(self):
         """test_mode_chan1: Select Test Mode. Options are:
-        off midscale_short pos_fullscale neg_fullscale checkerboard pn_long pn_short one_zero_toggle user ramp"""
+        off midscale_short pos_fullscale neg_fullscale checkerboard pn_long pn_short one_zero_toggle user ramp.
+        """
         return self._get_iio_attr("voltage1", "test_mode", False)
 
     @test_mode_chan1.setter

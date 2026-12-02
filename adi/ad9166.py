@@ -7,7 +7,7 @@ from adi.context_manager import context_manager
 
 
 class ad9166(attribute, context_manager):
-    """AD9166 Vector Signal Generator"""
+    """AD9166 Vector Signal Generator."""
 
     _complex_data = False
     channel = []  # type: ignore
@@ -26,7 +26,7 @@ class ad9166(attribute, context_manager):
 
     @property
     def sample_rate(self):
-        """sample_rate: Sets sampling frequency of the AD916x"""
+        """sample_rate: Sets sampling frequency of the AD916x."""
         return self._get_iio_dev_attr("sampling_frequency")
 
     @sample_rate.setter
@@ -39,7 +39,7 @@ class ad9166(attribute, context_manager):
 
     @property
     def temperature(self):
-        """temperature: Returns the AD916x Chip Temperature in Celsius"""
+        """temperature: Returns the AD916x Chip Temperature in Celsius."""
         temp = 0
         if self.temperature_enable:
             try:
@@ -57,12 +57,12 @@ class ad9166(attribute, context_manager):
 
     @property
     def temperature_code(self):
-        """temperature_code: Returns the AD916x Chip Temperature ADC code"""
+        """temperature_code: Returns the AD916x Chip Temperature ADC code."""
         return self._get_iio_attr(self._temp_sensor_name, "raw", False)
 
     @property
     def temperature_enable(self):
-        """temperature_enable: AD9166 Chip Temperature Measurement Enable
+        """temperature_enable: AD9166 Chip Temperature Measurement Enable.
 
         Options:
             True: Temperature measurement is enabled
@@ -138,7 +138,7 @@ class ad9166(attribute, context_manager):
 
     @property
     def tx_enable(self):
-        """tx_enable: AD9166 TX Enable
+        """tx_enable: AD9166 TX Enable.
 
         Options:
             True: TX is enabled (Datapath is connected to DAC)

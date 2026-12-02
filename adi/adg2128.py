@@ -59,8 +59,7 @@ class adg2128(context_manager, attribute):
         self._ldsw = value
 
     def add(self, addr):
-        """
-        Add device by its i2c address.
+        """Add device by its i2c address.
 
         Multiple devices may be added provided they all have their Y terminals
         connected (common Y configuration).
@@ -132,8 +131,7 @@ class adg2128(context_manager, attribute):
             self._xline[x][y] = closed
 
     def open_all(self):
-        """
-        Open all switches.
+        """Open all switches.
 
         For each device, iterate all x-y combinations and
         open all the switches at once.

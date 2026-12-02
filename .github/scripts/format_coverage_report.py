@@ -4,7 +4,8 @@
 # SPDX short identifier: ADIBSD
 
 """Filter IIO coverage results to hardware entries relevant to new device classes
-and generate a markdown report suitable for posting as a PR comment."""
+and generate a markdown report suitable for posting as a PR comment.
+"""
 
 import argparse
 import json

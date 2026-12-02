@@ -11,7 +11,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad7405_channel(attribute):
-    """AD7405 channel"""
+    """AD7405 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -19,17 +19,17 @@ class ad7405_channel(attribute):
 
     @property
     def scale(self):
-        """Get scale of voltage input"""
+        """Get scale of voltage input."""
         return float(self._get_iio_attr(self.name, "scale", False, self._ctrl))
 
     @property
     def offset(self):
-        """Get offset of voltage input"""
+        """Get offset of voltage input."""
         return int(self._get_iio_attr(self.name, "offset", False, self._ctrl))
 
 
 class ad7405(rx_chan_comp):
-    """AD7405 ADC"""
+    """AD7405 ADC."""
 
     compatible_parts = ["adum7701", "adum7702", "adum7703", "ad7405"]
     _complex_data = False
@@ -38,7 +38,7 @@ class ad7405(rx_chan_comp):
 
     @property
     def oversampling_ratio(self):
-        """Get oversampling ratio"""
+        """Get oversampling ratio."""
         return int(self._get_iio_dev_attr("oversampling_ratio", False))
 
     @oversampling_ratio.setter
@@ -52,7 +52,7 @@ class ad7405(rx_chan_comp):
 
     @property
     def oversampling_ratio_available(self):
-        """Return list of valid oversampling ratios"""
+        """Return list of valid oversampling ratios."""
         raw = self._get_iio_dev_attr("oversampling_ratio_available", False)
         if isinstance(raw, list):
             return raw

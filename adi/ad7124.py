@@ -9,7 +9,7 @@ from adi.device_base import rx_chan_comp
 
 
 class _ad7124_channel(attribute):
-    """AD7124 channel"""
+    """AD7124 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -17,7 +17,7 @@ class _ad7124_channel(attribute):
 
     @property
     def raw(self):
-        """AD7124 channel raw value"""
+        """AD7124 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
@@ -48,7 +48,7 @@ class _ad7124_channel(attribute):
 
     @property
     def scale(self):
-        """AD7124 channel scale(gain)"""
+        """AD7124 channel scale(gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     @scale.setter
@@ -57,7 +57,7 @@ class _ad7124_channel(attribute):
 
     @property
     def offset(self):
-        """AD7124 channel offset"""
+        """AD7124 channel offset."""
         return self._get_iio_attr(self.name, "offset", False)
 
     @property

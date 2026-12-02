@@ -151,7 +151,8 @@ class CN0566(adf4159, adar1000_array):
     def set_tx_sw_div(self, div_ratio):
         """Set TX switch toggle divide ratio. Possible values are:
         0 (direct TX_OUT control via gpio_tx_sw)
-        divide by 2, 4, 8, 16, 32, 64, 128"""
+        divide by 2, 4, 8, 16, 32, 64, 128.
+        """
         div_pin_map = {0: 0, 2: 1, 4: 2, 8: 3, 16: 4, 32: 5, 64: 6, 128: 7}
         if div_pin_map.__contains__(div_ratio):
             self._gpios.gpio_div_s0 = 0b001 & div_pin_map[div_ratio]
@@ -170,7 +171,8 @@ class CN0566(adf4159, adar1000_array):
         ----------
         verbose: type=bool
             Print each channel's information if true.
-        returns:
+
+        Returns:
             An array of all readings in SI units (deg. C, Volts)
         """
         board_temperature = self._monitor.temp0()
@@ -215,8 +217,7 @@ class CN0566(adf4159, adar1000_array):
         self.frequency = int(value / 4)
 
     def configure(self, device_mode="rx"):
-        """
-        Configure the device/beamformer properties like RAM bypass, Tr source etc.
+        """Configure the device/beamformer properties like RAM bypass, Tr source etc.
 
         Parameters
         ----------
@@ -325,8 +326,7 @@ class CN0566(adf4159, adar1000_array):
             file.close()
 
     def load_channel_cal(self, filename="channel_cal_val.pkl"):
-        """
-        Load channel gain compensation values, if not calibrated set all to 0.
+        """Load channel gain compensation values, if not calibrated set all to 0.
 
         Parameters
         ----------
@@ -371,7 +371,7 @@ class CN0566(adf4159, adar1000_array):
             self.pcal = [0.0] * 8
 
     def set_rx_hardwaregain(self, gain, apply_cal=True):
-        """Set Pluto channel gains
+        """Set Pluto channel gains.
 
         Parameters
         ----------
@@ -389,7 +389,7 @@ class CN0566(adf4159, adar1000_array):
             self.sdr.rx_hardwaregain_chan1 = int(gain)
 
     def set_all_gain(self, value=127, apply_cal=True):
-        """Set all channel gains to a single value
+        """Set all channel gains to a single value.
 
         Parameters
         ----------
@@ -455,14 +455,12 @@ class CN0566(adf4159, adar1000_array):
         apply_cal: type=bool
             Optionally apply phase calibration
 
-        Notes
-        -----
+        Notes:
         Each device has 4 channels but for top level channel numbers are 1 to 8 so took device number as Quotient of
         channel num div by 4 and channel of that dev is overall chan num minus 4 x that dev number. For e.g:
         if you want to set gain of channel at index 5 it is 6th channel or 2nd channel of 2nd device so 5//4 = 1
         i.e. index of 2nd device and (5 - 4*(5//4) = 1 i.e. index of channel
         """
-
         # list(self.devices.values())[chan_no // 4].channels[(chan_no - (4 * (chan_no // 4)))].rx_phase = phase_val
         # list(self.devices.values())[chan_no // 4].latch_rx_settings()
         if apply_cal is True:
@@ -475,15 +473,14 @@ class CN0566(adf4159, adar1000_array):
         self.latch_rx_settings()
 
     def set_beam_phase_diff(self, Ph_Diff):
-        """Set phase difference between the adjacent channels of devices
+        """Set phase difference between the adjacent channels of devices.
 
         Parameters
         ----------
         Ph-Diff: type=float
                 Ph_diff is the phase difference b/w the adjacent channels of devices
 
-        Notes
-        -----
+        Notes:
         A public method to sweep the phase value from -180 to 180 deg, calculate phase values of all the channel
         and set them. If we want beam angle at fixed angle you can pass angle value at which you want center lobe
 
@@ -491,7 +488,6 @@ class CN0566(adf4159, adar1000_array):
         list this creates a list of 4 items. Now write channel of each device, phase values acc to created list
         values. This is the structural integrity mentioned above.
         """
-
         # j = 0  # j is index of device and device indicate the adar1000 on which operation is currently done
         # for device in list(self.devices.values()):  # device in dict of all adar1000 connected
         #     channel_phase_value = []  # channel phase value to be written on ind channel
@@ -523,7 +519,7 @@ class CN0566(adf4159, adar1000_array):
     def SDR_init(self, SampleRate, TX_freq, RX_freq, Rx_gain, Tx_gain, buffer_size):
         """Initialize Pluto rev C for operation with the phaser. This is a convenience
             method that sets several default values, and provides a handle for a few
-            other CN0566 methods that need access (i.e. set_rx_hardwaregain())
+            other CN0566 methods that need access (i.e. set_rx_hardwaregain()).
 
         parameters
         ----------

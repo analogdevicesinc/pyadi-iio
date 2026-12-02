@@ -141,7 +141,7 @@ class compat_libiio_v0_rx:
         self._rxbuf = iio.Buffer(self._rxadc, self._rx_buffer_size, False)
 
     def _rx_buffered_data(self) -> Union[List[np.ndarray], np.ndarray]:
-        """_rx_buffered_data: Read data from RX buffer
+        """_rx_buffered_data: Read data from RX buffer.
 
         Returns:
             List of numpy arrays containing the data from the RX buffer that are

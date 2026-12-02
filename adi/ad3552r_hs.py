@@ -9,7 +9,7 @@ from adi.device_base import tx_chan_comp
 
 
 class ad3552r_hs_channel(attribute):
-    """AD3552R_HS channel"""
+    """AD3552R_HS channel."""
 
     def __init__(self, ctrl, channel_name, output):
         """Initialize an AD3552R_HS channel."""
@@ -19,7 +19,7 @@ class ad3552r_hs_channel(attribute):
 
     @property
     def sample_rate(self):
-        """Sample rate of the DAC"""
+        """Sample rate of the DAC."""
         return self._get_iio_attr(self.name, "sampling_frequency", True)
 
     @sample_rate.setter
@@ -29,27 +29,28 @@ class ad3552r_hs_channel(attribute):
     @property
     def raw(self):
         """Get channel raw value
-        DAC code in the range 0-65535"""
+        DAC code in the range 0-65535.
+        """
         return self._get_iio_attr(self.name, "raw", True)
 
     @raw.setter
     def raw(self, value):
-        """Set channel raw value"""
+        """Set channel raw value."""
         self._set_iio_attr(self.name, "raw", True, str(int(value)))
 
     @property
     def offset(self):
-        """Get channel offset"""
+        """Get channel offset."""
         return self._get_iio_attr_str(self.name, "offset", True)
 
     @offset.setter
     def offset(self, value):
-        """Set channel offset"""
+        """Set channel offset."""
         self._set_iio_attr(self.name, "offset", True, str(Decimal(value).real))
 
     @property
     def scale(self):
-        """Get channel scale"""
+        """Get channel scale."""
         return float(self._get_iio_attr_str(self.name, "scale", True))
 
     @scale.setter
@@ -58,7 +59,7 @@ class ad3552r_hs_channel(attribute):
 
 
 class ad3552r_hs(tx_chan_comp):
-    """AD3552R_HS DAC"""
+    """AD3552R_HS DAC."""
 
     _complex_data = False
     _device_name = "AD3552R_HS"
@@ -81,7 +82,7 @@ class ad3552r_hs(tx_chan_comp):
 
     @property
     def input_source(self):
-        """Input source of the DAC"""
+        """Input source of the DAC."""
         return self._get_iio_dev_attr_str("input_source", self._txdac)
 
     @input_source.setter
@@ -90,7 +91,7 @@ class ad3552r_hs(tx_chan_comp):
 
     @property
     def stream_status(self):
-        """Stream status of the DAC"""
+        """Stream status of the DAC."""
         return self._get_iio_dev_attr_str("stream_status", self._txdac)
 
     @stream_status.setter
@@ -99,7 +100,7 @@ class ad3552r_hs(tx_chan_comp):
 
     @property
     def output_range(self):
-        """Stream status of the DAC"""
+        """Stream status of the DAC."""
         return self._get_iio_dev_attr_str("output_range", self._txdac)
 
     @output_range.setter

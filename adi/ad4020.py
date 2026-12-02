@@ -11,7 +11,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad4020_channel(attribute):
-    """AD4020 channel"""
+    """AD4020 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -19,12 +19,12 @@ class ad4020_channel(attribute):
 
     @property
     def raw(self):
-        """AD4020 channel raw value"""
+        """AD4020 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """AD4020 channel scale"""
+        """AD4020 channel scale."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     @scale.setter
@@ -33,7 +33,7 @@ class ad4020_channel(attribute):
 
 
 class ad4000_channel(ad4020_channel):
-    """AD4000 channel"""
+    """AD4000 channel."""
 
     @property
     def sampling_frequency(self):
@@ -47,7 +47,7 @@ class ad4000_channel(ad4020_channel):
 
 
 class __ad40xx_sr(object):
-    """AD40xx sample rate control mixin class"""
+    """AD40xx sample rate control mixin class."""
 
     @property
     def sampling_frequency(self):
@@ -61,7 +61,7 @@ class __ad40xx_sr(object):
 
 
 class ad4020(rx_chan_comp):
-    """AD4020 device"""
+    """AD4020 device."""
 
     channel = []  # type: ignore
     compatible_parts = ["ad4020", "ad4021", "ad4022"]
@@ -72,7 +72,7 @@ class ad4020(rx_chan_comp):
 
 
 class ad4000(ad4020):
-    """AD4000 device"""
+    """AD4000 device."""
 
     compatible_parts = ["ad4000", "ad4004", "ad4008"]
     _rx_data_type = np.uint16
@@ -83,7 +83,7 @@ class ad4000(ad4020):
 
 
 class ad4001(ad4020, __ad40xx_sr):
-    """AD4001 device"""
+    """AD4001 device."""
 
     compatible_parts = ["ad4001", "ad4005"]
     _rx_data_type = np.int16
@@ -93,7 +93,7 @@ class ad4001(ad4020, __ad40xx_sr):
 
 
 class ad4002(ad4020):
-    """AD4002 device"""
+    """AD4002 device."""
 
     compatible_parts = ["ad4002", "ad4006", "ad4010"]
     _rx_data_type = np.uint32
@@ -104,7 +104,7 @@ class ad4002(ad4020):
 
 
 class ad4003(ad4020, __ad40xx_sr):
-    """AD4003 device"""
+    """AD4003 device."""
 
     compatible_parts = ["ad4003", "ad4007", "ad4011"]
     _rx_data_type = np.int32

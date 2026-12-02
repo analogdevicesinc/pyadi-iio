@@ -8,7 +8,7 @@ from adi.device_base import rx_def
 
 
 class adis16507(rx_def):
-    """ADIS16507 Precision, Miniature MEMS IMU"""
+    """ADIS16507 Precision, Miniature MEMS IMU."""
 
     _complex_data = False
     _rx_channel_names = [
@@ -40,7 +40,7 @@ class adis16507(rx_def):
 
     @property
     def sample_rate(self):
-        """sample_rate: Sample rate in samples per second"""
+        """sample_rate: Sample rate in samples per second."""
         return self._get_iio_dev_attr("sampling_frequency")
 
     @sample_rate.setter
@@ -50,7 +50,8 @@ class adis16507(rx_def):
     @property
     def filter_low_pass_3db_frequency(self):
         """filter_low_pass_3db_frequency: Bandwidth for the accelerometer and
-        gyroscope channels"""
+        gyroscope channels.
+        """
         return self._get_iio_dev_attr("filter_low_pass_3db_frequency")
 
     @filter_low_pass_3db_frequency.setter
@@ -59,7 +60,7 @@ class adis16507(rx_def):
 
     @property
     def current_timestamp_clock(self):
-        """current_timestamp_clock: Source clock for timestamps"""
+        """current_timestamp_clock: Source clock for timestamps."""
         return self._get_iio_dev_attr("current_timestamp_clock")
 
     @current_timestamp_clock.setter

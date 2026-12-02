@@ -181,7 +181,7 @@ class adis16XXX(rx, context_manager, ABC):
 
     @property
     def sample_rate(self):
-        """sample_rate: Sample rate in samples per second"""
+        """sample_rate: Sample rate in samples per second."""
         return self._get_iio_dev_attr("sampling_frequency")
 
     @sample_rate.setter
@@ -190,7 +190,7 @@ class adis16XXX(rx, context_manager, ABC):
 
     @property
     def current_timestamp_clock(self):
-        """current_timestamp_clock: Source clock for timestamps"""
+        """current_timestamp_clock: Source clock for timestamps."""
         return self._get_iio_dev_attr("current_timestamp_clock")
 
     @current_timestamp_clock.setter
@@ -362,27 +362,27 @@ class adis16XXX(rx, context_manager, ABC):
 
     @property
     def firmware_revision(self):
-        """firmware_revision: the firmware revision for the internal firmware"""
+        """firmware_revision: the firmware revision for the internal firmware."""
         return self._get_iio_debug_attr_str("firmware_revision")
 
     @property
     def firmware_date(self):
-        """firmware_date: the factory configuration date"""
+        """firmware_date: the factory configuration date."""
         return self._get_iio_debug_attr_str("firmware_date")
 
     @property
     def product_id(self):
-        """product_id: the numerical portion of the device number"""
+        """product_id: the numerical portion of the device number."""
         return self._get_iio_debug_attr("product_id")
 
     @property
     def serial_number(self):
-        """serial_number: lot specific serial number"""
+        """serial_number: lot specific serial number."""
         return self._get_iio_debug_attr_str("serial_number")
 
     @property
     def flash_count(self):
-        """flash_counter: flash memory write count"""
+        """flash_counter: flash memory write count."""
         return self._get_iio_debug_attr("flash_count")
 
     class _temp_channel(attribute):
@@ -394,17 +394,17 @@ class adis16XXX(rx, context_manager, ABC):
 
         @property
         def raw(self):
-            """ADIS16480 raw value"""
+            """ADIS16480 raw value."""
             return self._get_iio_attr(self.name, "raw", False)
 
         @property
         def scale(self):
-            """ADIS16480 scale value"""
+            """ADIS16480 scale value."""
             return self._get_iio_attr(self.name, "scale", False)
 
         @property
         def offset(self):
-            """ADIS16480 offset value"""
+            """ADIS16480 offset value."""
             return self._get_iio_attr(self.name, "offset", False)
 
     class _pressure_channel(attribute):
@@ -416,17 +416,17 @@ class adis16XXX(rx, context_manager, ABC):
 
         @property
         def raw(self):
-            """ADIS16480 raw value"""
+            """ADIS16480 raw value."""
             return self._get_iio_attr(self.name, "raw", False)
 
         @property
         def scale(self):
-            """ADIS16480 scale value"""
+            """ADIS16480 scale value."""
             return self._get_iio_attr(self.name, "scale", False)
 
         @property
         def calibbias(self):
-            """ADIS16480 calibration offset"""
+            """ADIS16480 calibration offset."""
             return self._get_iio_attr(self.name, "calibbias", False)
 
         @calibbias.setter
@@ -442,7 +442,7 @@ class adis16XXX(rx, context_manager, ABC):
 
         @property
         def filter_low_pass_3db_frequency(self):
-            """ADIS16480 channel bandwidth"""
+            """ADIS16480 channel bandwidth."""
             return self._get_iio_attr(self.name, "filter_low_pass_3db_frequency", False)
 
         @filter_low_pass_3db_frequency.setter
@@ -458,7 +458,7 @@ class adis16XXX(rx, context_manager, ABC):
 
         @property
         def calibscale(self):
-            """ADIS16480 calibscale value"""
+            """ADIS16480 calibscale value."""
             return self._get_iio_attr(self.name, "calibscale", False)
 
         @calibscale.setter
@@ -611,7 +611,7 @@ class adis16XXX_with_mag(adis16XXX):
 
 
 class adis16375(adis16XXX):
-    """ADIS16375 Low Profile, Low Noise Six Degrees of Freedom Inertial Sensor
+    """ADIS16375 Low Profile, Low Noise Six Degrees of Freedom Inertial Sensor.
 
     Args:
         uri: URI of IIO context with ADIS16375 device
@@ -623,7 +623,7 @@ class adis16375(adis16XXX):
 
 
 class adis16480(adis16XXX_with_mag):
-    """ADIS16480 Ten Degrees of Freedom Inertial Sensor with Dynamic Orientation Outputs
+    """ADIS16480 Ten Degrees of Freedom Inertial Sensor with Dynamic Orientation Outputs.
 
     Args:
         uri: URI of IIO context with ADIS16480 device
@@ -635,7 +635,7 @@ class adis16480(adis16XXX_with_mag):
 
 
 class adis16485(adis16XXX):
-    """ADIS16485 Tactical Grade Six Degrees of Freedom MEMS Inertial Sensor
+    """ADIS16485 Tactical Grade Six Degrees of Freedom MEMS Inertial Sensor.
 
     Args:
         uri: URI of IIO context with ADIS16485 device
@@ -647,7 +647,7 @@ class adis16485(adis16XXX):
 
 
 class adis16488(adis16XXX_with_mag):
-    """ADIS16488  Tactical Grade Ten Degrees of Freedom Inertial Sensor
+    """ADIS16488  Tactical Grade Ten Degrees of Freedom Inertial Sensor.
 
     Args:
         uri: URI of IIO context with ADIS16488 device
@@ -659,7 +659,7 @@ class adis16488(adis16XXX_with_mag):
 
 
 class adis16490(adis16XXX):
-    """ADIS16490 Tactical Grade, Six Degrees of Freedom Inertial Sensor
+    """ADIS16490 Tactical Grade, Six Degrees of Freedom Inertial Sensor.
 
     Args:
         uri: URI of IIO context with ADIS16490 device
@@ -671,7 +671,7 @@ class adis16490(adis16XXX):
 
 
 class adis16495(adis16XXX):
-    """ADIS16495-X Tactical Grade, Six Degrees of Freedom Inertial Sensor
+    """ADIS16495-X Tactical Grade, Six Degrees of Freedom Inertial Sensor.
 
     This class is compatible with the following parts:
     - adis16495-1
@@ -688,7 +688,7 @@ class adis16495(adis16XXX):
 
 
 class adis16497(adis16XXX):
-    """ADIS16497-X Ten Degrees of Freedom Inertial Sensor with Dynamic Orientation Outputs
+    """ADIS16497-X Ten Degrees of Freedom Inertial Sensor with Dynamic Orientation Outputs.
 
     This class is compatible with the following parts:
     - adis16497-1
@@ -700,7 +700,7 @@ class adis16497(adis16XXX):
 
 
 class adis16545(adis16XXX_with_delta_angl):
-    """ADIS16545-X Tactical Grade, Six Degrees of Freedom Inertial Sensor
+    """ADIS16545-X Tactical Grade, Six Degrees of Freedom Inertial Sensor.
 
     This class is compatible with the following parts:
     - adis16545-1
@@ -717,7 +717,7 @@ class adis16545(adis16XXX_with_delta_angl):
 
 
 class adis16547(adis16XXX_with_delta_angl):
-    """ADIS16547-X Tactical Grade, Six Degrees of Freedom Inertial Sensors
+    """ADIS16547-X Tactical Grade, Six Degrees of Freedom Inertial Sensors.
 
     This class is compatible with the following parts:
     - adis16547-1
