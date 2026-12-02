@@ -8,6 +8,7 @@ from time import sleep
 import numpy as np
 
 import adi
+from adi import compat
 from adi.adar1000 import adar1000_array
 from adi.adf4159 import adf4159
 
@@ -553,8 +554,8 @@ class CN0566(adf4159, adar1000_array):
         ]  # enable Rx1 (voltage0) and Rx2 (voltage1)
         self.sdr.gain_control_mode_chan0 = "manual"  # We must be in manual gain control mode (otherwise we won't see the peaks and nulls!)
         self.sdr.gain_control_mode_chan1 = "manual"  # We must be in manual gain control mode (otherwise we won't see the peaks and nulls!)
-        self.sdr._rxadc.set_kernel_buffers_count(
-            1
+        compat.set_rx_kernel_buffers_count(
+            self.sdr, 1
         )  # Default is 4 Rx buffers are stored, but we want to change and immediately measure the result, so buffers=1
         rx = self.sdr._ctrl.find_channel("voltage0")
         rx.attrs[

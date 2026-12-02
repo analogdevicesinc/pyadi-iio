@@ -4,6 +4,7 @@
 
 import numpy as np
 
+from adi import compat
 from adi.ad9083 import ad9083
 from adi.adf5610 import adf5610
 from adi.adl5960 import adl5960
@@ -33,4 +34,4 @@ class fmcvna(adrf5720, ad9083, admv8818, genmux, adf5610, adl5960):
         ad9083.__init__(self, uri)
         one_bit_adc_dac.__init__(self, uri)
 
-        self._rxadc.set_kernel_buffers_count(1)
+        compat.set_rx_kernel_buffers_count(self, 1)

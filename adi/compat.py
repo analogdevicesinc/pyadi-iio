@@ -15,6 +15,20 @@ def _is_libiio_v1() -> bool:
     return v[0] >= 1
 
 
+def set_rx_kernel_buffers_count(dev, count: int) -> None:
+    """Set the number of RX kernel buffers for a device, for libiio v0.X and v1.X.
+
+    libiio v0.X exposes this as ``set_kernel_buffers_count`` on the RX device.
+    libiio v1.X has no such call; the number of buffers (blocks) is chosen when
+    the RX stream is created, so it is stored in ``_rx_buffer_num_blocks``. Call
+    this before the first RX capture (the stream is created lazily).
+    """
+    if _is_libiio_v1():
+        dev._rx_buffer_num_blocks = count
+    else:
+        dev._rxadc.set_kernel_buffers_count(count)
+
+
 class compat_libiio_v1_rx:
     """Compatibility class for libiio v1.X RX."""
 

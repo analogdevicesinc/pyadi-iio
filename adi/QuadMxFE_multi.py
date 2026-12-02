@@ -5,6 +5,7 @@
 import time
 from typing import List
 
+from adi import compat
 from adi.ad9081_mc import QuadMxFE
 
 
@@ -54,7 +55,7 @@ class QuadMxFE_multi(object):
             self.secondaries.append(QuadMxFE(uri=uri))
 
         for dev in self.secondaries + [self.primary]:
-            dev._rxadc.set_kernel_buffers_count(1)
+            compat.set_rx_kernel_buffers_count(dev, 1)
 
         self.primary._clock_chip_ext = self.primary._ctx.find_device("hmc7044-ext")
 

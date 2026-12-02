@@ -6,6 +6,7 @@ import datetime
 import time
 from typing import List
 
+from adi import compat
 from adi.adrv9009_zu11eg import adrv9009_zu11eg
 from adi.adrv9009_zu11eg_fmcomms8 import adrv9009_zu11eg_fmcomms8
 from adi.jesd import jesd as jesd_api
@@ -84,7 +85,7 @@ class adrv9009_zu11eg_multi(object):
                 )
 
         for dev in self.secondaries + [self.primary]:
-            dev._rxadc.set_kernel_buffers_count(1)
+            compat.set_rx_kernel_buffers_count(dev, 1)
 
     def reinitialize(self):
         """reinitialize: reinitialize all transceivers"""
