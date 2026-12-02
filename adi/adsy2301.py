@@ -41,6 +41,7 @@ import warnings
 import importlib
 from typing import List
 import adi
+from adi import compat
 from adi.adar1000 import adar1000_array
 from adi.adf4382 import adf4382
 from adi.admv1320 import admv1320
@@ -965,7 +966,7 @@ def sdr_init(dev):
     print("Calibration triggered on both chips")
 
     # RX buffer configuration
-    dev.ADRV9009._rxadc.set_kernel_buffers_count(1)
+    compat.set_rx_kernel_buffers_count(dev.ADRV9009, 1)
     dev.ADRV9009.rx_enabled_channels = [0, 1, 2, 3]
     dev.ADRV9009.rx_buffer_size = 2 ** 12  # 4096 samples per capture
     dev.ADRV9009.dds_phases = []
@@ -1649,31 +1650,32 @@ def fft(complex_data, combined_waveforms, tone_type):
     real_data = data.real.astype(np.int32)
     imag_data = data.imag.astype(np.int32)
     tone_type = tone_type.lower()
-    if tone_type == "twotone" and os.path.exists("rx_2tone.json"):
-        try:
-            with open('rx_2tone.json', 'r') as file:
-                fft_settings = json.load(file)
-        except FileNotFoundError:
-            print("File not found.")
-        except json.JSONDecodeError:
-            print("Error decoding JSON.")
-    elif tone_type == "onetone" and os.path.exists("rx_1tone.json"):
-        try:
-            with open('rx_1tone.json', 'r') as file:
-                fft_settings = json.load(file)
-        except FileNotFoundError:
-            print("File not found.")
-        except json.JSONDecodeError:
-            print("Error decoding JSON.")
-    else:
+    if tone_type not in ("onetone", "twotone"):
         raise ValueError('tone_type type unsupported. OneTone or TwoTone are acceptable types.')
-    
+    settings_name = "rx_1tone.json" if tone_type == "onetone" else "rx_2tone.json"
+
+    # Look in the current directory first, then in the repo root (next to the adi package)
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    settings_path = next(
+        (p for p in (settings_name, os.path.join(repo_root, settings_name)) if os.path.exists(p)),
+        None,
+    )
+    if settings_path is None:
+        raise FileNotFoundError(
+            f"{settings_name} not found in the current directory ({os.getcwd()}) or in {repo_root}"
+        )
+    try:
+        with open(settings_path, 'r') as file:
+            fft_settings = json.load(file)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Error decoding {settings_path}: {e}") from e
+
     # Fourier analysis configuration
-    if file.name == "rx_1tone.json":
+    if tone_type == "onetone":
         key = "fa"
         gn.mgr_remove(key)
         gn.fa_create(key)
-        gn.fa_load(file.name, key)
+        gn.fa_load(settings_path, key)
     else:
         raise AttributeError("Have not coded rx_2tone.json for genalyzer yet")
     
