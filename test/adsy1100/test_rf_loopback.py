@@ -150,19 +150,35 @@ class Bench:
         return saved
 
     def configure(self, carrier_hz):
-        """Put every RX and TX on the same carrier with tones and fine NCOs off."""
+        """Put every RX and TX on the same carrier with tones and fine NCOs off.
+
+        Returns ``{"<port> <attr>": error}`` for writes the device rejected
+        instead of raising, so one unsupported attribute does not cost the
+        whole run its measurements. Expected tone frequencies are computed
+        from NCO readbacks, so they stay right even then.
+        """
+        errors = {}
+
+        def write(port, attr, value):
+            try:
+                self._set(port, attr, value)
+            except Exception as exc:
+                key = "{} {} {}".format("tx" if port.output else "rx", port.name, attr)
+                errors[key] = "{}: {}".format(type(exc).__name__, exc)
+
         for port in self.tx_ports:
             if port.ctrl is None:
                 continue
-            self._set(port, "channel_nco_test_tone_en", 0)
-            self._set(port, "main_nco_test_tone_en", 0)
-            self._set(port, "channel_nco_frequency", 0)
-            self._set(port, "main_nco_frequency", int(carrier_hz))
+            write(port, "channel_nco_test_tone_en", 0)
+            write(port, "main_nco_test_tone_en", 0)
+            write(port, "channel_nco_frequency", 0)
+            write(port, "main_nco_frequency", int(carrier_hz))
         for port in self.rx_ports:
             if port.ctrl is None:
                 continue
-            self._set(port, "channel_nco_frequency", 0)
-            self._set(port, "main_nco_frequency", int(carrier_hz))
+            write(port, "channel_nco_frequency", 0)
+            write(port, "main_nco_frequency", int(carrier_hz))
+        return errors
 
     def restore(self):
         """Stop every stimulus and put the NCO attributes back as found."""
@@ -357,7 +373,9 @@ def bench(rf_uri):
 @pytest.fixture(scope="module")
 def rf_run(bench, rf_config, rf_limits):
     run = Run(bench, rf_config, rf_limits)
-    bench.configure(run.carrier_hz)
+    run.report["configure_errors"] = bench.configure(run.carrier_hz)
+    for key, error in run.report["configure_errors"].items():
+        print("[rf] configure failed: {}: {}".format(key, error))
     run.report["device"]["nco_readback_hz"] = {
         "rx": {p.name: bench.nco_frequency(p) for p in bench.rx_ports},
         "tx": {p.name: bench.nco_frequency(p) for p in bench.tx_ports},
@@ -516,6 +534,11 @@ def test_rf_loopback_matrix(rf_run, record_property):
         )
 
     assert not errors, "stimulus or capture failed for TX ports: {}".format(errors)
+    assert not rf_run.report["configure_errors"], (
+        "could not put every port on the test carrier: {}".format(
+            rf_run.report["configure_errors"]
+        )
+    )
     if not rf_run.enforced:
         return
     by_tx = {p["tx"]: p for p in pairs}
