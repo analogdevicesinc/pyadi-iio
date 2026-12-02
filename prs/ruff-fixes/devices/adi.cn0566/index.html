@@ -546,10 +546,11 @@ provides a handle for a few other CN0566 methods that need access
 <dt class="sig sig-object py" id="adi.cn0566.CN0566.set_beam_phase_diff">
 <span class="sig-name descname"><span class="pre">set_beam_phase_diff</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Ph_Diff</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.cn0566.CN0566.set_beam_phase_diff" title="Link to this definition"></a></dt>
 <dd><p>Set phase difference between the adjacent channels of devices.</p>
-<section id="id7">
-<h2>Parameters<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <dl class="simple">
-<dt>Ph-Diff: type=float</dt><dd><p>Ph_diff is the phase difference b/w the adjacent channels of devices</p>
+<dt>Args:</dt><dd><dl class="simple">
+<dt>Ph_Diff: type=float</dt><dd><p>Ph_diff is the phase difference b/w the adjacent channels of devices</p>
+</dd>
+</dl>
 </dd>
 </dl>
 <p>Notes:
@@ -558,15 +559,14 @@ and set them. If we want beam angle at fixed angle you can pass angle value at w
 <p>Create an empty list. Based on the device number and channel of that device append phase value to that empty
 list this creates a list of 4 items. Now write channel of each device, phase values acc to created list
 values. This is the structural integrity mentioned above.</p>
-</section>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.cn0566.CN0566.set_chan_gain">
 <span class="sig-name descname"><span class="pre">set_chan_gain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chan_no</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain_val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">apply_cal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.cn0566.CN0566.set_chan_gain" title="Link to this definition"></a></dt>
 <dd><p>Setl gain of the individua channel/s.</p>
-<section id="id8">
-<h2>Parameters<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<section id="id7">
+<h2>Parameters<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <dl class="simple">
 <dt>chan_no: type=int</dt><dd><p>It is the index of channel whose gain you want to set</p>
 </dd>
@@ -582,8 +582,8 @@ values. This is the structural integrity mentioned above.</p>
 <dt class="sig sig-object py" id="adi.cn0566.CN0566.set_chan_phase">
 <span class="sig-name descname"><span class="pre">set_chan_phase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chan_no</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase_val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">apply_cal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.cn0566.CN0566.set_chan_phase" title="Link to this definition"></a></dt>
 <dd><p>Setl phase of the individua channel/s.</p>
-<section id="id9">
-<h2>Parameters<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="id8">
+<h2>Parameters<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
 <dl class="simple">
 <dt>chan_no: type=int</dt><dd><p>It is the index of channel whose gain you want to set</p>
 </dd>
@@ -604,8 +604,8 @@ i.e. index of 2nd device and (5 - 4*(5//4) = 1 i.e. index of channel</p>
 <dt class="sig sig-object py" id="adi.cn0566.CN0566.set_rx_hardwaregain">
 <span class="sig-name descname"><span class="pre">set_rx_hardwaregain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">apply_cal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.cn0566.CN0566.set_rx_hardwaregain" title="Link to this definition"></a></dt>
 <dd><p>Set Pluto channel gains.</p>
-<section id="id10">
-<h2>Parameters<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<section id="id9">
+<h2>Parameters<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
 <dl class="simple">
 <dt>gain: type=float</dt><dd><p>Gain to set both channels to</p>
 </dd>

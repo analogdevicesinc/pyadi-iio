@@ -346,6 +346,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.cn0556.cn0556">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.cn0556.</span></span><span class="sig-name descname"><span class="pre">cn0556</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ip:analog.local'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.cn0556.cn0556" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="../adi.cn0554/#adi.cn0554.cn0554" title="adi.cn0554.cn0554"><code class="xref py py-class docutils literal notranslate"><span class="pre">cn0554</span></code></a></p>
+<p>CN0556 Programmable High Current and Voltage Source/Sink Power Supply.</p>
 <p>The CN0556 class inherits features from the CN0554 (providing full
 control and monitoring of the input and output voltages and currents)
 and the one_bit_adc_dac (sets the mode of the regulator to either Buck
@@ -368,8 +369,9 @@ Voltage Source/Sink Power Supply.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.boost_input_current_limit">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">boost_input_current_limit</span></span><a class="headerlink" href="#adi.cn0556.cn0556.boost_input_current_limit" title="Link to this definition"></a></dt>
-<dd><p>Compute for the target boost input current limit set
-using DAC data and scale and offset factors based on resistor divider network at ISET2N node.</p>
+<dd><p>Compute the target boost input current limit.</p>
+<p>Uses DAC data and scale and offset factors based on the resistor divider
+network at the ISET2N node.</p>
 <p>returns boost target input current limit and DAC output voltage in volts (V)
 return type: (float, float)</p>
 </dd></dl>
@@ -377,8 +379,9 @@ return type: (float, float)</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.boost_input_undervoltage">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">boost_input_undervoltage</span></span><a class="headerlink" href="#adi.cn0556.cn0556.boost_input_undervoltage" title="Link to this definition"></a></dt>
-<dd><p>Compute for the boost input undervoltage set at V2 side
-using DAC data and scale and offset factors based on resistor divider network at UV2 node.</p>
+<dd><p>Compute the boost input undervoltage set at V2 side.</p>
+<p>Uses DAC data and scale and offset factors based on the resistor divider
+network at the UV2 node.</p>
 <p>returns boost input undervoltage and DAC output voltage in volts (V)
 return type: (float, float)</p>
 </dd></dl>
@@ -398,8 +401,9 @@ return type: (float, float)</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.boost_output_current_limit">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">boost_output_current_limit</span></span><a class="headerlink" href="#adi.cn0556.cn0556.boost_output_current_limit" title="Link to this definition"></a></dt>
-<dd><p>Compute for the target boost output current limit set
-using DAC data and scale and offset factors based on resistor divider network at ISET1N node.</p>
+<dd><p>Compute the target boost output current limit.</p>
+<p>Uses DAC data and scale and offset factors based on the resistor divider
+network at the ISET1N node.</p>
 <p>returns boost target output current limit and DAC output voltage in volts (V)
 return type: (float, float)</p>
 </dd></dl>
@@ -413,8 +417,9 @@ return type: (float, float)</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.boost_target_output_voltage">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">boost_target_output_voltage</span></span><a class="headerlink" href="#adi.cn0556.cn0556.boost_target_output_voltage" title="Link to this definition"></a></dt>
-<dd><p>Compute for the target boost output voltage set at V1 side
-using DAC data and scale and offset factors based on resistor divider network at FB1 node.</p>
+<dd><p>Compute the target boost output voltage set at V1 side.</p>
+<p>Uses DAC data and scale and offset factors based on the resistor divider
+network at the FB1 node.</p>
 <p>returns boost target output voltage and DAC output voltage in volts (V)
 return type: (float, float)</p>
 </dd></dl>
@@ -428,8 +433,9 @@ return type: (float, float)</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.buck_input_current_limit">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">buck_input_current_limit</span></span><a class="headerlink" href="#adi.cn0556.cn0556.buck_input_current_limit" title="Link to this definition"></a></dt>
-<dd><p>Compute for the target buck input current limit set
-using DAC data and scale and offset factors based on resistor divider network at ISET1P node.</p>
+<dd><p>Compute the target buck input current limit.</p>
+<p>Uses DAC data and scale and offset factors based on the resistor divider
+network at the ISET1P node.</p>
 <p>returns buck target input current limit and DAC output voltage in volts (V)
 return type: (float, float)</p>
 </dd></dl>
@@ -437,8 +443,9 @@ return type: (float, float)</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.buck_input_undervoltage">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">buck_input_undervoltage</span></span><a class="headerlink" href="#adi.cn0556.cn0556.buck_input_undervoltage" title="Link to this definition"></a></dt>
-<dd><p>Compute for the buck input undervoltage set at V1 side
-using DAC data and scale and offset factors based on resistor divider network at UV1 node.</p>
+<dd><p>Compute the buck input undervoltage set at V1 side.</p>
+<p>Uses DAC data and scale and offset factors based on the resistor divider
+network at the UV1 node.</p>
 <p>returns buck input undervoltage and DAC output voltage in volts (V)
 return type: (float, float)</p>
 </dd></dl>
@@ -458,8 +465,9 @@ return type: (float, float)</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.buck_output_current_limit">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">buck_output_current_limit</span></span><a class="headerlink" href="#adi.cn0556.cn0556.buck_output_current_limit" title="Link to this definition"></a></dt>
-<dd><p>Compute for the target buck output current limit set
-using DAC data and scale and offset factors based on resistor divider network at ISET2P node.</p>
+<dd><p>Compute the target buck output current limit.</p>
+<p>Uses DAC data and scale and offset factors based on the resistor divider
+network at the ISET2P node.</p>
 <p>returns buck target output current limit and DAC output voltage in volts (V)
 return type: (float, float)</p>
 </dd></dl>
@@ -473,8 +481,9 @@ return type: (float, float)</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.buck_target_output_voltage">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">buck_target_output_voltage</span></span><a class="headerlink" href="#adi.cn0556.cn0556.buck_target_output_voltage" title="Link to this definition"></a></dt>
-<dd><p>Compute for the target buck output voltage set at V2 side
-using DAC data and scale and offset factors based on resistor divider network at FB2 node.</p>
+<dd><p>Compute the target buck output voltage set at V2 side.</p>
+<p>Uses DAC data and scale and offset factors based on the resistor divider
+network at the FB2 node.</p>
 <p>returns buck target output voltage and DAC output voltage in volts (V)
 return type: (float, float)</p>
 </dd></dl>
@@ -507,7 +516,8 @@ return type: (float, float)</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.read_value">
 <span class="sig-name descname"><span class="pre">read_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctrl_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.cn0556.cn0556.read_value" title="Link to this definition"></a></dt>
-<dd><p>Convert ADC data using the scale factor and offset based on simplified formulas derived and scaling
+<dd><p>Convert ADC data using the scale factor and offset.</p>
+<p>The scale factor and offset are based on simplified formulas and scaling
 factors derived using the resistor divider networks at the feedback nodes.</p>
 </dd></dl>
 
@@ -520,9 +530,10 @@ factors derived using the resistor divider networks at the feedback nodes.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.cn0556.cn0556.set_value">
 <span class="sig-name descname"><span class="pre">set_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctrl_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.cn0556.cn0556.set_value" title="Link to this definition"></a></dt>
-<dd><p>Convert user input value to equivalent DAC output voltage to control the output voltage and current limits
-using the scale factor and offset based on simplified formulas derived using the resistor
-divider networks at the feedback nodes.</p>
+<dd><p>Convert user input value to equivalent DAC output voltage.</p>
+<p>The DAC output voltage controls the output voltage and current limits,
+using the scale factor and offset based on simplified formulas derived
+using the resistor divider networks at the feedback nodes.</p>
 </dd></dl>
 
 <dl class="py property">

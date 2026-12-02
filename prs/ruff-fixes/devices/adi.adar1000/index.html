@@ -567,8 +567,8 @@ own handles of this class, one for each channel.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adar1000.adar1000.adar1000_channel.rx_beam_state">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_beam_state</span></span><a class="headerlink" href="#adi.adar1000.adar1000.adar1000_channel.rx_beam_state" title="Link to this definition"></a></dt>
-<dd><p>Get/Set the Channel Rx beam position used by RAM when
-all channels point to individual states. Valid states are 0-120.</p>
+<dd><p>Get/Set the Channel Rx beam position used by RAM.</p>
+<p>Used when all channels point to individual states. Valid states are 0-120.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -594,7 +594,7 @@ all channels point to individual states. Valid states are 0-120.</p>
 <span class="sig-name descname"><span class="pre">save_rx_beam</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attenuator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adar1000.adar1000.adar1000_channel.save_rx_beam" title="Link to this definition"></a></dt>
 <dd><p>Save a beam to an Rx memory position.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>state: int</dt><dd><p>State number to save. Valid options are 0 to 120</p>
 </dd>
 <dt>attenuator: bool</dt><dd><p>Attenuator state for the beam position. True means the attenuator is in place.</p>
@@ -613,7 +613,7 @@ all channels point to individual states. Valid states are 0-120.</p>
 <span class="sig-name descname"><span class="pre">save_tx_beam</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attenuator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adar1000.adar1000.adar1000_channel.save_tx_beam" title="Link to this definition"></a></dt>
 <dd><p>Save a beam to a Tx memory position.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>state: int</dt><dd><p>State number to save. Valid options are 0 to 120</p>
 </dd>
 <dt>attenuator: bool</dt><dd><p>Attenuator state for the beam position. True means the attenuator is in place.</p>
@@ -636,8 +636,8 @@ all channels point to individual states. Valid states are 0-120.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adar1000.adar1000.adar1000_channel.tx_beam_state">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tx_beam_state</span></span><a class="headerlink" href="#adi.adar1000.adar1000.adar1000_channel.tx_beam_state" title="Link to this definition"></a></dt>
-<dd><p>Get/Set the Channel Tx beam position used by RAM when
-all channels point to individual states. Valid states are 0-120.</p>
+<dd><p>Get/Set the Channel Tx beam position used by RAM.</p>
+<p>Used when all channels point to individual states. Valid states are 0-120.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -681,8 +681,9 @@ all channels point to individual states. Valid states are 0-120.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adar1000.adar1000.bias_dac_mode">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bias_dac_mode</span></span><a class="headerlink" href="#adi.adar1000.adar1000.bias_dac_mode" title="Link to this definition"></a></dt>
-<dd><p>Get/Set BIAS_CTRL bit (Register 0x30[6]) which controls whether the bias DACs stay at “ON” value,
-or toggle with respect to T/R state.</p>
+<dd><p>Get/Set BIAS_CTRL bit (Register 0x30[6]).</p>
+<p>Controls whether the bias DACs stay at “ON” value, or toggle with respect
+to T/R state.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -732,22 +733,23 @@ line for the IC and chipX indicating the hardware address of the chip, 1-4.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adar1000.adar1000.common_mem_enable">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">common_mem_enable</span></span><a class="headerlink" href="#adi.adar1000.adar1000.common_mem_enable" title="Link to this definition"></a></dt>
-<dd><p>Get/Set the CHX_RAM_BYPASS bits to use either a common beam state for all channels set by registers 0x39
-and 0x3A, or individual beam states set by registers 0x3D to 0x44.</p>
+<dd><p>Get/Set the CHX_RAM_BYPASS bits.</p>
+<p>Use either a common beam state for all channels set by registers 0x39 and
+0x3A, or individual beam states set by registers 0x3D to 0x44.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adar1000.adar1000.common_rx_beam_state">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">common_rx_beam_state</span></span><a class="headerlink" href="#adi.adar1000.adar1000.common_rx_beam_state" title="Link to this definition"></a></dt>
-<dd><p>Get/Set the Rx beam position used by RAM when all
-channels point to a common state. Valid states are 0-120.</p>
+<dd><p>Get/Set the Rx beam position used by RAM.</p>
+<p>Used when all channels point to a common state. Valid states are 0-120.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adar1000.adar1000.common_tx_beam_state">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">common_tx_beam_state</span></span><a class="headerlink" href="#adi.adar1000.adar1000.common_tx_beam_state" title="Link to this definition"></a></dt>
-<dd><p>Get/Set the Tx beam position used by RAM when all
-channels point to a common state. Valid states are 0-120.</p>
+<dd><p>Get/Set the Tx beam position used by RAM.</p>
+<p>Used when all channels point to a common state. Valid states are 0-120.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -774,7 +776,7 @@ channels point to a common state. Valid states are 0-120.</p>
 <span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pa_off</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-2.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa_on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-2.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lna_off</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lna_on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adar1000.adar1000.initialize" title="Link to this definition"></a></dt>
 <dd><p>Suggested initialization routine after powerup.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>pa_off: float</dt><dd><p>Voltage to set the PA_BIAS_OFF values to during initialization</p>
 </dd>
 <dt>pa_on: float</dt><dd><p>Voltage to set the PA_BIAS_ON values to during initialization</p>
@@ -907,7 +909,7 @@ channels point to a common state. Valid states are 0-120.</p>
 <span class="sig-name descname"><span class="pre">save_rx_bias</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lna_bias_off</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lna_bias_on</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_vga_vm_bias_current</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_lna_bias_current</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adar1000.adar1000.save_rx_bias" title="Link to this definition"></a></dt>
 <dd><p>Save a bias setting to an Rx memory position.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>state: int</dt><dd><p>State number to save. Valid options are 1 to 7</p>
 </dd>
 <dt>lna_bias_off: float</dt><dd><p>LNA_BIAS_OFF voltage</p>
@@ -928,7 +930,7 @@ channels point to a common state. Valid states are 0-120.</p>
 <span class="sig-name descname"><span class="pre">save_tx_bias</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa1_bias_off</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa2_bias_off</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa3_bias_off</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa4_bias_off</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa1_bias_on</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa2_bias_on</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa3_bias_on</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa4_bias_on</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tx_vga_vm_bias_current</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tx_pa_bias_current</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adar1000.adar1000.save_tx_bias" title="Link to this definition"></a></dt>
 <dd><p>Save a bias setting to a Tx memory position.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>state: int</dt><dd><p>State number to save. Valid options are 1 to 7</p>
 </dd>
 <dt>pa1_bias_off: float</dt><dd><p>PA1_BIAS_OFF voltage</p>
@@ -949,7 +951,7 @@ channels point to a common state. Valid states are 0-120.</p>
 </dd>
 <dt>tx_vga_vm_bias_current: int</dt><dd><p>Bias current setting for the Tx VGA and Vector Modulator</p>
 </dd>
-<dt>tx_lna_bias_current: int</dt><dd><p>Bias current setting for the Tx PA</p>
+<dt>tx_pa_bias_current: int</dt><dd><p>Bias current setting for the Tx PA</p>
 </dd>
 </dl>
 </dd>
@@ -1155,7 +1157,7 @@ array is a list entry in the larger list.</p>
 <dd><p>Calculate the Φ angles to steer the array in a particular direction.</p>
 <p>This method assumes that the entire array is one analog beam.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>azimuth: float</dt><dd><p>Desired beam angle in degrees for the horizontal direction.</p>
 </dd>
 <dt>elevation: float</dt><dd><p>Desired beam angle in degrees for the vertical direction.</p>
@@ -1208,7 +1210,7 @@ array is a list entry in the larger list.</p>
 <span class="sig-name descname"><span class="pre">initialize_devices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pa_off</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-2.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa_on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-2.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lna_off</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lna_on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adar1000.adar1000_array.initialize_devices" title="Link to this definition"></a></dt>
 <dd><p>Suggested initialization routine after powerup.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>pa_off: float</dt><dd><p>Voltage to set the PA_BIAS_OFF values to during initialization</p>
 </dd>
 <dt>pa_on: float</dt><dd><p>Voltage to set the PA_BIAS_ON values to during initialization</p>
@@ -1263,7 +1265,7 @@ array is a list entry in the larger list.</p>
 <span class="sig-name descname"><span class="pre">steer_rx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">azimuth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elevation</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adar1000.adar1000_array.steer_rx" title="Link to this definition"></a></dt>
 <dd><p>Steer the Rx array in a particular direction. This method assumes that the entire array is one analog beam.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>azimuth: float</dt><dd><p>Desired beam angle in degrees for the horizontal direction.</p>
 </dd>
 <dt>elevation: float</dt><dd><p>Desired beam angle in degrees for the vertical direction.</p>
@@ -1278,7 +1280,7 @@ array is a list entry in the larger list.</p>
 <span class="sig-name descname"><span class="pre">steer_tx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">azimuth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elevation</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adar1000.adar1000_array.steer_tx" title="Link to this definition"></a></dt>
 <dd><p>Steer the Tx array in a particular direction. This method assumes that the entire array is one analog beam.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>azimuth: float</dt><dd><p>Desired beam angle in degrees for the horizontal direction.</p>
 </dd>
 <dt>elevation: float</dt><dd><p>Desired beam angle in degrees for the vertical direction.</p>

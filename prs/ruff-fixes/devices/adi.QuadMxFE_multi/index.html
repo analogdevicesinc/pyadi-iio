@@ -356,7 +356,9 @@ to this SOM</p>
 <span class="sig-name descname"><span class="pre">hmc7044_car_output_delay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">digital</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">analog_ps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.QuadMxFE_multi.QuadMxFE_multi.hmc7044_car_output_delay" title="Link to this definition"></a></dt>
 <dd><p>hmc7044_car_output_delay.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
+<dt>chan: type=int</dt><dd><p>Output channel index, from 0 to 13.</p>
+</dd>
 <dt>digital: type=int</dt><dd><p>Digital delay. Adjusts the phase of the divider signal
 by up to 17 half cycles of the VCO.</p>
 </dd>
@@ -373,7 +375,9 @@ increments of ~25 ps. Range is from 100ps to 700ps.</p>
 <span class="sig-name descname"><span class="pre">hmc7044_ext_output_delay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">digital</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">analog_ps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.QuadMxFE_multi.QuadMxFE_multi.hmc7044_ext_output_delay" title="Link to this definition"></a></dt>
 <dd><p>hmc7044_ext_output_delay.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
+<dt>chan: type=int</dt><dd><p>Output channel index, from 0 to 13.</p>
+</dd>
 <dt>digital: type=int</dt><dd><p>Digital delay. Adjusts the phase of the divider signal
 by up to 17 half cycles of the VCO.</p>
 </dd>
@@ -390,7 +394,7 @@ increments of ~25 ps. Range is from 100ps to 700ps.</p>
 <span class="sig-name descname"><span class="pre">hmc7044_set_cap_sel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vals</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.QuadMxFE_multi.QuadMxFE_multi.hmc7044_set_cap_sel" title="Link to this definition"></a></dt>
 <dd><p>hmc7044_set_cap_sel.</p>
 <dl class="simple">
-<dt>Parameters:</dt><dd><dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
 <dt>vals: type=list</dt><dd><p>Forces certain Capacitor bank selections.
 Typically the list returned form hmc7044_cap_sel</p>
 </dd>
