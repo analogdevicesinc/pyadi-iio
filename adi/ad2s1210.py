@@ -9,7 +9,7 @@ from adi.rx_tx import rx_def
 
 
 class ad2s1210_position_channel(attribute):
-    """AD2S1210 position channel"""
+    """AD2S1210 position channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -17,17 +17,17 @@ class ad2s1210_position_channel(attribute):
 
     @property
     def raw(self) -> int:
-        """AD2S1210 position channel raw value"""
+        """AD2S1210 position channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self) -> float:
-        """AD2S1210 position channel scale"""
+        """AD2S1210 position channel scale."""
         return float(self._get_iio_attr(self.name, "scale", False))
 
 
 class ad2s1210_velocity_channel(attribute):
-    """AD2S1210 velocity channel"""
+    """AD2S1210 velocity channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -35,19 +35,17 @@ class ad2s1210_velocity_channel(attribute):
 
     @property
     def raw(self) -> int:
-        """AD2S1210 velocity channel raw value"""
+        """AD2S1210 velocity channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self) -> float:
-        """AD2S1210 velocity channel scale"""
+        """AD2S1210 velocity channel scale."""
         return float(self._get_iio_attr(self.name, "scale", False))
 
 
 class ad2s1210(rx_def):
-    """
-    AD2S1210 resolver to digital converter.
-    """
+    """AD2S1210 resolver to digital converter."""
 
     compatible_parts = ["ad2s1210"]
     _rx_data_device_name = "ad2s1210"
@@ -55,8 +53,7 @@ class ad2s1210(rx_def):
     _complex_data = False
 
     def __post_init__(self):
-        """Create custom position and velocity channel objects"""
-
+        """Create custom position and velocity channel objects."""
         chan = self._ctrl.find_channel("angl0", False)
         if chan is None:
             raise Exception("angl0 channel not found")
@@ -69,8 +66,7 @@ class ad2s1210(rx_def):
 
     @property
     def excitation_frequency(self) -> int:
-        """
-        Gets and sets the excitation frequency in Hz.
+        """Gets and sets the excitation frequency in Hz.
 
         Setting the value also does a soft reset of the device so that the
         physical output is updated for the change.
@@ -83,9 +79,7 @@ class ad2s1210(rx_def):
 
     @property
     def hysteresis_enable(self) -> bool:
-        """
-        Gets and sets the hysteresis bit in the Control register.
-        """
+        """Gets and sets the hysteresis bit in the Control register."""
         return bool(self._get_iio_attr("angl0", "hysteresis", False))
 
     @hysteresis_enable.setter

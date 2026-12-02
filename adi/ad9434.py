@@ -6,7 +6,7 @@ from adi.device_base import rx_def
 
 
 class ad9434(rx_def):
-    """AD9434 High-Speed ADC"""
+    """AD9434 High-Speed ADC."""
 
     compatible_parts = ["axi-ad9434-core-lpc"]
     _complex_data = False
@@ -18,7 +18,8 @@ class ad9434(rx_def):
     def test_mode(self):
         """test_mode: Select Test Mode. Options are:
         off midscale_short pos_fullscale neg_fullscale checkerboard
-        pn_long pn_short one_zero_toggle user"""
+        pn_long pn_short one_zero_toggle user.
+        """
         return self._get_iio_attr_str("voltage0", "test_mode", False, self._rxadc)
 
     @test_mode.setter

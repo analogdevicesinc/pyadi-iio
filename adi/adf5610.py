@@ -7,7 +7,7 @@ from adi.context_manager import context_manager
 
 
 class adf5610(attribute, context_manager):
-    """ADF5610 Microwave Wideband Synthesizer with Integrated VCO
+    """ADF5610 Microwave Wideband Synthesizer with Integrated VCO.
 
     parameters:
         uri: type=string
@@ -30,19 +30,19 @@ class adf5610(attribute, context_manager):
 
     @property
     def frequency(self):
-        """Get/Set the Frequency in Hz"""
+        """Get/Set the Frequency in Hz."""
         return self._get_iio_attr("altvoltage0", "frequency", True, self._ctrl)
 
     @frequency.setter
     def frequency(self, value):
-        """Get/Set the Frequency in Hz"""
+        """Get/Set the Frequency in Hz."""
         self._set_iio_attr("altvoltage0", "frequency", True, int(value), self._ctrl)
 
     def reg_read(self, reg):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", reg, self._ctrl)
         return self._get_iio_debug_attr_str("direct_reg_access", self._ctrl)
 
     def reg_write(self, reg, value):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", f"{reg} {value}", self._ctrl)

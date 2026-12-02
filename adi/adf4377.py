@@ -7,7 +7,7 @@ from adi.context_manager import context_manager
 
 
 class adf4377(attribute, context_manager):
-    """ADF4377 Microwave Wideband Synthesizer with Integrated VCO
+    """ADF4377 Microwave Wideband Synthesizer with Integrated VCO.
 
     parameters:
         uri: type=string
@@ -53,102 +53,102 @@ class adf4377(attribute, context_manager):
 
     @property
     def volt0_en(self):
-        """Get/Set the enable/disable state of channel 0"""
+        """Get/Set the enable/disable state of channel 0."""
         return bool(self._get_iio_attr("voltage0", "enable", True, self._ctrl))
 
     @volt0_en.setter
     def volt0_en(self, value):
-        """Set the enable/disable state of channel 0"""
+        """Set the enable/disable state of channel 0."""
         self._set_iio_attr("voltage0", "enable", True, int(value), self._ctrl)
 
     @property
     def volt0_output_power(self):
-        """Get/Set the output power of channel 0"""
+        """Get/Set the output power of channel 0."""
         return self._get_iio_attr("voltage0", "output_power", True, self._ctrl)
 
     @volt0_output_power.setter
     def volt0_output_power(self, value):
-        """Set the output power of channel 0"""
+        """Set the output power of channel 0."""
         self._set_iio_attr_int("voltage0", "output_power", True, int(value), self._ctrl)
 
     @property
     def volt0_frequency(self):
-        """Get/Set the rfout frequency of channel 0"""
+        """Get/Set the rfout frequency of channel 0."""
         return self._get_iio_attr("voltage0", "frequency", True, self._ctrl)
 
     @volt0_frequency.setter
     def volt0_frequency(self, value):
-        """Set the rfout frequency of channel 0"""
+        """Set the rfout frequency of channel 0."""
         self._set_iio_attr_int("voltage0", "frequency", True, value, self._ctrl)
 
     @property
     def volt1_en(self):
-        """Get/Set the enable/disable state of channel 1"""
+        """Get/Set the enable/disable state of channel 1."""
         return bool(self._get_iio_attr("voltage1", "enable", True, self._ctrl))
 
     @volt1_en.setter
     def volt1_en(self, value):
-        """Set the enable/disable state of channel 1"""
+        """Set the enable/disable state of channel 1."""
         self._set_iio_attr("voltage1", "enable", True, int(value), self._ctrl)
 
     @property
     def volt1_output_power(self):
-        """Get/Set the output power of channel 1"""
+        """Get/Set the output power of channel 1."""
         return self._get_iio_attr("voltage1", "output_power", True, self._ctrl)
 
     @volt1_output_power.setter
     def volt1_output_power(self, value):
-        """Set the output power of channel 1"""
+        """Set the output power of channel 1."""
         self._set_iio_attr_int("voltage1", "output_power", True, int(value), self._ctrl)
 
     @property
     def volt1_frequency(self):
-        """Get/Set the rfout frequency of channel 1"""
+        """Get/Set the rfout frequency of channel 1."""
         return self._get_iio_attr("voltage1", "frequency", True, self._ctrl)
 
     @volt1_frequency.setter
     def volt1_frequency(self, value):
-        """Set the rfout frequency of channel 1"""
+        """Set the rfout frequency of channel 1."""
         self._set_iio_attr_int("voltage1", "frequency", True, value, self._ctrl)
 
     @property
     def reference_frequency(self):
-        """Get/Set the reference frequency"""
+        """Get/Set the reference frequency."""
         return self._get_iio_dev_attr("reference_clock", self._ctrl)
 
     @reference_frequency.setter
     def reference_frequency(self, value):
-        """Set the reference frequency"""
+        """Set the reference frequency."""
         self._set_iio_dev_attr("reference_clock", value, self._ctrl)
 
     @property
     def reference_divider(self):
-        """Get/Set the reference divider"""
+        """Get/Set the reference divider."""
         return self._get_iio_dev_attr("reference_divider", self._ctrl)
 
     @reference_divider.setter
     def reference_divider(self, value):
-        """Set the reference divider"""
+        """Set the reference divider."""
         self._set_iio_dev_attr("reference_divider", value, self._ctrl)
 
     @property
     def reference_doubler_enable(self):
-        """Get/Set the enable state of the reference doubler"""
+        """Get/Set the enable state of the reference doubler."""
         return self._get_iio_dev_attr("reference_doubler_enable", self._ctrl)
 
     @reference_doubler_enable.setter
     def reference_doubler_enable(self, value):
-        """Set the enable state of the reference doubler"""
+        """Set the enable state of the reference doubler."""
         self._set_iio_dev_attr("reference_doubler_enable", value, self._ctrl)
 
     @property
     def charge_pump_current(self):
-        """Get/Set the charge pump current in mA"""
+        """Get/Set the charge pump current in mA."""
         return self._get_iio_dev_attr("charge_pump_current", self._ctrl)
 
     @charge_pump_current.setter
     def charge_pump_current(self, value):
-        """Set the charge pump current in mA"""
+        """Set the charge pump current in mA."""
         # Check that the value is valid
         if value.lower().strip() not in self._charge_pump_options:
             raise ValueError(
@@ -158,12 +158,12 @@ class adf4377(attribute, context_manager):
 
     @property
     def bleed_current(self):
-        """Get/Set the bleed word value"""
+        """Get/Set the bleed word value."""
         return self._get_iio_dev_attr("bleed_current", self._ctrl)
 
     @bleed_current.setter
     def bleed_current(self, value):
-        """Set the bleed word value"""
+        """Set the bleed word value."""
         self._set_iio_dev_attr("bleed_current", value, self._ctrl)
 
     @property
@@ -182,39 +182,39 @@ class adf4377(attribute, context_manager):
 
     @property
     def sysref_delay_adjust(self):
-        """Get/Set the SYSREF delay adjustment value"""
+        """Get/Set the SYSREF delay adjustment value."""
         return self._get_iio_dev_attr("sysref_delay_adjust", self._ctrl)
 
     @sysref_delay_adjust.setter
     def sysref_delay_adjust(self, value):
-        """Set the SYSREF delay adjustment value"""
+        """Set the SYSREF delay adjustment value."""
         self._set_iio_dev_attr("sysref_delay_adjust", value, self._ctrl)
 
     @property
     def sysref_invert_adjust(self):
-        """Get/Set the enable/disable state of SYSREF inversion"""
+        """Get/Set the enable/disable state of SYSREF inversion."""
         return bool(self._get_iio_dev_attr("sysref_invert_adjust", self._ctrl))
 
     @sysref_invert_adjust.setter
     def sysref_invert_adjust(self, value):
-        """Set the enable/disable state of SYSREF inversion"""
+        """Set the enable/disable state of SYSREF inversion."""
         self._set_iio_dev_attr("sysref_invert_adjust", int(value), self._ctrl)
 
     @property
     def sysref_monitoring(self):
-        """Get/Set the enable/disable state of SYSREF monitoring"""
+        """Get/Set the enable/disable state of SYSREF monitoring."""
         return bool(self._get_iio_dev_attr("sysref_monitoring", self._ctrl))
 
     @sysref_monitoring.setter
     def sysref_monitoring(self, value):
-        """Set the enable/disable state of SYSREF monitoring"""
+        """Set the enable/disable state of SYSREF monitoring."""
         self._set_iio_dev_attr("sysref_monitoring", int(value), self._ctrl)
 
     def reg_read(self, reg):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", reg, self._ctrl)
         return self._get_iio_debug_attr_str("direct_reg_access", self._ctrl)
 
     def reg_write(self, reg, value):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", f"{reg} {value}", self._ctrl)

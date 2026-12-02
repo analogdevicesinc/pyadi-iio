@@ -11,7 +11,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad7134_channel(attribute):
-    """AD7134 channel"""
+    """AD7134 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -19,12 +19,12 @@ class ad7134_channel(attribute):
 
     @property
     def raw(self):
-        """AD7134 channel raw value"""
+        """AD7134 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """AD7134 channel scale"""
+        """AD7134 channel scale."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     @scale.setter
@@ -33,7 +33,7 @@ class ad7134_channel(attribute):
 
     @property
     def offset(self):
-        """AD7134 channel offset"""
+        """AD7134 channel offset."""
         return float(self._get_iio_attr_str(self.name, "offset", False))
 
     @offset.setter
@@ -42,7 +42,7 @@ class ad7134_channel(attribute):
 
 
 class ad7134(rx_chan_comp):
-    """AD7134 ADC"""
+    """AD7134 ADC."""
 
     channel = []  # type: ignore
     compatible_parts = ["ad4134", "ad7134"]
@@ -51,7 +51,7 @@ class ad7134(rx_chan_comp):
     _channel_def = ad7134_channel
 
     def to_volts(self, index, val):
-        """Converts raw value to SI"""
+        """Converts raw value to SI."""
         _scale = self.channel[index].scale
 
         ret = None

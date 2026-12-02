@@ -22,7 +22,7 @@ else:
 
 
 def are_channels_complex(channels: Union[List[str], List[iio.Channel]]) -> bool:
-    """Check if channels are complex or not
+    """Check if channels are complex or not.
 
     Args:
         channels: List of channel names or iio.Channel objects
@@ -43,7 +43,7 @@ class phy(attribute):
 
 
 class rx_tx_common(attribute):
-    """Common functions for RX and TX"""
+    """Common functions for RX and TX."""
 
     _complex_data = False
 
@@ -52,7 +52,7 @@ class rx_tx_common(attribute):
 
 
 class rx_core(rx_tx_common, metaclass=ABCMeta):
-    """Buffer handling for receive devices"""
+    """Buffer handling for receive devices."""
 
     _rxadc: iio.Device = []
     _rx_channel_names: List[str] = []
@@ -88,34 +88,34 @@ class rx_core(rx_tx_common, metaclass=ABCMeta):
 
     @property
     def rx_channel_names(self) -> List[str]:
-        """rx_channel_names: List of RX channel names"""
+        """rx_channel_names: List of RX channel names."""
         return self._rx_channel_names
 
     @property
     def rx_annotated(self) -> bool:
-        """rx_annotated: Set output data from rx() to be annotated"""
+        """rx_annotated: Set output data from rx() to be annotated."""
         return self._rx_annotated
 
     @rx_annotated.setter
     def rx_annotated(self, value: bool):
-        """rx_annotated: Set output data from rx() to be annotated"""
+        """rx_annotated: Set output data from rx() to be annotated."""
         self._rx_annotated = bool(value)
 
     @property
     def rx_output_type(self) -> str:
-        """rx_output_type: Set output data type from rx()"""
+        """rx_output_type: Set output data type from rx()."""
         return self._rx_output_type
 
     @rx_output_type.setter
     def rx_output_type(self, value: str):
-        """rx_output_type: Set output data type from rx()"""
+        """rx_output_type: Set output data type from rx()."""
         if value not in ["raw", "SI"]:
             raise ValueError(f"Invalid rx_output_type: {value}. Must be raw or SI")
         self._rx_output_type = value
 
     @property
     def rx_buffer_size(self):
-        """rx_buffer_size: Size of receive buffer in samples"""
+        """rx_buffer_size: Size of receive buffer in samples."""
         return self._rx_buffer_size
 
     @rx_buffer_size.setter
@@ -124,7 +124,7 @@ class rx_core(rx_tx_common, metaclass=ABCMeta):
 
     @property
     def rx_enabled_channels(self) -> Union[List[int], List[str]]:
-        """rx_enabled_channels: List of enabled channels (channel 1 is 0)
+        """rx_enabled_channels: List of enabled channels (channel 1 is 0).
 
         Either a list of channel numbers or channel names can be used to set
         rx_enabled_channels. When channel names are used, they will be
@@ -134,7 +134,7 @@ class rx_core(rx_tx_common, metaclass=ABCMeta):
 
     @rx_enabled_channels.setter
     def rx_enabled_channels(self, value: Union[List[int], List[str]]):
-        """rx_enabled_channels: List of enabled channels (channel 1 is 0)
+        """rx_enabled_channels: List of enabled channels (channel 1 is 0).
 
         Either a list of channel numbers or channel names can be used to set
         rx_enabled_channels. When channel names are used, they will be
@@ -176,7 +176,7 @@ class rx_core(rx_tx_common, metaclass=ABCMeta):
         return len(self.__rx_enabled_channels)
 
     def rx_destroy_buffer(self):
-        """rx_destroy_buffer: Clears RX buffer"""
+        """rx_destroy_buffer: Clears RX buffer."""
         self._rxbuf = None
 
     def __del__(self):
@@ -283,17 +283,17 @@ class rx_core(rx_tx_common, metaclass=ABCMeta):
 
     @abstractmethod
     def _rx_init_channels(self):
-        """Initialize RX channels"""
+        """Initialize RX channels."""
         raise NotImplementedError
 
     @abstractmethod
     def _rx_buffered_data(self):
-        """Read data from RX buffer"""
+        """Read data from RX buffer."""
         raise NotImplementedError
 
 
 class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
-    """Buffer handling for transmit devices"""
+    """Buffer handling for transmit devices."""
 
     _tx_buffer_size = 1024
     _txdac: iio.Device = []
@@ -335,7 +335,7 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
 
     @property
     def tx_input_type(self) -> str:
-        """tx_input_type: Set input data type for tx()"""
+        """tx_input_type: Set input data type for tx()."""
         return self._tx_input_type
 
     @tx_input_type.setter
@@ -346,7 +346,7 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
 
     @property
     def tx_cyclic_buffer(self):
-        """tx_cyclic_buffer: Enable cyclic buffer for TX"""
+        """tx_cyclic_buffer: Enable cyclic buffer for TX."""
         return self._tx_cyclic_buffer
 
     @tx_cyclic_buffer.setter
@@ -364,12 +364,12 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
 
     @property
     def tx_channel_names(self):
-        """tx_channel_names: Names of the transmit channels"""
+        """tx_channel_names: Names of the transmit channels."""
         return self._tx_channel_names
 
     @property
     def tx_enabled_channels(self):
-        """tx_enabled_channels: List of enabled channels (channel 1 is 0)
+        """tx_enabled_channels: List of enabled channels (channel 1 is 0).
 
         Either a list of channel numbers or channel names can be used to set
         tx_enabled_channels. When channel names are used, they will be
@@ -379,7 +379,7 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
 
     @tx_enabled_channels.setter
     def tx_enabled_channels(self, value):
-        """tx_enabled_channels: List of enabled channels (channel 1 is 0)
+        """tx_enabled_channels: List of enabled channels (channel 1 is 0).
 
         Either a list of channel numbers or channel names can be used to set
         tx_enabled_channels. When channel names are used, they will be
@@ -418,7 +418,7 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
         self.__tx_enabled_channels = value
 
     def tx_destroy_buffer(self):
-        """tx_destroy_buffer: Clears TX buffer"""
+        """tx_destroy_buffer: Clears TX buffer."""
         self._txbuf = None
 
     def __get_tx_channel_scales(self):
@@ -484,7 +484,6 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
             is enabled containing samples from a channel or set of channels.
             Data must be complex when using a complex data device.
         """
-
         if not self.__tx_enabled_channels and data_np:
             raise Exception(
                 "When tx_enabled_channels is None or empty,"
@@ -561,7 +560,7 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
 
     @abstractmethod
     def _tx_init_channels(self):
-        """Initialize TX channels"""
+        """Initialize TX channels."""
         raise NotImplementedError
 
 
@@ -595,8 +594,9 @@ class shared_def(context_manager, metaclass=ABCMeta):
         """Data to/from device is quadrature (Complex).
         When True ADC channel pairs are used together and the
         rx method will generate complex data types.
+
         Raises:
-            NotImplementedError: Method not implemented
+            NotImplementedError: Method not implemented.
         """
         raise NotImplementedError  # pragma: no cover
 
@@ -604,7 +604,7 @@ class shared_def(context_manager, metaclass=ABCMeta):
     @abstractmethod
     def _control_device_name(self) -> None:
         """Name of driver used for primary attribute control.
-        This is the default IIO device used to address properties
+        This is the default IIO device used to address properties.
         """
         raise NotImplementedError  # pragma: no cover
 

@@ -7,7 +7,7 @@ from adi.context_manager import context_manager
 
 
 class adl8113(attribute, context_manager):
-    """ADL8113 GPIO-controlled RF Amplifier"""
+    """ADL8113 GPIO-controlled RF Amplifier."""
 
     _device_name = "adl8113"
 
@@ -34,10 +34,10 @@ class adl8113(attribute, context_manager):
 
     @property
     def hardwaregain(self):
-        """Get hardware gain in dB"""
+        """Get hardware gain in dB."""
         return self._get_iio_attr("voltage", "hardwaregain", False, self._ctrl)
 
     @hardwaregain.setter
     def hardwaregain(self, value):
-        """Set hardware gain in dB"""
+        """Set hardware gain in dB."""
         self._set_iio_attr("voltage", "hardwaregain", False, value, self._ctrl)

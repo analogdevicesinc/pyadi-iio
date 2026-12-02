@@ -7,7 +7,7 @@ from adi.context_manager import context_manager
 
 
 class adrf5720(attribute, context_manager):
-    """ADRF5720 Digital Attenuator"""
+    """ADRF5720 Digital Attenuator."""
 
     _complex_data = False
     channel = "voltage0"
@@ -35,7 +35,7 @@ class adrf5720(attribute, context_manager):
 
     @property
     def attenuation(self):
-        """Sets attenuation of the ADRF5720"""
+        """Sets attenuation of the ADRF5720."""
         return abs(self._get_iio_attr("voltage0", "hardwaregain", True, self._ctrl))
 
     @attenuation.setter

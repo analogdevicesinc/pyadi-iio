@@ -12,7 +12,7 @@ from adi.jesd import jesd as jesd_api
 
 
 class adrv9009_zu11eg_multi(object):
-    """ADRV9009-ZU11EG Multi-SOM Manager
+    """ADRV9009-ZU11EG Multi-SOM Manager.
 
     parameters:
         primary_uri: type=string
@@ -87,7 +87,7 @@ class adrv9009_zu11eg_multi(object):
             dev._rxadc.set_kernel_buffers_count(1)
 
     def reinitialize(self):
-        """reinitialize: reinitialize all transceivers"""
+        """reinitialize: reinitialize all transceivers."""
         for dev in self.secondaries + [self.primary]:
             property_names = [p for p in dir(dev) if "reinitialize" in p]
             for p in property_names:
@@ -95,7 +95,7 @@ class adrv9009_zu11eg_multi(object):
 
     @property
     def rx_buffer_size(self):
-        """rx_buffer_size: Size of receive buffer in samples for each device"""
+        """rx_buffer_size: Size of receive buffer in samples for each device."""
         return self.__rx_buffer_size_multi
 
     @rx_buffer_size.setter
@@ -329,7 +329,7 @@ class adrv9009_zu11eg_multi(object):
             dev.tx_sync_start = "arm"
 
     def sysref_request(self):
-        """sysref_request: Sysref request for parent HMC7044"""
+        """sysref_request: Sysref request for parent HMC7044."""
         if self._request_sysref_carrier:
             self.primary._clock_chip_carrier.attrs["sysref_request"].value = "1"
         else:
@@ -356,7 +356,7 @@ class adrv9009_zu11eg_multi(object):
                 )
 
     def set_trx_framer_a_loopback(self, enable):
-        """set_trx_framer_a_loopback: Set bist_framer_a_loopback"""
+        """set_trx_framer_a_loopback: Set bist_framer_a_loopback."""
         for dev in self.secondaries + [self.primary]:
             dev._set_iio_debug_attr_str("bist_framer_a_loopback", enable, dev._ctrl)
             dev._set_iio_debug_attr_str("bist_framer_a_loopback", enable, dev._ctrl_b)

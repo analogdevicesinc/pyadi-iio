@@ -11,7 +11,7 @@ from adi.device_base import rx_chan_comp
 
 
 class adxl345_channel(attribute):
-    """ADXL345 channel"""
+    """ADXL345 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -19,7 +19,7 @@ class adxl345_channel(attribute):
 
     @property
     def calibbias(self):
-        """ADXL345 channel offset"""
+        """ADXL345 channel offset."""
         return self._get_iio_attr(self.name, "calibbias", False)
 
     @calibbias.setter
@@ -28,17 +28,17 @@ class adxl345_channel(attribute):
 
     @property
     def raw(self):
-        """ADXL345 channel raw value"""
+        """ADXL345 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """ADXL345 channel scale(gain)"""
+        """ADXL345 channel scale(gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
 
 class adxl345(rx_chan_comp):
-    """ADXL345 3-axis accelerometer"""
+    """ADXL345 3-axis accelerometer."""
 
     compatible_parts = ["adxl345"]
     _rx_data_type = np.int32
@@ -65,12 +65,12 @@ class adxl345(rx_chan_comp):
 
     @property
     def sampling_frequency_available(self):
-        """Provides all available sampling frequency settings for the ADXL345 channels"""
+        """Provides all available sampling frequency settings for the ADXL345 channels."""
         return self._get_iio_dev_attr("sampling_frequency_available")
 
     @property
     def sampling_frequency(self):
-        """ADXL345 sampling frequency"""
+        """ADXL345 sampling frequency."""
         # Only need to consider one channel, all others follow
         return float(self._get_iio_attr_str("accel_x", "sampling_frequency", False))
 

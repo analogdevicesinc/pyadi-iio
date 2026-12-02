@@ -8,7 +8,7 @@ from adi.context_manager import context_manager
 
 class genmux(attribute, context_manager):
     """GEN-MUX Generic IIO Mux device
-    Control MUX devices via IIO device attributes
+    Control MUX devices via IIO device attributes.
 
     parameters:
         uri: type=string
@@ -31,15 +31,15 @@ class genmux(attribute, context_manager):
 
     @property
     def select_available(self):
-        """Get available MUX options"""
+        """Get available MUX options."""
         return self._get_iio_dev_attr_str("mux_select_available", self._ctrl)
 
     @property
     def select(self):
-        """Get/Set the MUX select"""
+        """Get/Set the MUX select."""
         return self._get_iio_dev_attr_str("mux_select", self._ctrl)
 
     @select.setter
     def select(self, value):
-        """Get/Set the MUX select"""
+        """Get/Set the MUX select."""
         self._set_iio_dev_attr_str("mux_select", value, self._ctrl)

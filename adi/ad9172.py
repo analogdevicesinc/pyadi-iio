@@ -11,7 +11,7 @@ from adi.sync_start import sync_start
 
 
 class ad9172(tx, context_manager, sync_start):
-    """AD9172 High-Speed DAC"""
+    """AD9172 High-Speed DAC."""
 
     _complex_data = True
     _tx_channel_names: List[str] = []
@@ -40,7 +40,7 @@ class ad9172(tx, context_manager, sync_start):
 
     @property
     def sample_rate(self):
-        """sample_rate: Sample rate TX path in samples per second"""
+        """sample_rate: Sample rate TX path in samples per second."""
         return self._get_iio_attr(
             self._tx_channel_names[0], "sampling_frequency", True, self._txdac
         )

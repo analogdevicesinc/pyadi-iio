@@ -58,7 +58,7 @@ class dds(attribute):
 
     @property
     def dds_frequencies(self):
-        """Frequencies of DDSs in Hz"""
+        """Frequencies of DDSs in Hz."""
         return self._read_dds("frequency")
 
     @dds_frequencies.setter
@@ -68,7 +68,7 @@ class dds(attribute):
     @property
     def dds_scales(self):
         """Scale of DDS signal generators
-        Ranges [0,1]
+        Ranges [0,1].
         """
         return self._read_dds("scale")
 
@@ -79,7 +79,7 @@ class dds(attribute):
     @property
     def dds_phases(self):
         """Phases of DDS signal generators.
-        Range in millidegrees [0,360000]
+        Range in millidegrees [0,360000].
         """
         return self._read_dds("phase")
 
@@ -89,7 +89,7 @@ class dds(attribute):
 
     @property
     def dds_enabled(self):
-        """DDS generator enable state"""
+        """DDS generator enable state."""
         return self._read_dds("raw")
 
     @dds_enabled.setter

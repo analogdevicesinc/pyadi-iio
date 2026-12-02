@@ -11,7 +11,7 @@ from adi.sync_start import sync_start
 
 
 class ad9625(rx, context_manager, sync_start):
-    """AD9625 High-Speed ADC"""
+    """AD9625 High-Speed ADC."""
 
     _complex_data = False
     _rx_channel_names = ["voltage0"]
@@ -28,12 +28,12 @@ class ad9625(rx, context_manager, sync_start):
 
     @property
     def rx_sample_rate(self):
-        """rx_sample_rate: Sample rate RX path in samples per second"""
+        """rx_sample_rate: Sample rate RX path in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", False, self._rxadc)
 
     @property
     def scale(self):
-        """scale: AD9625 Gain"""
+        """scale: AD9625 Gain."""
         return float(self._get_iio_attr("voltage0", "scale", False))
 
     @scale.setter
@@ -42,14 +42,15 @@ class ad9625(rx, context_manager, sync_start):
 
     @property
     def scale_available(self):
-        """Provides all available scale settings for the AD9625"""
+        """Provides all available scale settings for the AD9625."""
         return self._get_iio_attr("voltage0", "scale_available", False)
 
     @property
     def test_mode(self):
         """test_mode: Select Test Mode. Options are:
         off, midscale_short, pos_fullscale, neg_fullscale, checkerboard,
-        pn_long, pn_short, one_zero_toggle, user, ramp"""
+        pn_long, pn_short, one_zero_toggle, user, ramp.
+        """
         return self._get_iio_attr("voltage0", "test_mode", False)
 
     @test_mode.setter

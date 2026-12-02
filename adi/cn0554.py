@@ -6,7 +6,7 @@ import adi
 
 
 class cn0554:
-    """CN0554 Mixed Signal Raspberry Pi Hat"""
+    """CN0554 Mixed Signal Raspberry Pi Hat."""
 
     _in_range_available = ["+/-13.75", "+27.5", "+2.5"]
     _out_reference_available = [4.096, 2.5]
@@ -54,12 +54,12 @@ class cn0554:
 
     @property
     def in_scale(self):
-        """in_scale: unitless scale factor based on onboard resistor divider"""
+        """in_scale: unitless scale factor based on onboard resistor divider."""
         return self._scale_res_div
 
     @in_scale.setter
     def in_scale(self, value):
-        """in_scale property setter"""
+        """in_scale property setter."""
         if value <= 0:
             raise Exception("Scale Factor must be greater than 0")
 
@@ -67,42 +67,42 @@ class cn0554:
 
     @property
     def rx_output_type(self):
-        """Get value of CN0554's rx output type (raw or SI)"""
+        """Get value of CN0554's rx output type (raw or SI)."""
         return self.adc._rx_output_type
 
     @rx_output_type.setter
     def rx_output_type(self, value):
-        """Set value of CN0554's rx output type (raw or SI)"""
+        """Set value of CN0554's rx output type (raw or SI)."""
         self.adc._rx_output_type = value
 
     @property
     def rx_enabled_channels(self):
-        """Get list of enabled input adc channels"""
+        """Get list of enabled input adc channels."""
         return self.adc.rx_enabled_channels
 
     @rx_enabled_channels.setter
     def rx_enabled_channels(self, value):
-        """Set list of enabled input adc channels"""
+        """Set list of enabled input adc channels."""
         self.adc.rx_enabled_channels = value
 
     @property
     def out_channels(self):
-        """Get number of DAC output channels"""
+        """Get number of DAC output channels."""
         return self._out_channels
 
     @property
     def in_channels(self):
-        """Get number of ADC input channels"""
+        """Get number of ADC input channels."""
         return self._in_channels
 
     @property
     def out_reference(self):
-        """Get voltage reference used for DAC channels"""
+        """Get voltage reference used for DAC channels."""
         return self.dac.vref
 
     @out_reference.setter
     def out_reference(self, value):
-        """Set voltage reference used for DAC channels"""
+        """Set voltage reference used for DAC channels."""
         if value not in self._out_reference_available:
             raise Exception("out_reference value must be 4.096 or 2.5")
 
@@ -121,20 +121,20 @@ class cn0554:
 
     @property
     def rx_buffer_size(self):
-        """Get number of datapoints used during capture"""
+        """Get number of datapoints used during capture."""
         return self.adc.rx_buffer_size
 
     @rx_buffer_size.setter
     def rx_buffer_size(self, value):
-        """Set number of datapoints used during capture"""
+        """Set number of datapoints used during capture."""
         self.adc.rx_buffer_size = value
 
     def rx(self):
-        """Get data from enabled ADC channels"""
+        """Get data from enabled ADC channels."""
         return self.adc.rx()
 
     def convert_to_volts(self, in_voltage, channel):
-        """Convert ADC data using scale factors based on header configuration"""
+        """Convert ADC data using scale factors based on header configuration."""
         ch_range = eval("self." + str(channel) + "_in_range")
         try:
             ch_index = self._in_range_available.index(ch_range)

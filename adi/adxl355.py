@@ -11,7 +11,7 @@ from adi.device_base import rx_chan_comp
 
 
 class adxl355_tempchannel(attribute):
-    """ADXL355 temperature channel"""
+    """ADXL355 temperature channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -19,22 +19,22 @@ class adxl355_tempchannel(attribute):
 
     @property
     def offset(self):
-        """ADXL355 temperature offset value"""
+        """ADXL355 temperature offset value."""
         return self._get_iio_attr(self.name, "offset", False)
 
     @property
     def raw(self):
-        """ADXL355 temperature raw value"""
+        """ADXL355 temperature raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """ADXL355 channel scale value"""
+        """ADXL355 channel scale value."""
         return self._get_iio_attr(self.name, "scale", False)
 
 
 class adxl355_channel(attribute):
-    """ADXL355 acceleration channel"""
+    """ADXL355 acceleration channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -42,7 +42,7 @@ class adxl355_channel(attribute):
 
     @property
     def calibbias(self):
-        """ADXL355 channel offset"""
+        """ADXL355 channel offset."""
         return self._get_iio_attr(self.name, "calibbias", False)
 
     @calibbias.setter
@@ -51,7 +51,7 @@ class adxl355_channel(attribute):
 
     @property
     def filter_high_pass_3db_frequency(self):
-        """ADXL355 highpass filter cutoff frequency"""
+        """ADXL355 highpass filter cutoff frequency."""
         return self._get_iio_attr(self.name, "filter_high_pass_3db_frequency", False)
 
     @filter_high_pass_3db_frequency.setter
@@ -65,29 +65,29 @@ class adxl355_channel(attribute):
 
     @property
     def filter_high_pass_3db_frequency_available(self):
-        """Provides all available highpass filter cutoff frequency settings for the ADXL355 channels"""
+        """Provides all available highpass filter cutoff frequency settings for the ADXL355 channels."""
         return self._get_iio_attr(
             self.name, "filter_high_pass_3db_frequency_available", False
         )
 
     @property
     def raw(self):
-        """ADXL355 channel raw value"""
+        """ADXL355 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """ADXL355 channel scale(gain)"""
+        """ADXL355 channel scale(gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     @property
     def sampling_frequency_available(self):
-        """Provides all available sampling frequency settings for the ADXL355 channels"""
+        """Provides all available sampling frequency settings for the ADXL355 channels."""
         return self._get_iio_attr(self.name, "sampling_frequency_available", False)
 
     @property
     def sampling_frequency(self):
-        """ADXL355 per-channel sampling frequency"""
+        """ADXL355 per-channel sampling frequency."""
         return float(self._get_iio_attr_str(self.name, "sampling_frequency", False))
 
     @sampling_frequency.setter
@@ -98,7 +98,7 @@ class adxl355_channel(attribute):
 
 
 class adxl355(rx_chan_comp):
-    """ADXL355 3-axis accelerometer"""
+    """ADXL355 3-axis accelerometer."""
 
     compatible_parts = ["adxl355"]
     _rx_unbuffered_data = True
@@ -128,9 +128,9 @@ class adxl355(rx_chan_comp):
 
     @property
     def current_timestamp_clock(self):
-        """Current timestamp clock"""
+        """Current timestamp clock."""
         return self._get_iio_dev_attr("current_timestamp_clock")
 
     def to_degrees(self, raw):
-        """Convert raw to degrees Celsius"""
+        """Convert raw to degrees Celsius."""
         return (raw + self.temp.offset) * self.temp.scale / 1000.0

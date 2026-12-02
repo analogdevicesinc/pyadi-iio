@@ -12,7 +12,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad777x_channel(attribute):
-    """AD777x channel"""
+    """AD777x channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -43,7 +43,7 @@ class ad777x_channel(attribute):
 
 
 class ad777x(rx_chan_comp):
-    """AD777x ADC"""
+    """AD777x ADC."""
 
     compatible_parts = ["ad7770", "ad7771", "ad7779"]
     _device_name = ""

@@ -7,7 +7,7 @@ from adi.context_manager import context_manager
 
 
 class ad514x(context_manager, attribute):
-    """AD514x DigiPOTs"""
+    """AD514x DigiPOTs."""
 
     compatible_parts = ["AD5141", "AD5142", "AD5142A", "AD5143", "AD5144"]
     _complex_data = False
@@ -39,17 +39,17 @@ class ad514x(context_manager, attribute):
 
     @property
     def nvm_programming_avail(self):
-        """Get nvm_programming options"""
+        """Get nvm_programming options."""
         return self._get_iio_dev_attr_str("nvm_programming_available")
 
     @property
     def nvm_programming(self):
-        """Get nvm_programming value"""
+        """Get nvm_programming value."""
         return self._get_iio_dev_attr_str("nvm_programming")
 
     @nvm_programming.setter
     def nvm_programming(self, value):
-        """Set nvm_programming value"""
+        """Set nvm_programming value."""
         if value in self.nvm_programming_avail:
             self._set_iio_dev_attr_str("nvm_programming", value)
         else:
@@ -60,17 +60,17 @@ class ad514x(context_manager, attribute):
 
     @property
     def rdac_wp_avail(self):
-        """Get rdac_wp options"""
+        """Get rdac_wp options."""
         return self._get_iio_dev_attr_str("rdac_wp_available")
 
     @property
     def rdac_wp(self):
-        """Get rdac_wp value"""
+        """Get rdac_wp value."""
         return self._get_iio_dev_attr_str("rdac_wp")
 
     @rdac_wp.setter
     def rdac_wp(self, value):
-        """Set rdac_wp value"""
+        """Set rdac_wp value."""
         if value in self.rdac_wp_avail:
             self._set_iio_dev_attr_str("rdac_wp", value)
         else:
@@ -80,7 +80,7 @@ class ad514x(context_manager, attribute):
             )
 
     class _channel(attribute):
-        """Digipots channel"""
+        """Digipots channel."""
 
         def __init__(self, ctrl, channel_name):
             self.name = channel_name
@@ -88,49 +88,49 @@ class ad514x(context_manager, attribute):
 
         @property
         def raw(self):
-            """Get channel raw value"""
+            """Get channel raw value."""
             return self._get_iio_attr(self.name, "raw", False)
 
         @raw.setter
         def raw(self, value):
-            """Set channel raw value"""
+            """Set channel raw value."""
             self._set_iio_attr(self.name, "raw", False, str(int(value)))
 
         @property
         def eeprom_value(self):
-            """Get channel eeprom value"""
+            """Get channel eeprom value."""
             return self._get_iio_attr(self.name, "eeprom_value", False)
 
         @eeprom_value.setter
         def eeprom_value(self, value):
-            """Set channel eeprom value"""
+            """Set channel eeprom value."""
             self._set_iio_attr(self.name, "eeprom_value", False, str(int(value)))
 
         @property
         def input_reg_val(self):
-            """Get channel input register value"""
+            """Get channel input register value."""
             return self._get_iio_attr(self.name, "input_reg_val", False)
 
         @input_reg_val.setter
         def input_reg_val(self, value):
-            """Set channel input register value"""
+            """Set channel input register value."""
             self._set_iio_attr(self.name, "input_reg_val", False, str(int(value)))
 
         @property
         def bottom_scale_option(self):
-            """Get bottom scale option"""
+            """Get bottom scale option."""
             return self._get_iio_attr_str(self.name, "bottom_scale_option", False)
 
         @property
         def bottom_scale_option_avail(self):
-            """Get bottom scale options"""
+            """Get bottom scale options."""
             return self._get_iio_attr_str(
                 self.name, "bottom_scale_option_available", False
             )
 
         @bottom_scale_option.setter
         def bottom_scale_option(self, value):
-            """Set bottom scale option"""
+            """Set bottom scale option."""
             if value in self.bottom_scale_option_avail:
                 self._set_iio_attr(self.name, "bottom_scale_option", False, value)
             else:
@@ -141,19 +141,19 @@ class ad514x(context_manager, attribute):
 
         @property
         def top_scale_option(self):
-            """Get top scale options"""
+            """Get top scale options."""
             return self._get_iio_attr_str(self.name, "top_scale_option", False)
 
         @property
         def top_scale_option_avail(self):
-            """Get top scale options"""
+            """Get top scale options."""
             return self._get_iio_attr_str(
                 self.name, "top_scale_option_available", False
             )
 
         @top_scale_option.setter
         def top_scale_option(self, value):
-            """Set top scale options"""
+            """Set top scale options."""
             if value in self.top_scale_option_avail:
                 self._set_iio_attr(self.name, "top_scale_option", False, value)
             else:
@@ -164,19 +164,19 @@ class ad514x(context_manager, attribute):
 
         @property
         def copy_eeprom_to_rdac(self):
-            """Get value"""
+            """Get value."""
             return self._get_iio_attr_str(self.name, "copy_eeprom_to_rdac", False)
 
         @property
         def copy_eeprom_to_rdac_avail(self):
-            """Get options"""
+            """Get options."""
             return self._get_iio_attr_str(
                 self.name, "copy_eeprom_to_rdac_available", False
             )
 
         @copy_eeprom_to_rdac.setter
         def copy_eeprom_to_rdac(self, value):
-            """Set value"""
+            """Set value."""
             if value in self.copy_eeprom_to_rdac_avail:
                 self._set_iio_attr(self.name, "copy_eeprom_to_rdac", False, value)
             else:
@@ -187,19 +187,19 @@ class ad514x(context_manager, attribute):
 
         @property
         def copy_rdac_to_eeprom(self):
-            """Get value"""
+            """Get value."""
             return self._get_iio_attr_str(self.name, "copy_rdac_to_eeprom", False)
 
         @property
         def copy_rdac_to_eeprom_avail(self):
-            """Get options"""
+            """Get options."""
             return self._get_iio_attr_str(
                 self.name, "copy_rdac_to_eeprom_available", False
             )
 
         @copy_rdac_to_eeprom.setter
         def copy_rdac_to_eeprom(self, value):
-            """Set value"""
+            """Set value."""
             if value in self.copy_rdac_to_eeprom_avail:
                 self._set_iio_attr(self.name, "copy_rdac_to_eeprom", False, value)
             else:
@@ -210,17 +210,17 @@ class ad514x(context_manager, attribute):
 
         @property
         def shutdown(self):
-            """Get shutdown value"""
+            """Get shutdown value."""
             return self._get_iio_attr_str(self.name, "shutdown", False)
 
         @property
         def shutdown_avail(self):
-            """Get shutdown options"""
+            """Get shutdown options."""
             return self._get_iio_attr_str(self.name, "shutdown_available", False)
 
         @shutdown.setter
         def shutdown(self, value):
-            """Set shutdown"""
+            """Set shutdown."""
             if value in self.shutdown_avail:
                 self._set_iio_attr(self.name, "shutdown", False, value)
             else:
@@ -231,17 +231,17 @@ class ad514x(context_manager, attribute):
 
         @property
         def rdac_6db(self):
-            """Get rdac_6db value"""
+            """Get rdac_6db value."""
             return self._get_iio_attr_str(self.name, "rdac_6db", False)
 
         @property
         def rdac_6db_avail(self):
-            """Get rdac_6db options"""
+            """Get rdac_6db options."""
             return self._get_iio_attr_str(self.name, "rdac_6db_available", False)
 
         @rdac_6db.setter
         def rdac_6db(self, value):
-            """Set rdac_6db value"""
+            """Set rdac_6db value."""
             if value in self.rdac_6db_avail:
                 self._set_iio_attr(self.name, "rdac_6db", False, value)
             else:
@@ -252,17 +252,17 @@ class ad514x(context_manager, attribute):
 
         @property
         def rdac_linear(self):
-            """Get rdac_linear value"""
+            """Get rdac_linear value."""
             return self._get_iio_attr_str(self.name, "rdac_linear", False)
 
         @property
         def rdac_linear_avail(self):
-            """Get rdac_linear options"""
+            """Get rdac_linear options."""
             return self._get_iio_attr_str(self.name, "rdac_linear_available", False)
 
         @rdac_linear.setter
         def rdac_linear(self, value):
-            """Set rdac_linear value"""
+            """Set rdac_linear value."""
             if value in self.rdac_linear_avail:
                 self._set_iio_attr(self.name, "rdac_linear", False, value)
             else:
@@ -273,17 +273,17 @@ class ad514x(context_manager, attribute):
 
         @property
         def sw_lrdac(self):
-            """Get sw_lrdac value"""
+            """Get sw_lrdac value."""
             return self._get_iio_attr_str(self.name, "sw_lrdac", False)
 
         @property
         def sw_lrdac_avail(self):
-            """Get sw_lrdac options"""
+            """Get sw_lrdac options."""
             return self._get_iio_attr_str(self.name, "sw_lrdac_available", False)
 
         @sw_lrdac.setter
         def sw_lrdac(self, value):
-            """Set sw_lrdac value"""
+            """Set sw_lrdac value."""
             if value in self.sw_lrdac_avail:
                 self._set_iio_attr(self.name, "sw_lrdac", False, value)
             else:
@@ -294,5 +294,5 @@ class ad514x(context_manager, attribute):
 
         @property
         def scale(self):
-            """Get scale value"""
+            """Get scale value."""
             return self._get_iio_attr_str(self.name, "scale", False)

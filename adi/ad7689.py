@@ -12,7 +12,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad7689_channel(attribute):
-    """AD7689 channel"""
+    """AD7689 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -20,12 +20,12 @@ class ad7689_channel(attribute):
 
     @property
     def raw(self):
-        """AD7689 channel raw value"""
+        """AD7689 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """AD7689 channel scale"""
+        """AD7689 channel scale."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     @scale.setter
@@ -34,7 +34,7 @@ class ad7689_channel(attribute):
 
 
 class ad7689(rx_chan_comp):
-    """AD7689 ADC"""
+    """AD7689 ADC."""
 
     channel = []  # type: ignore
     compatible_parts = [
@@ -49,7 +49,7 @@ class ad7689(rx_chan_comp):
     _channel_def = ad7689_channel
 
     def to_volts(self, index, val):
-        """Converts raw value to SI"""
+        """Converts raw value to SI."""
         _scale = self.channel[index].scale
 
         ret = None

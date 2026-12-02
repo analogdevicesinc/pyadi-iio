@@ -88,8 +88,7 @@ class ad552xr(tx_chan_comp):
 
         @property
         def output_state_available(self):
-            """
-            ad552xr channel output state options.
+            """ad552xr channel output state options.
 
             Options are: disable, enable.
             """
@@ -113,8 +112,7 @@ class ad552xr(tx_chan_comp):
 
         @property
         def hw_sw_sel_available(self):
-            """
-            ad552xr channel hw/sw options.
+            """ad552xr channel hw/sw options.
 
             Options are: hw, sw.
             """
@@ -138,8 +136,7 @@ class ad552xr(tx_chan_comp):
 
         @property
         def func_sel_available(self):
-            """
-            ad552xr channel HW function options.
+            """ad552xr channel HW function options.
 
             Options are: disable, ldac_toggle, dither, sawtooth, triangular.
             """
@@ -163,8 +160,7 @@ class ad552xr(tx_chan_comp):
 
         @property
         def hw_ldac_pin_sel_available(self):
-            """
-            ad552xr channel HW active pin options.
+            """ad552xr channel HW active pin options.
 
             Options are: ldac_toggle_0, ldac_toggle_1, ldac_toggle_2, ldac_toggle_3.
             """
@@ -188,8 +184,7 @@ class ad552xr(tx_chan_comp):
 
         @property
         def hw_ldac_edge_sel_available(self):
-            """
-            ad552xr channel HW active edge options.
+            """ad552xr channel HW active edge options.
 
             Options are: rising_edge, falling_edge, any_edge.
             """
@@ -213,8 +208,7 @@ class ad552xr(tx_chan_comp):
 
         @property
         def dither_period_factor_available(self):
-            """
-            ad552xr channel Dither period factor options.
+            """ad552xr channel Dither period factor options.
 
             Options are: 2, 4, 8, 16, 32, 64, 128.
             """
@@ -240,8 +234,7 @@ class ad552xr(tx_chan_comp):
 
         @property
         def dither_phase_available(self):
-            """
-            ad552xr channel Dither phase options.
+            """ad552xr channel Dither phase options.
 
             Options are: 0, 90, 180, 270.
             """
@@ -275,8 +268,7 @@ class ad552xr(tx_chan_comp):
 
         @property
         def range_sel_available(self):
-            """
-            ad552xr channel range selection options.
+            """ad552xr channel range selection options.
 
             Options are: unipolar_5V, unipolar_10V, unipolar_20V, unipolar_40V,
             bipolar_5V, bipolar_10V, bipolar_15V, bipolar_20V.

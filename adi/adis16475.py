@@ -7,7 +7,7 @@ from adi.device_base import rx_chan_comp
 
 
 class adis16475_channel_with_offset(attribute):
-    """Channel with offset"""
+    """Channel with offset."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize a channel with calibration-bias support."""
@@ -16,7 +16,7 @@ class adis16475_channel_with_offset(attribute):
 
     @property
     def calibbias(self):
-        """ADIS165x channel offset"""
+        """ADIS165x channel offset."""
         return self._get_iio_attr(self.name, "calibbias", False)
 
     @calibbias.setter
@@ -25,17 +25,17 @@ class adis16475_channel_with_offset(attribute):
 
     @property
     def raw(self):
-        """ADIS165x channel raw value"""
+        """ADIS165x channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """ADIS165x channel scale(gain)"""
+        """ADIS165x channel scale(gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
 
 class adis16475_channel(attribute):
-    """Channel"""
+    """Channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize an ADIS16475 channel."""
@@ -44,17 +44,17 @@ class adis16475_channel(attribute):
 
     @property
     def raw(self):
-        """ADIS165x channel raw value"""
+        """ADIS165x channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """ADIS165x channel scale(gain)"""
+        """ADIS165x channel scale(gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
 
 class adis16475(rx_chan_comp):
-    """ADIS16475 Compact, Precision, Six Degrees of Freedom Inertial Sensor"""
+    """ADIS16475 Compact, Precision, Six Degrees of Freedom Inertial Sensor."""
 
     _complex_data = False
     _device_name = ""
@@ -234,7 +234,7 @@ class adis16475(rx_chan_comp):
 
     @property
     def sample_rate(self):
-        """sample_rate: Sample rate in samples per second"""
+        """sample_rate: Sample rate in samples per second."""
         return self._get_iio_dev_attr("sampling_frequency")
 
     @sample_rate.setter
@@ -244,7 +244,8 @@ class adis16475(rx_chan_comp):
     @property
     def filter_low_pass_3db_frequency(self):
         """filter_low_pass_3db_frequency: Bandwidth for the accelerometer and
-        gyroscope channels"""
+        gyroscope channels.
+        """
         return self._get_iio_dev_attr("filter_low_pass_3db_frequency")
 
     @filter_low_pass_3db_frequency.setter
@@ -307,34 +308,34 @@ class adis16475(rx_chan_comp):
 
     @property
     def firmware_revision(self):
-        """firmware_revision: the firmware revision for the internal firmware"""
+        """firmware_revision: the firmware revision for the internal firmware."""
         return self._get_iio_debug_attr_str("firmware_revision")
 
     @property
     def firmware_date(self):
-        """firmware_date: the factory configuration date"""
+        """firmware_date: the factory configuration date."""
         return self._get_iio_debug_attr_str("firmware_date")
 
     @property
     def product_id(self):
-        """product_id: the numerical portion of the device number"""
+        """product_id: the numerical portion of the device number."""
         return self._get_iio_debug_attr("product_id")
 
     @property
     def serial_number(self):
-        """serial_number: lot specific serial number"""
+        """serial_number: lot specific serial number."""
         return self._get_iio_debug_attr_str("serial_number")
 
     @property
     def flash_count(self):
-        """flash_counter: flash memory write count"""
+        """flash_counter: flash memory write count."""
         return self._get_iio_debug_attr("flash_count")
 
     def reg_read(self, reg):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", reg, self._ctrl)
         return self._get_iio_debug_attr_str("direct_reg_access", self._ctrl)
 
     def reg_write(self, reg, value):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", f"{reg} {value}", self._ctrl)

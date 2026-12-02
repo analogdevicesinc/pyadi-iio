@@ -10,7 +10,7 @@ class FMComms11(
     ad9162,
     ad9625,
 ):
-    """FMCOMMS11 Transceiver"""
+    """FMCOMMS11 Transceiver."""
 
     def __init__(self, uri=""):
 

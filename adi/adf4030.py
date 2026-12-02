@@ -8,8 +8,7 @@ from adi.context_manager import context_manager
 
 
 class adf4030(context_manager, attribute):
-    """
-    This class provides an interface to the ADF4030 device via the IIO framework.
+    """This class provides an interface to the ADF4030 device via the IIO framework.
 
     Args:
         uri (str, optional): URI of the IIO context. Defaults to "".

@@ -9,7 +9,7 @@ from adi.device_base import tx_chan_comp_no_buff
 
 
 class ad5754r_channel(attribute):
-    """AD5754R channel"""
+    """AD5754R channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -18,47 +18,48 @@ class ad5754r_channel(attribute):
     @property
     def raw(self):
         """Get channel raw value
-        DAC code in the range 0-65535"""
+        DAC code in the range 0-65535.
+        """
         return self._get_iio_attr(self.name, "raw", True)
 
     @raw.setter
     def raw(self, value):
-        """Set channel raw value"""
+        """Set channel raw value."""
         self._set_iio_attr(self.name, "raw", True, str(int(value)))
 
     @property
     def offset(self):
-        """Get channel offset"""
+        """Get channel offset."""
         return self._get_iio_attr_str(self.name, "offset", True)
 
     @offset.setter
     def offset(self, value):
-        """Set channel offset"""
+        """Set channel offset."""
         self._set_iio_attr(self.name, "offset", True, str(Decimal(value).real))
 
     @property
     def scale(self):
-        """Get channel scale"""
+        """Get channel scale."""
         return float(self._get_iio_attr_str(self.name, "scale", True))
 
     @scale.setter
     def scale(self, value):
-        """Set channel scale"""
+        """Set channel scale."""
         self._set_iio_attr(self.name, "scale", True, str(Decimal(value).real))
 
     @property
     def powerup(self):
-        """Get DAC chn powerup"""
+        """Get DAC chn powerup."""
         return self._get_iio_attr_str(self.name, "powerup", True)
 
     @property
     def powerup_available(self):
-        """Get list of DAC chn powerup settings"""
+        """Get list of DAC chn powerup settings."""
         return self._get_iio_attr_str(self.name, "powerup_available", True)
 
     @powerup.setter
     def powerup(self, value):
-        """Set DAC chn powerup"""
+        """Set DAC chn powerup."""
         if value in self.powerup_available:
             self._set_iio_attr(self.name, "powerup", True, value)
         else:
@@ -69,17 +70,17 @@ class ad5754r_channel(attribute):
 
     @property
     def range(self):
-        """Get output range"""
+        """Get output range."""
         return self._get_iio_attr_str(self.name, "range", True)
 
     @property
     def range_available(self):
-        """Get list of all output ranges"""
+        """Get list of all output ranges."""
         return self._get_iio_attr_str(self.name, "range_available", True)
 
     @range.setter
     def range(self, value):
-        """Set DAC chn range"""
+        """Set DAC chn range."""
         if value in self.range_available:
             self._set_iio_attr(self.name, "range", True, value)
         else:
@@ -90,17 +91,17 @@ class ad5754r_channel(attribute):
 
     @property
     def dac_register(self):
-        """Get dac_register value"""
+        """Get dac_register value."""
         return self._get_iio_attr_str(self.name, "dac_register", True)
 
     @dac_register.setter
     def dac_register(self, value):
-        """Set dac_register value"""
+        """Set dac_register value."""
         self._set_iio_attr(self.name, "dac_register", True, str(Decimal(value).real))
 
 
 class ad5754r(tx_chan_comp_no_buff):
-    """AD5754R DAC"""
+    """AD5754R DAC."""
 
     channel = []
     compatible_parts = ["ad5754r"]
@@ -109,24 +110,24 @@ class ad5754r(tx_chan_comp_no_buff):
     _channel_def = ad5754r_channel
 
     def __post_init__(self):
-        """Populate output_bits list"""
+        """Populate output_bits list."""
         self.output_bits = []
         for ch in self._ctrl.channels:
             self.output_bits.append(ch.data_format.bits)
 
     @property
     def int_ref_powerup(self):
-        """Get internal reference powerup"""
+        """Get internal reference powerup."""
         return self._get_iio_dev_attr_str("int_ref_powerup")
 
     @property
     def int_ref_powerup_available(self):
-        """Get list of all internal reference powerup settings"""
+        """Get list of all internal reference powerup settings."""
         return self._get_iio_dev_attr_str("int_ref_powerup_available")
 
     @int_ref_powerup.setter
     def int_ref_powerup(self, value):
-        """Set internal reference powerup"""
+        """Set internal reference powerup."""
         if value in self.int_ref_powerup_available:
             self._set_iio_dev_attr_str("int_ref_powerup", value)
         else:
@@ -137,17 +138,17 @@ class ad5754r(tx_chan_comp_no_buff):
 
     @property
     def clear_setting(self):
-        """Get clear code setting"""
+        """Get clear code setting."""
         return self._get_iio_dev_attr_str("clear_setting")
 
     @property
     def clear_setting_available(self):
-        """Get list of all clear code settings"""
+        """Get list of all clear code settings."""
         return self._get_iio_dev_attr_str("clear_setting_available")
 
     @clear_setting.setter
     def clear_setting(self, value):
-        """Set clear setting"""
+        """Set clear setting."""
         if value in self.clear_setting_available:
             self._set_iio_dev_attr_str("clear_setting", value)
         else:
@@ -158,17 +159,17 @@ class ad5754r(tx_chan_comp_no_buff):
 
     @property
     def sdo_disable(self):
-        """Get sdo disable"""
+        """Get sdo disable."""
         return self._get_iio_dev_attr_str("sdo_disable")
 
     @property
     def sdo_disable_available(self):
-        """Get list of all sdo enable/disable settings"""
+        """Get list of all sdo enable/disable settings."""
         return self._get_iio_dev_attr_str("sdo_disable_available")
 
     @sdo_disable.setter
     def sdo_disable(self, value):
-        """Set sdo enable/disable setting"""
+        """Set sdo enable/disable setting."""
         if value in self.sdo_disable_available:
             self._set_iio_dev_attr_str("sdo_disable", value)
         else:
@@ -179,27 +180,27 @@ class ad5754r(tx_chan_comp_no_buff):
 
     @property
     def sampling_frequency(self):
-        """Get sampling frequency"""
+        """Get sampling frequency."""
         return self._get_iio_dev_attr_str("sampling_frequency")
 
     @sampling_frequency.setter
     def sampling_frequency(self, value):
-        """Set sampling frequency"""
+        """Set sampling frequency."""
         self._set_iio_dev_attr_str("sampling_frequency", value)
 
     @property
     def clamp_enable(self):
-        """Get clamp_en setting"""
+        """Get clamp_en setting."""
         return self._get_iio_dev_attr_str("clamp_enable")
 
     @property
     def clamp_enable_available(self):
-        """Get list of all clamp_en settings"""
+        """Get list of all clamp_en settings."""
         return self._get_iio_dev_attr_str("clamp_enable_available")
 
     @clamp_enable.setter
     def clamp_enable(self, value):
-        """Set clamp_en"""
+        """Set clamp_en."""
         if value in self.clamp_enable_available:
             self._set_iio_dev_attr_str("clamp_enable", value)
         else:
@@ -210,17 +211,17 @@ class ad5754r(tx_chan_comp_no_buff):
 
     @property
     def tsd_enable(self):
-        """Get tsd_en setting"""
+        """Get tsd_en setting."""
         return self._get_iio_dev_attr_str("tsd_enable")
 
     @property
     def tsd_enable_available(self):
-        """Get list of all tsd_en settings"""
+        """Get list of all tsd_en settings."""
         return self._get_iio_dev_attr_str("tsd_enable_available")
 
     @tsd_enable.setter
     def tsd_enable(self, value):
-        """Set tsd_en"""
+        """Set tsd_en."""
         if value in self.tsd_enable_available:
             self._set_iio_dev_attr_str("tsd_enable", value)
         else:
@@ -231,27 +232,27 @@ class ad5754r(tx_chan_comp_no_buff):
 
     @property
     def oc_tsd(self):
-        """Get oc_tsd status"""
+        """Get oc_tsd status."""
         return self._get_iio_dev_attr_str("oc_tsd")
 
     @property
     def oc_tsd_available(self):
-        """Get list of all possible oc_tsd status"""
+        """Get list of all possible oc_tsd status."""
         return self._get_iio_dev_attr_str("oc_tsd_available")
 
     @property
     def all_chns_clear(self):
-        """Get current all_chns_clear setting"""
+        """Get current all_chns_clear setting."""
         return self._get_iio_dev_attr_str("all_chns_clear")
 
     @property
     def all_chns_clear_available(self):
-        """Get list of all all_chns_clear settings"""
+        """Get list of all all_chns_clear settings."""
         return self._get_iio_dev_attr_str("all_chns_clear_available")
 
     @all_chns_clear.setter
     def all_chns_clear(self, value):
-        """Clear all channels"""
+        """Clear all channels."""
         if value in self.all_chns_clear_available:
             self._set_iio_dev_attr_str("all_chns_clear", value)
         else:
@@ -262,17 +263,17 @@ class ad5754r(tx_chan_comp_no_buff):
 
     @property
     def sw_ldac_trigger(self):
-        """Get sw_ldac_trigger setting"""
+        """Get sw_ldac_trigger setting."""
         return self._get_iio_dev_attr_str("all_chns_clear")
 
     @property
     def sw_ldac_trigger_available(self):
-        """Get list of all sw_ldac_trigger settings"""
+        """Get list of all sw_ldac_trigger settings."""
         return self._get_iio_dev_attr_str("sw_ldac_trigger_available")
 
     @sw_ldac_trigger.setter
     def sw_ldac_trigger(self, value):
-        """Trigger software LDAC"""
+        """Trigger software LDAC."""
         if value in self.sw_ldac_trigger_available:
             self._set_iio_dev_attr_str("sw_ldac_trigger", value)
         else:
@@ -283,17 +284,17 @@ class ad5754r(tx_chan_comp_no_buff):
 
     @property
     def hw_ldac_trigger(self):
-        """Get hw_ldac_trigger setting"""
+        """Get hw_ldac_trigger setting."""
         return self._get_iio_dev_attr_str("hw_ldac_trigger")
 
     @property
     def hw_ldac_trigger_available(self):
-        """Get list of all hw_ldac_trigger settings"""
+        """Get list of all hw_ldac_trigger settings."""
         return self._get_iio_dev_attr_str("hw_ldac_trigger_available")
 
     @hw_ldac_trigger.setter
     def hw_ldac_trigger(self, value):
-        """Trigger hardware LDAC"""
+        """Trigger hardware LDAC."""
         if value in self.hw_ldac_trigger_available:
             self._set_iio_dev_attr_str("hw_ldac_trigger", value)
         else:

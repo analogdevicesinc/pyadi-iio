@@ -19,8 +19,7 @@ class _property_remap:
 
 
 def remap(object_source, old, new, classname):
-    """Remap methods to new names to different object"""
-
+    """Remap methods to new names to different object."""
     method_list = [
         func
         for func in dir(object_source)
@@ -38,7 +37,7 @@ def remap(object_source, old, new, classname):
 
 
 class obs(rx):
-    """Buffer handling for observation devices"""
+    """Buffer handling for observation devices."""
 
     def __init__(self, ctx, obs_dev, channel_names, complex_data=True):
         self._ctx = ctx
@@ -52,7 +51,7 @@ class obs(rx):
 
 
 class tx_two(tx):
-    """Buffer Handling for secondary transmit channels"""
+    """Buffer Handling for secondary transmit channels."""
 
     def __init__(self, ctx, obs_dev, channel_names, complex_data=True):
         self._ctx = ctx

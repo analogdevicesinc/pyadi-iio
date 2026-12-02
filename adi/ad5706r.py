@@ -10,7 +10,7 @@ from adi.device_base import tx_chan_comp
 
 
 class ad5706r_channel(attribute):
-    """ad5706r channel"""
+    """ad5706r channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize an AD5706R channel."""
@@ -19,7 +19,7 @@ class ad5706r_channel(attribute):
 
     @property
     def raw(self):
-        """ad5706r channel raw value"""
+        """ad5706r channel raw value."""
         return self._get_iio_attr(self.name, "raw", True)
 
     @raw.setter
@@ -28,7 +28,7 @@ class ad5706r_channel(attribute):
 
     @property
     def offset(self):
-        """ad5706r channel offset"""
+        """ad5706r channel offset."""
         return self._get_iio_attr(self.name, "offset", True)
 
     @offset.setter
@@ -37,7 +37,7 @@ class ad5706r_channel(attribute):
 
     @property
     def scale(self):
-        """ad5706r channel scale"""
+        """ad5706r channel scale."""
         return self._get_iio_attr(self.name, "scale", True)
 
     @scale.setter
@@ -46,33 +46,34 @@ class ad5706r_channel(attribute):
 
     @property
     def input_register_a(self):
-        """ad5706r channel Input Register A value"""
+        """ad5706r channel Input Register A value."""
         return int(self._get_iio_attr_str(self.name, "input_register_a", True))
 
     @input_register_a.setter
     def input_register_a(self, value):
-        """Set the ad5706r channel Input Register A value"""
+        """Set the ad5706r channel Input Register A value."""
         self._set_iio_attr(self.name, "input_register_a", True, value)
 
     @property
     def input_register_b(self):
-        """ad5706r channel Input Register B value"""
+        """ad5706r channel Input Register B value."""
         return int(self._get_iio_attr_str(self.name, "input_register_b", True))
 
     @input_register_b.setter
     def input_register_b(self, value):
-        """Set the ad5706r channel Input Register B value"""
+        """Set the ad5706r channel Input Register B value."""
         self._set_iio_attr(self.name, "input_register_b", True, value)
 
     @property
     def hw_active_edge(self):
-        """ad5706r channel HW active edge"""
+        """ad5706r channel HW active edge."""
         return self._get_iio_attr_str(self.name, "hw_active_edge", True)
 
     @property
     def hw_active_edge_available(self):
         """ad5706r channel HW active edge options. Options are:
-        rising_edge, falling_edge, any_edge"""
+        rising_edge, falling_edge, any_edge.
+        """
         return self._get_iio_attr_str(self.name, "hw_active_edge_available", True)
 
     @hw_active_edge.setter
@@ -88,13 +89,14 @@ class ad5706r_channel(attribute):
 
     @property
     def multi_dac_sel_ch(self):
-        """ad5706r Multi DAC channel select"""
+        """ad5706r Multi DAC channel select."""
         return self._get_iio_attr_str(self.name, "multi_dac_sel_ch", True)
 
     @property
     def multi_dac_sel_ch_available(self):
         """ad5706r Multi DAC Channel Select options. Options are:
-        exclude, include"""
+        exclude, include.
+        """
         return self._get_iio_attr_str(self.name, "multi_dac_sel_ch_available", True)
 
     @multi_dac_sel_ch.setter
@@ -110,13 +112,14 @@ class ad5706r_channel(attribute):
 
     @property
     def range_sel(self):
-        """ad5706r channel range selection"""
+        """ad5706r channel range selection."""
         return self._get_iio_attr_str(self.name, "range_sel", True)
 
     @property
     def range_sel_available(self):
         """ad5706r channel range options. Options are:
-        50mA, 150mA, 200mA, 300mA"""
+        50mA, 150mA, 200mA, 300mA.
+        """
         return self._get_iio_attr_str(self.name, "range_sel_available", True)
 
     @range_sel.setter
@@ -132,13 +135,14 @@ class ad5706r_channel(attribute):
 
     @property
     def ldac_trigger_chn(self):
-        """ad5706r LDAC Trigger Chn setting"""
+        """ad5706r LDAC Trigger Chn setting."""
         return self._get_iio_attr_str(self.name, "ldac_trigger_chn", True)
 
     @property
     def ldac_trigger_chn_available(self):
         """ad5706r channel LDAC trigger options. Options are:
-        None, sw_ldac, hw_ldac"""
+        None, sw_ldac, hw_ldac.
+        """
         return self._get_iio_attr_str(self.name, "ldac_trigger_chn_available", True)
 
     @ldac_trigger_chn.setter
@@ -154,13 +158,14 @@ class ad5706r_channel(attribute):
 
     @property
     def toggle_trigger_chn(self):
-        """ad5706r Toggle Trigger Chn setting"""
+        """ad5706r Toggle Trigger Chn setting."""
         return self._get_iio_attr_str(self.name, "toggle_trigger_chn", True)
 
     @property
     def toggle_trigger_chn_available(self):
         """ad5706r channel Toggle trigger options. Options are:
-        None, sw_toggle, hw_toggle"""
+        None, sw_toggle, hw_toggle.
+        """
         return self._get_iio_attr_str(self.name, "toggle_trigger_chn_available", True)
 
     @toggle_trigger_chn.setter
@@ -176,13 +181,14 @@ class ad5706r_channel(attribute):
 
     @property
     def hw_func_sel(self):
-        """ad5706r HW function setting"""
+        """ad5706r HW function setting."""
         return self._get_iio_attr_str(self.name, "hw_func_sel", True)
 
     @property
     def hw_func_sel_available(self):
         """ad5706r channel HW function options. Options are:
-        None, LDAC, Toggle, Dither"""
+        None, LDAC, Toggle, Dither.
+        """
         return self._get_iio_attr_str(self.name, "hw_func_sel_available", True)
 
     @hw_func_sel.setter
@@ -198,14 +204,15 @@ class ad5706r_channel(attribute):
 
     @property
     def output_state(self):
-        """ad5706r channel output state setting"""
+        """ad5706r channel output state setting."""
         return self._get_iio_attr_str(self.name, "output_state", True)
 
     @property
     def output_state_available(self):
         """ad5706r channel output state options. Options are:
         shutdown_to_tristate_sw, shutdown_to_gnd_sw, normal_sw,
-        shutdown_to_tristate_hw, shutdown_to_gnd_hw, normal_hw"""
+        shutdown_to_tristate_hw, shutdown_to_gnd_hw, normal_hw.
+        """
         return self._get_iio_attr_str(self.name, "output_state_available", True)
 
     @output_state.setter
@@ -221,7 +228,7 @@ class ad5706r_channel(attribute):
 
 
 class ad5706r(tx_chan_comp):
-    """ad5706r DAC"""
+    """ad5706r DAC."""
 
     _complex_data = False
     _device_name = ""
@@ -236,12 +243,12 @@ class ad5706r(tx_chan_comp):
 
     @property
     def output_bits(self):
-        """AD5706r channel-wise number of output bits list"""
+        """AD5706r channel-wise number of output bits list."""
         return self._output_bits
 
     @property
     def sampling_frequency(self):
-        """ad5706r sampling frequency config"""
+        """ad5706r sampling frequency config."""
         return self._get_iio_dev_attr_str("sampling_frequency")
 
     @sampling_frequency.setter
@@ -250,7 +257,7 @@ class ad5706r(tx_chan_comp):
 
     @property
     def dev_addr(self):
-        """AD5706R multi-drop spi address config"""
+        """AD5706R multi-drop spi address config."""
         return self._get_iio_dev_attr_str("dev_addr")
 
     @dev_addr.setter
@@ -260,13 +267,14 @@ class ad5706r(tx_chan_comp):
 
     @property
     def addr_ascension(self):
-        """AD5706R Address Ascension"""
+        """AD5706R Address Ascension."""
         return self._get_iio_dev_attr_str("addr_ascension")
 
     @property
     def addr_ascension_available(self):
         """addr_ascension_available: Options are:
-        descending, ascending"""
+        descending, ascending.
+        """
         return self._get_iio_dev_attr_str("addr_ascension_available")
 
     @addr_ascension.setter
@@ -282,13 +290,14 @@ class ad5706r(tx_chan_comp):
 
     @property
     def single_instr(self):
-        """ad5706r Single instruction"""
+        """ad5706r Single instruction."""
         return self._get_iio_dev_attr_str("single_instr")
 
     @property
     def single_instr_available(self):
         """single_instr_available: Options are:
-        single_instruction, streaming"""
+        single_instruction, streaming.
+        """
         return self._get_iio_dev_attr_str("single_instr_available")
 
     @single_instr.setter
@@ -304,13 +313,14 @@ class ad5706r(tx_chan_comp):
 
     @property
     def hw_ldac_tg_state(self):
-        """ad5706r HW LDAC/TG PWM"""
+        """ad5706r HW LDAC/TG PWM."""
         return self._get_iio_dev_attr_str("hw_ldac_tg_state")
 
     @property
     def hw_ldac_tg_state_available(self):
         """hw_ldac_tg_state_available: Options are:
-        low, high"""
+        low, high.
+        """
         return self._get_iio_dev_attr_str("hw_ldac_tg_state_available")
 
     @hw_ldac_tg_state.setter
@@ -326,13 +336,14 @@ class ad5706r(tx_chan_comp):
 
     @property
     def hw_shutdown_state(self):
-        """ad5706r HW Shutdown State"""
+        """ad5706r HW Shutdown State."""
         return self._get_iio_dev_attr_str("hw_shutdown_state")
 
     @property
     def hw_shutdown_state_available(self):
         """hw_shutdown_state_available: Options are:
-        low, high"""
+        low, high.
+        """
         return self._get_iio_dev_attr_str("hw_shutdown_state_available")
 
     @hw_shutdown_state.setter
@@ -348,7 +359,7 @@ class ad5706r(tx_chan_comp):
 
     @property
     def mux_out_sel(self):
-        """ad5706r Mux Output Select"""
+        """ad5706r Mux Output Select."""
         return self._get_iio_dev_attr_str("mux_out_sel")
 
     @property
@@ -356,7 +367,8 @@ class ad5706r(tx_chan_comp):
         """mux_out_sel_available: Options are:
         agnd, avdd, vref, agnd, iout0_vmon, iout1_vmon, iout2_vmon, iout3_vmon,
         iout0_imon, iout1_imon, iout2_imon, iout3_imon, pvdd0, pvdd1, pvdd2, pvdd3
-        tdiode_ch0, tdiode_ch1, tdiode_ch2, tdiode_ch3, mux_in0, mux_in1, mux_in2, mux_in03"""
+        tdiode_ch0, tdiode_ch1, tdiode_ch2, tdiode_ch3, mux_in0, mux_in1, mux_in2, mux_in03.
+        """
         return self._get_iio_dev_attr_str("mux_out_sel_available")
 
     @mux_out_sel.setter
@@ -372,13 +384,14 @@ class ad5706r(tx_chan_comp):
 
     @property
     def ref_select(self):
-        """ad5706r Reference Select"""
+        """ad5706r Reference Select."""
         return self._get_iio_dev_attr_str("ref_select")
 
     @property
     def ref_select_available(self):
         """ref_select_available: Options are:
-        internal, external"""
+        internal, external.
+        """
         return self._get_iio_dev_attr_str("ref_select_available")
 
     @ref_select.setter
@@ -394,13 +407,14 @@ class ad5706r(tx_chan_comp):
 
     @property
     def multi_dac_sw_ldac_trigger(self):
-        """ad5706r Multi DAC SW LDAC Trigger"""
+        """ad5706r Multi DAC SW LDAC Trigger."""
         return self._get_iio_dev_attr_str("multi_dac_sw_ldac_trigger")
 
     @property
     def multi_dac_sw_ldac_trigger_available(self):
         """multi_dac_sw_ldac_trigger_available: Options are:
-        trigger"""
+        trigger.
+        """
         return self._get_iio_dev_attr_str("multi_dac_sw_ldac_trigger_available")
 
     @multi_dac_sw_ldac_trigger.setter
@@ -416,13 +430,14 @@ class ad5706r(tx_chan_comp):
 
     @property
     def hw_ldac_tg_pwm(self):
-        """ad5706r HW LDAC/TG PWM"""
+        """ad5706r HW LDAC/TG PWM."""
         return self._get_iio_dev_attr_str("hw_ldac_tg_pwm")
 
     @property
     def hw_ldac_tg_pwm_available(self):
         """hw_ldac_tg_pwm_available: Options are:
-        disable, enable"""
+        disable, enable.
+        """
         return self._get_iio_dev_attr_str("hw_ldac_tg_pwm_available")
 
     @hw_ldac_tg_pwm.setter
@@ -438,20 +453,20 @@ class ad5706r(tx_chan_comp):
 
     @property
     def reference_volts(self):
-        """ad5706r Reference value"""
+        """ad5706r Reference value."""
         return float(self._get_iio_dev_attr_str("reference_volts"))
 
     @reference_volts.setter
     def reference_volts(self, value):
-        """Set the ad5706r Reference value"""
+        """Set the ad5706r Reference value."""
         self._set_iio_dev_attr_str("reference_volts", value)
 
     @property
     def multi_dac_input_a(self):
-        """ad5706r Multi DAC Input Register A value"""
+        """ad5706r Multi DAC Input Register A value."""
         return int(self._get_iio_dev_attr("multi_dac_input_a"))
 
     @multi_dac_input_a.setter
     def multi_dac_input_a(self, value):
-        """Set the ad5706r Multi DAC Input Register A value"""
+        """Set the ad5706r Multi DAC Input Register A value."""
         self._set_iio_dev_attr_str("multi_dac_input_a", value)

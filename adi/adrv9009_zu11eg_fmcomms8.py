@@ -6,7 +6,7 @@ from adi.adrv9009_zu11eg import adrv9009_zu11eg
 
 
 class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
-    """ADRV9009-ZU11EG System-On-Module + FMCOMMS8
+    """ADRV9009-ZU11EG System-On-Module + FMCOMMS8.
 
     parameters:
         uri: type=string
@@ -63,7 +63,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
         self._clock_chip_fmc = self._ctx.find_device("hmc7044-fmc")
 
     def mcs_chips(self):
-        """mcs_chips: MCS Synchronize all four transceivers"""
+        """mcs_chips: MCS Synchronize all four transceivers."""
         try:
             _ = self.jesd204_fsm_ctrl
             # We're JESD204-fsm enabled - do nothing
@@ -80,7 +80,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def calibrate_rx_phase_correction_en_chip_c(self):
-        """calibrate_rx_phase_correction_en: Enable RX Phase Correction Calibration"""
+        """calibrate_rx_phase_correction_en: Enable RX Phase Correction Calibration."""
         return self._get_iio_dev_attr("calibrate_rx_phase_correction_en", self._ctrl_c)
 
     @calibrate_rx_phase_correction_en_chip_c.setter
@@ -91,7 +91,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def calibrate_rx_qec_en_chip_c(self):
-        """calibrate_rx_qec_en_chip_c: Enable RX QEC Calibration"""
+        """calibrate_rx_qec_en_chip_c: Enable RX QEC Calibration."""
         return self._get_iio_dev_attr("calibrate_rx_qec_en", self._ctrl_c)
 
     @calibrate_rx_qec_en_chip_c.setter
@@ -100,7 +100,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def calibrate_tx_qec_en_chip_c(self):
-        """calibrate_tx_qec_en_chip_c: Enable TX QEC Calibration"""
+        """calibrate_tx_qec_en_chip_c: Enable TX QEC Calibration."""
         return self._get_iio_dev_attr("calibrate_tx_qec_en", self._ctrl_c)
 
     @calibrate_tx_qec_en_chip_c.setter
@@ -109,7 +109,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def calibrate_chip_c(self):
-        """calibrate_chip_c: Trigger Calibration"""
+        """calibrate_chip_c: Trigger Calibration."""
         return self._get_iio_dev_attr("calibrate", self._ctrl_c)
 
     @calibrate_chip_c.setter
@@ -119,7 +119,8 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
     @property
     def gain_control_mode_chan0_chip_c(self):
         """gain_control_mode_chan0_chip_c: Mode of receive path AGC. Options are:
-        slow_attack, manual"""
+        slow_attack, manual.
+        """
         return self._get_iio_attr_str(
             "voltage0", "gain_control_mode", False, self._ctrl_c
         )
@@ -131,7 +132,8 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
     @property
     def gain_control_mode_chan1_chip_c(self):
         """gain_control_mode_chan1_chip_c: Mode of receive path AGC. Options are:
-        slow_attack, manual"""
+        slow_attack, manual.
+        """
         return self._get_iio_attr_str(
             "voltage1", "gain_control_mode", False, self._ctrl_c
         )
@@ -143,7 +145,8 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
     @property
     def rx_hardwaregain_chan0_chip_c(self):
         """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage0", "hardwaregain", False, self._ctrl_c)
 
     @rx_hardwaregain_chan0_chip_c.setter
@@ -154,7 +157,8 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
     @property
     def rx_hardwaregain_chan1_chip_c(self):
         """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage1", "hardwaregain", False, self._ctrl_c)
 
     @rx_hardwaregain_chan1_chip_c.setter
@@ -164,7 +168,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def tx_hardwaregain_chan0_chip_c(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 0"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 0."""
         return self._get_iio_attr("voltage0", "hardwaregain", True, self._ctrl_c)
 
     @tx_hardwaregain_chan0_chip_c.setter
@@ -173,7 +177,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def tx_hardwaregain_chan1_chip_c(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 1"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 1."""
         return self._get_iio_attr("voltage1", "hardwaregain", True, self._ctrl_c)
 
     @tx_hardwaregain_chan1_chip_c.setter
@@ -182,27 +186,27 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def rx_rf_bandwidth_chip_c(self):
-        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path"""
+        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", False, self._ctrl_c)
 
     @property
     def tx_rf_bandwidth_chip_c(self):
-        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path"""
+        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", True, self._ctrl_c)
 
     @property
     def rx_sample_rate_chip_c(self):
-        """rx_sample_rate: Sample rate RX path in samples per second"""
+        """rx_sample_rate: Sample rate RX path in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", False, self._ctrl_c)
 
     @property
     def tx_sample_rate_chip_c(self):
-        """tx_sample_rate: Sample rate TX path in samples per second"""
+        """tx_sample_rate: Sample rate TX path in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", True, self._ctrl_c)
 
     @property
     def trx_lo_chip_c(self):
-        """trx_lo: Carrier frequency of TX and RX path"""
+        """trx_lo: Carrier frequency of TX and RX path."""
         return self._get_iio_attr("altvoltage0", "frequency", True, self._ctrl_c)
 
     @trx_lo_chip_c.setter
@@ -213,7 +217,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def calibrate_rx_phase_correction_en_chip_d(self):
-        """calibrate_rx_phase_correction_en: Enable RX Phase Correction Calibration"""
+        """calibrate_rx_phase_correction_en: Enable RX Phase Correction Calibration."""
         return self._get_iio_dev_attr("calibrate_rx_phase_correction_en", self._ctrl_d)
 
     @calibrate_rx_phase_correction_en_chip_d.setter
@@ -224,7 +228,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def calibrate_rx_qec_en_chip_d(self):
-        """calibrate_rx_qec_en_chip_d: Enable RX QEC Calibration"""
+        """calibrate_rx_qec_en_chip_d: Enable RX QEC Calibration."""
         return self._get_iio_dev_attr("calibrate_rx_qec_en", self._ctrl_d)
 
     @calibrate_rx_qec_en_chip_d.setter
@@ -233,7 +237,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def calibrate_tx_qec_en_chip_d(self):
-        """calibrate_tx_qec_en_chip_d: Enable TX QEC Calibration"""
+        """calibrate_tx_qec_en_chip_d: Enable TX QEC Calibration."""
         return self._get_iio_dev_attr("calibrate_tx_qec_en", self._ctrl_d)
 
     @calibrate_tx_qec_en_chip_d.setter
@@ -242,7 +246,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def calibrate_chip_d(self):
-        """calibrate_chip_d: Trigger Calibration"""
+        """calibrate_chip_d: Trigger Calibration."""
         return self._get_iio_dev_attr("calibrate", self._ctrl_d)
 
     @calibrate_chip_d.setter
@@ -252,7 +256,8 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
     @property
     def gain_control_mode_chan0_chip_d(self):
         """gain_control_mode_chan0_chip_d: Mode of receive path AGC. Options are:
-        slow_attack, manual"""
+        slow_attack, manual.
+        """
         return self._get_iio_attr_str(
             "voltage0", "gain_control_mode", False, self._ctrl_d
         )
@@ -264,7 +269,8 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
     @property
     def gain_control_mode_chan1_chip_d(self):
         """gain_control_mode_chan1_chip_d: Mode of receive path AGC. Options are:
-        slow_attack, manual"""
+        slow_attack, manual.
+        """
         return self._get_iio_attr_str(
             "voltage1", "gain_control_mode", False, self._ctrl_d
         )
@@ -276,7 +282,8 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
     @property
     def rx_hardwaregain_chan0_chip_d(self):
         """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage0", "hardwaregain", False, self._ctrl_d)
 
     @rx_hardwaregain_chan0_chip_d.setter
@@ -287,7 +294,8 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
     @property
     def rx_hardwaregain_chan1_chip_d(self):
         """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage1", "hardwaregain", False, self._ctrl_d)
 
     @rx_hardwaregain_chan1_chip_d.setter
@@ -297,7 +305,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def tx_hardwaregain_chan0_chip_d(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 0"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 0."""
         return self._get_iio_attr("voltage0", "hardwaregain", True, self._ctrl_d)
 
     @tx_hardwaregain_chan0_chip_d.setter
@@ -306,7 +314,7 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def tx_hardwaregain_chan1_chip_d(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 1"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 1."""
         return self._get_iio_attr("voltage1", "hardwaregain", True, self._ctrl_d)
 
     @tx_hardwaregain_chan1_chip_d.setter
@@ -315,27 +323,27 @@ class adrv9009_zu11eg_fmcomms8(adrv9009_zu11eg):
 
     @property
     def rx_rf_bandwidth_chip_d(self):
-        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path"""
+        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", False, self._ctrl_d)
 
     @property
     def tx_rf_bandwidth_chip_d(self):
-        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path"""
+        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", True, self._ctrl_d)
 
     @property
     def rx_sample_rate_chip_d(self):
-        """rx_sample_rate: Sample rate RX path in samples per second"""
+        """rx_sample_rate: Sample rate RX path in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", False, self._ctrl_d)
 
     @property
     def tx_sample_rate_chip_d(self):
-        """tx_sample_rate: Sample rate TX path in samples per second"""
+        """tx_sample_rate: Sample rate TX path in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", True, self._ctrl_d)
 
     @property
     def trx_lo_chip_d(self):
-        """trx_lo: Carrier frequency of TX and RX path"""
+        """trx_lo: Carrier frequency of TX and RX path."""
         return self._get_iio_attr("altvoltage0", "frequency", True, self._ctrl_d)
 
     @trx_lo_chip_d.setter

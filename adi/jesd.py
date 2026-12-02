@@ -2,7 +2,7 @@
 #
 # SPDX short identifier: ADIBSD
 
-"""JESD Shim import to handle JESD as optional dependency"""
+"""JESD Shim import to handle JESD as optional dependency."""
 
 try:
     from .jesd_internal import jesd

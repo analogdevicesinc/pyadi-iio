@@ -8,7 +8,7 @@ from adi.context_manager import context_manager
 
 class adf4371(attribute, context_manager):
     """ADF4371 Microwave Wideband Synthesizer
-    with Integrated VCO
+    with Integrated VCO.
 
     parameters:
         uri: type=string
@@ -41,13 +41,12 @@ class adf4371(attribute, context_manager):
 
     @property
     def muxout_mode(self):
-        """Get/Set the MUX output mode"""
+        """Get/Set the MUX output mode."""
         return self._get_iio_dev_attr("muxout_mode", self._ctrl)
 
     @muxout_mode.setter
     def muxout_mode(self, value):
-        """Get/Set the MUX output mode"""
-
+        """Get/Set the MUX output mode."""
         # Check that the value is valid
         if value.lower().strip() not in self._muxout_options:
             raise ValueError(
@@ -58,93 +57,93 @@ class adf4371(attribute, context_manager):
 
     @property
     def rf8_enable(self):
-        """Get/Set the enable status of the 8GHz RF output"""
+        """Get/Set the enable status of the 8GHz RF output."""
         return bool(
             1 - int(self._get_iio_attr("altvoltage0", "powerdown", True, self._ctrl))
         )
 
     @rf8_enable.setter
     def rf8_enable(self, value):
-        """Get/Set the enable status of the 8GHz RF output"""
+        """Get/Set the enable status of the 8GHz RF output."""
         self._set_iio_attr("altvoltage0", "powerdown", True, 1 - int(value), self._ctrl)
 
     @property
     def rf8_frequency(self):
-        """Get/Set the frequency of the 8GHz RF output"""
+        """Get/Set the frequency of the 8GHz RF output."""
         return self._get_iio_attr("altvoltage0", "frequency", True, self._ctrl)
 
     @rf8_frequency.setter
     def rf8_frequency(self, value):
-        """Get/Set the frequency of the 8GHz RF output"""
+        """Get/Set the frequency of the 8GHz RF output."""
         self._set_iio_attr("altvoltage0", "frequency", True, value, self._ctrl)
 
     @property
     def rfaux8_enable(self):
-        """Get/Set the enable status of the Auxiliary 8GHz RF output"""
+        """Get/Set the enable status of the Auxiliary 8GHz RF output."""
         return bool(
             1 - int(self._get_iio_attr("altvoltage1", "powerdown", True, self._ctrl))
         )
 
     @rfaux8_enable.setter
     def rfaux8_enable(self, value):
-        """Get/Set the enable status of the Auxiliary 8GHz RF output"""
+        """Get/Set the enable status of the Auxiliary 8GHz RF output."""
         self._set_iio_attr("altvoltage1", "powerdown", True, 1 - int(value), self._ctrl)
 
     @property
     def rfaux8_frequency(self):
-        """Get/Set the frequency of the Auxiliary 8GHz RF output"""
+        """Get/Set the frequency of the Auxiliary 8GHz RF output."""
         return self._get_iio_attr("altvoltage1", "frequency", True, self._ctrl)
 
     @rfaux8_frequency.setter
     def rfaux8_frequency(self, value):
-        """Get/Set the frequency of the Auxiliary 8GHz RF output"""
+        """Get/Set the frequency of the Auxiliary 8GHz RF output."""
         self._set_iio_attr("altvoltage1", "frequency", True, value, self._ctrl)
 
     @property
     def rf16_enable(self):
-        """Get/Set the enable status of the 16GHz RF output"""
+        """Get/Set the enable status of the 16GHz RF output."""
         return bool(
             1 - int(self._get_iio_attr("altvoltage2", "powerdown", True, self._ctrl))
         )
 
     @rf16_enable.setter
     def rf16_enable(self, value):
-        """Get/Set the enable status of the 16GHz RF output"""
+        """Get/Set the enable status of the 16GHz RF output."""
         self._set_iio_attr("altvoltage2", "powerdown", True, 1 - int(value), self._ctrl)
 
     @property
     def rf16_frequency(self):
-        """Get/Set the frequency of the 16GHz RF output"""
+        """Get/Set the frequency of the 16GHz RF output."""
         return self._get_iio_attr("altvoltage2", "frequency", True, self._ctrl)
 
     @rf16_frequency.setter
     def rf16_frequency(self, value):
-        """Get/Set the frequency of the 16GHz RF output"""
+        """Get/Set the frequency of the 16GHz RF output."""
         self._set_iio_attr("altvoltage2", "frequency", True, value, self._ctrl)
 
     @property
     def rf32_enable(self):
-        """Get/Set the enable status of the 32GHz RF output"""
+        """Get/Set the enable status of the 32GHz RF output."""
         return bool(
             1 - int(self._get_iio_attr("altvoltage3", "powerdown", True, self._ctrl))
         )
 
     @rf32_enable.setter
     def rf32_enable(self, value):
-        """Get/Set the enable status of the 32GHz RF output"""
+        """Get/Set the enable status of the 32GHz RF output."""
         self._set_iio_attr("altvoltage3", "powerdown", True, 1 - int(value), self._ctrl)
 
     @property
     def rf32_frequency(self):
-        """Get/Set the frequency of the 32GHz RF output"""
+        """Get/Set the frequency of the 32GHz RF output."""
         return self._get_iio_attr("altvoltage3", "frequency", True, self._ctrl)
 
     @rf32_frequency.setter
     def rf32_frequency(self, value):
-        """Get/Set the frequency of the 32GHz RF output"""
+        """Get/Set the frequency of the 32GHz RF output."""
         self._set_iio_attr("altvoltage3", "frequency", True, value, self._ctrl)
 
     @property
     def temperature(self):
-        """Get the temperature reading"""
+        """Get the temperature reading."""
         return self._get_iio_attr("temp0", "input", False)

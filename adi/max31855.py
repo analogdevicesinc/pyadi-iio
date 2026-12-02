@@ -9,7 +9,7 @@ from adi.device_base import rx_chan_comp
 
 
 class max31855(rx_chan_comp, attribute):
-    """MAX31855 thermocouple device"""
+    """MAX31855 thermocouple device."""
 
     _complex_data = False
     _device_name = "max31855"
@@ -28,7 +28,7 @@ class max31855(rx_chan_comp, attribute):
         self.temp_i = self.i_temp
 
     class _channel(attribute):
-        """MAX31855 channel"""
+        """MAX31855 channel."""
 
         def __init__(self, ctrl, channel_name):
             """Initialize a MAX31855 channel wrapper."""
@@ -37,12 +37,12 @@ class max31855(rx_chan_comp, attribute):
 
         @property
         def raw(self):
-            """MAX31855 channel raw value"""
+            """MAX31855 channel raw value."""
             return self._get_iio_attr(self.name, "raw", False)
 
         @property
         def scale(self):
-            """MAX31855 channel scale value"""
+            """MAX31855 channel scale value."""
             return self._get_iio_attr(self.name, "scale", False)
 
     _channel_def = _channel

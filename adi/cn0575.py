@@ -29,5 +29,5 @@ class cn0575:
 
     @led.setter
     def led(self, value):
-        """Set LED state"""
+        """Set LED state."""
         self.gpios.gpio_ext_led = value
