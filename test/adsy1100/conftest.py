@@ -78,7 +78,34 @@ def _wait_for_iiod_ready(uri: str, timeout: float = 30.0) -> None:
     print(f"[conftest] Warning: iiod at {uri} not ready after {timeout:.0f}s: {last_err}")
 
 
-@pytest.fixture(scope="module")
+def _labgrid_configured(config) -> bool:
+    return bool(
+        getattr(getattr(config, "option", None), "lg_env", None)
+        or os.environ.get("LG_ENV")
+    )
+
+
+@pytest.fixture(scope="session")
+def board(request):
+    """Boot the DUT once for the whole test session and yield the labgrid target.
+
+    Every test that needs the booted board goes through this fixture, so the
+    board is power-cycled and programmed a single time no matter how many test
+    modules run or in which order. It is shut down when the session ends. A
+    boot failure is cached by pytest for the session, so it is not retried.
+    """
+    if not _labgrid_configured(request.config):
+        pytest.skip("No labgrid environment configured (--lg-env or LG_ENV)")
+    target = request.getfixturevalue("target")
+    strategy = request.getfixturevalue("strategy")
+    strategy.transition("shell")
+
+    yield target
+
+    strategy.transition("soft_off")
+
+
+@pytest.fixture(scope="session")
 def resolved_iio_uri(request):
     """Determine the effective IIO URI across overrides, args, labgrid, and mock XML."""
     # 1. Direct CLI / env override
@@ -99,12 +126,10 @@ def resolved_iio_uri(request):
         return uri
 
     # 3. If labgrid environment is configured, query IP via shell
-    lg_env_val = getattr(getattr(request.config, "option", None), "lg_env", None) or os.environ.get("LG_ENV")
-    if lg_env_val:
+    if _labgrid_configured(request.config):
         try:
-            target = request.getfixturevalue("target")
-            strategy = request.getfixturevalue("strategy")
-            strategy.transition("shell")
+            # Shared session boot: a no-op when another test already booted.
+            target = request.getfixturevalue("board")
             try:
                 shell = target.get_driver("ADIShellDriver")
             except Exception:
@@ -185,13 +210,6 @@ def iio_filter_config(request):
         "is_device_match": is_device_match,
         "is_attr_skipped": is_attr_skipped,
     }
-
-
-def _labgrid_configured(config) -> bool:
-    return bool(
-        getattr(getattr(config, "option", None), "lg_env", None)
-        or os.environ.get("LG_ENV")
-    )
 
 
 @pytest.fixture(scope="module")

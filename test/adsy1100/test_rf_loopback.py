@@ -23,8 +23,9 @@ the run is report-only: values are measured, printed, attached to the JUnit
 report and written to ``boot_logs/rf_report.json`` and ``images/``, but only
 the captures themselves have to succeed. See ``rf_limits.py`` for calibration.
 
-The file name sorts after ``test_iio_info.py`` on purpose: it reuses that
-module's boot instead of power-cycling the board again.
+The board is booted once per session by the ``board`` fixture in
+``conftest.py``; this module shares that boot with the smoke and IIO
+attribute tests.
 """
 import collections
 import contextlib
