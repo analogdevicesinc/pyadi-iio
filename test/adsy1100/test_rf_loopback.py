@@ -10,6 +10,11 @@ they need TX->RX loopback cables on the rig:
 * ``test_dma_cw_loopback``      tone played from a cyclic DMA buffer
 * ``test_sfdr``                 SFDR of that DMA tone
 
+``test_jesd_loopback`` needs no cables: it switches one side of the AD9084 into
+its JESD loopback mode (``loopback3_jesd``), plays a DMA tone and checks what
+comes back on the RX link. It runs last so the mode switch cannot disturb the
+RF measurements above.
+
 The carrier and tone frequencies are derived from the rates the device
 reports, so the same tests run on every JESD profile.
 
@@ -49,7 +54,9 @@ PORT_NAMES = [side + str(index) for side in "AB" for index in range(4)]
 # ctrl:   channel id on the control device holding this port's NCO attributes
 Port = collections.namedtuple("Port", "name buffer index ctrl output")
 
-_RX_NCO_ATTRS = ["main_nco_frequency", "channel_nco_frequency"]
+JESD_LOOPBACK = "loopback3_jesd"  # value of the per-side "loopback" attribute
+
+_RX_NCO_ATTRS = ["main_nco_frequency", "channel_nco_frequency", "loopback"]
 _TX_NCO_ATTRS = [
     "main_nco_frequency",
     "channel_nco_frequency",
@@ -140,10 +147,13 @@ class Bench:
             for port in ports:
                 if port.ctrl is None:
                     continue
+                channel = self.dev._ctrl.find_channel(port.ctrl, port.output)
                 for attr in attrs:
+                    if attr not in channel.attrs:  # not on this build
+                        continue
                     try:
                         value = self.dev._get_iio_attr_str(port.ctrl, attr, port.output)
-                    except Exception as exc:  # attribute missing on this build
+                    except Exception as exc:
                         print("[rf] cannot read {} {}: {}".format(port.name, attr, exc))
                         continue
                     saved.append((port, attr, value))
@@ -193,6 +203,10 @@ class Bench:
             self._dds_off(2)
         for port, attr, value in self._saved:
             try:
+                # Skip untouched attributes: some writes (loopback) re-run a
+                # sync sequence on the device even when the value is unchanged.
+                if self.dev._get_iio_attr_str(port.ctrl, attr, port.output) == value:
+                    continue
                 self._set(port, attr, value)
             except Exception as exc:
                 print("[rf] cannot restore {} {}: {}".format(port.name, attr, exc))
@@ -208,6 +222,35 @@ class Bench:
     def expected_offset(self, tx, rx):
         """Baseband frequency at ``rx`` of an unmodulated carrier from ``tx``."""
         return self.nco_frequency(tx) - self.nco_frequency(rx)
+
+    # -- JESD loopback -----------------------------------------------------
+
+    def side_rx_port(self, tx):
+        """An RX port on the same side as ``tx``: the side's loopback control."""
+        return next(
+            (p for p in self.rx_ports if p.name[0] == tx.name[0] and p.ctrl), None
+        )
+
+    def loopback_modes(self, rx):
+        """Loopback modes the driver offers on ``rx``'s side ([] if none)."""
+        channel = self.dev._ctrl.find_channel(rx.ctrl, False)
+        if channel is None or "loopback" not in channel.attrs:
+            return []
+        if "loopback_available" not in channel.attrs:
+            return []
+        return channel.attrs["loopback_available"].value.split()
+
+    @contextlib.contextmanager
+    def jesd_loopback(self, rx):
+        """Put the side ``rx`` is on into JESD loopback for the duration."""
+        previous = self.dev._get_iio_attr_str(rx.ctrl, "loopback", False)
+        self._set(rx, "loopback", JESD_LOOPBACK)
+        try:
+            time.sleep(SETTLE_S)
+            yield
+        finally:
+            self._set(rx, "loopback", previous)
+            time.sleep(SETTLE_S)
 
     # -- stimuli -----------------------------------------------------------
 
@@ -330,6 +373,9 @@ class Run:
     def limit_pairs(self):
         return dict(self.limits.get("pairs", [])) if self.enforced else {}
 
+    def jesd_pairs(self):
+        return dict(self.limits.get("jesd_pairs", [])) if self.enforced else {}
+
     def peak_floor(self, kind):
         floor = self.limits["peak_min_dbfs"]
         return floor[kind] if isinstance(floor, dict) else floor
@@ -400,40 +446,36 @@ def _frequency_tolerance(expected_hz, fs):
     return max(abs(expected_hz) * 0.01, 2 * fs / N)
 
 
-def _tone_test(kind, tx_name, rf_run, record_property, with_sfdr=False):
-    """Drive one stimulus from ``tx_name``, measure it on its RX, record, enforce."""
+def _finish_tone(
+    rf_run,
+    record_property,
+    label,
+    kind,
+    tx,
+    rx,
+    data,
+    expected,
+    sfdr_limit_key=None,
+    extra=None,
+):
+    """Measure a captured tone, record it everywhere and apply limits if enforced.
+
+    ``label`` names the result in the report and plots, ``kind`` selects the
+    level floor (``peak_min_dbfs[kind]``). With ``sfdr_limit_key`` the SFDR is
+    measured too and held against that entry of the limits.
+    """
     bench = rf_run.bench
-    tx, rx = rf_run.target(tx_name)
-
-    if kind == "nco":
-        offset = int(bench.rx_fs * TONE_FRACTION)
-        stimulus = bench.nco_tone(tx, offset)
-        baseband = 0.0
-    else:
-        baseband = rf_utils.coherent_bin(
-            min(bench.rx_fs, bench.tx_fs) * TONE_FRACTION, bench.tx_fs, N
-        )
-        if kind == "dds":
-            if not bench.has_dds(tx):
-                pytest.skip("this build has no FPGA DDS on TX {}".format(tx_name))
-            stimulus = bench.dds_tone(tx, baseband)
-        else:
-            stimulus = bench.dma_tone(tx, baseband)
-
-    with stimulus:
-        expected = bench.expected_offset(tx, rx) + baseband
-        data = bench.capture([rx])[rx.name]
-
     result = rf_utils.tone_level(data, bench.rx_fs, expected)
     result.update(tx=tx.name, rx=rx.name, expected_hz=expected, stimulus=kind)
-    if with_sfdr:
+    if sfdr_limit_key:
         result["sfdr_dbc"] = rf_utils.measure_sfdr(data, bench.rx_fs)
+    if extra:
+        result.update(extra)
 
-    label = "sfdr" if with_sfdr else kind
     title = "{} {} TX {} -> RX {}: {:.1f} dBFS @ {:.3f} MHz".format(
         rf_run.config, label, tx.name, rx.name, result["peak_dbfs"], result["peak_hz"] / 1e6
     )
-    if with_sfdr:
+    if sfdr_limit_key:
         title += ", SFDR {:.1f} dBc".format(result["sfdr_dbc"])
     print("[rf] " + title)
     rf_utils.save_spectrum_png(
@@ -466,14 +508,51 @@ def _tone_test(kind, tx_name, rf_run, record_property, with_sfdr=False):
             kind, tx.name, result["peak_dbfs"], rx.name, floor
         )
     )
-    if with_sfdr:
-        sfdr_min = rf_run.limits["sfdr_min_dbc"]
+    if sfdr_limit_key:
+        sfdr_min = rf_run.limits[sfdr_limit_key]
         assert result["sfdr_dbc"] >= sfdr_min, (
-            "SFDR from TX {} on RX {} is {:.1f} dBc, limit is {:.1f} dBc".format(
-                tx.name, rx.name, result["sfdr_dbc"], sfdr_min
+            "{} SFDR from TX {} on RX {} is {:.1f} dBc, limit is {:.1f} dBc".format(
+                label, tx.name, rx.name, result["sfdr_dbc"], sfdr_min
             )
         )
     return result
+
+
+def _tone_test(kind, tx_name, rf_run, record_property, with_sfdr=False):
+    """Drive one stimulus from ``tx_name``, measure it on its RX, record, enforce."""
+    bench = rf_run.bench
+    tx, rx = rf_run.target(tx_name)
+
+    if kind == "nco":
+        offset = int(bench.rx_fs * TONE_FRACTION)
+        stimulus = bench.nco_tone(tx, offset)
+        baseband = 0.0
+    else:
+        baseband = rf_utils.coherent_bin(
+            min(bench.rx_fs, bench.tx_fs) * TONE_FRACTION, bench.tx_fs, N
+        )
+        if kind == "dds":
+            if not bench.has_dds(tx):
+                pytest.skip("this build has no FPGA DDS on TX {}".format(tx_name))
+            stimulus = bench.dds_tone(tx, baseband)
+        else:
+            stimulus = bench.dma_tone(tx, baseband)
+
+    with stimulus:
+        expected = bench.expected_offset(tx, rx) + baseband
+        data = bench.capture([rx])[rx.name]
+
+    return _finish_tone(
+        rf_run,
+        record_property,
+        "sfdr" if with_sfdr else kind,
+        kind,
+        tx,
+        rx,
+        data,
+        expected,
+        sfdr_limit_key="sfdr_min_dbc" if with_sfdr else None,
+    )
 
 
 def test_rf_loopback_matrix(rf_run, record_property):
@@ -582,3 +661,70 @@ def test_dma_cw_loopback(tx_name, rf_run, record_property):
 def test_sfdr(tx_name, rf_run, record_property):
     """SFDR of a half-scale DMA tone looped from one TX to its RX."""
     _tone_test("dma", tx_name, rf_run, record_property, with_sfdr=True)
+
+
+@pytest.mark.parametrize("tx_name", PORT_NAMES)
+def test_jesd_loopback(tx_name, rf_run, record_property):
+    """DMA tone through the AD9084 JESD loopback comes back on the RX link.
+
+    No cables involved. Every RX port is captured so the report shows where
+    the looped data lands; the level, frequency and SFDR of the tone are held
+    against the ``jesd`` limits.
+    """
+    bench = rf_run.bench
+    tx = bench.tx_port(tx_name)
+    if tx is None:
+        pytest.skip("this build has no TX port {}".format(tx_name))
+    control = bench.side_rx_port(tx)
+    if control is None:
+        pytest.skip("no RX control channel on the side of TX {}".format(tx_name))
+    if JESD_LOOPBACK not in bench.loopback_modes(control):
+        pytest.skip("driver offers no {} mode on side {}".format(JESD_LOOPBACK, tx_name[0]))
+    rx = None
+    if rf_run.enforced:
+        rx_name = rf_run.jesd_pairs().get(tx_name)
+        if rx_name is None:
+            pytest.skip(
+                "JESD loopback of TX {} is not enforced on {}".format(tx_name, rf_run.config)
+            )
+        rx = bench.rx_port(rx_name)
+        assert rx is not None, "rf_limits names RX {} but the build has {}".format(
+            rx_name, [p.name for p in bench.rx_ports]
+        )
+
+    baseband = rf_utils.coherent_bin(
+        min(bench.rx_fs, bench.tx_fs) * TONE_FRACTION, bench.tx_fs, N
+    )
+    with bench.jesd_loopback(control):
+        with bench.dma_tone(tx, baseband):
+            expected = {
+                p.name: bench.expected_offset(tx, p) + baseband for p in bench.rx_ports
+            }
+            data = bench.capture(bench.rx_ports)
+
+    levels = {
+        p.name: rf_utils.tone_level(data[p.name], bench.rx_fs, expected[p.name])[
+            "expected_dbfs"
+        ]
+        for p in bench.rx_ports
+    }
+    print(
+        "[rf] jesd loopback TX {} level on each RX (dBFS): {}".format(
+            tx.name, {name: round(level, 1) for name, level in levels.items()}
+        )
+    )
+    if rx is None:  # report-only: follow the data
+        rx = bench.rx_port(max(levels, key=levels.get))
+
+    _finish_tone(
+        rf_run,
+        record_property,
+        "jesd",
+        "jesd",
+        tx,
+        rx,
+        data[rx.name],
+        expected[rx.name],
+        sfdr_limit_key="jesd_sfdr_min_dbc",
+        extra={"levels_dbfs": levels},
+    )

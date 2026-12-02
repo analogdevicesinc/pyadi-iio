@@ -14,11 +14,17 @@ Entry format::
         # ("A0", "A1", "B0", ...). TX ports not listed are skipped; an empty
         # list means the rig has no loopback cables at all.
         "pairs": [("A0", "A0"), ("A1", "A1")],
+        # TX port -> RX port its samples come back on in the AD9084 JESD
+        # loopback mode (no cables involved). TX ports not listed are skipped.
+        "jesd_pairs": [("A0", "A0"), ("A1", "A1")],
         # Minimum level of the looped-back tone in dBFS, per stimulus:
-        # chip NCO test tone, FPGA DDS tone, DMA (cyclic buffer) tone.
-        "peak_min_dbfs": {"nco": -20.0, "dds": -20.0, "dma": -20.0},
-        # Minimum SFDR in dBc of the DMA tone.
+        # chip NCO test tone, FPGA DDS tone, DMA (cyclic buffer) tone, and
+        # the DMA tone through the JESD loopback.
+        "peak_min_dbfs": {"nco": -20.0, "dds": -20.0, "dma": -20.0, "jesd": -8.0},
+        # Minimum SFDR in dBc of the DMA tone, over the cable and through
+        # the JESD loopback.
         "sfdr_min_dbc": 50.0,
+        "jesd_sfdr_min_dbc": 70.0,
         # Optional: main NCO frequency to test at. Default: derived from the
         # converter rates, see test_rf_loopback.pick_carrier().
         # "carrier_hz": 1000000000,
@@ -26,8 +32,9 @@ Entry format::
 
 Calibrating a configuration: run it report-only, read ``rf_report.json`` from
 the ``log-files-<config>`` artifact, take ``pairs`` from ``matrix_pairs`` and
-set each floor to the lowest value measured across the cabled channels minus a
-margin (6 dB for level, 10 dB for SFDR), rounded down.
+``jesd_pairs`` from the ``jesd/<port>`` results, and set each floor to the
+lowest value measured across those channels minus a margin (6 dB for level,
+10 dB for SFDR), rounded down.
 """
 
 LIMITS = {}
