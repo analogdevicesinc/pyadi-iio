@@ -136,3 +136,82 @@ def test_plots_are_written(tmp_path):
     heatmap = str(tmp_path / "img" / "matrix.png")
     rf_utils.save_matrix_png({"A0": {"A0": -12.0, "A1": None}}, "matrix", heatmap)
     assert os.path.getsize(heatmap) > 0
+
+
+def test_prism_artifact_name_follows_the_case_convention():
+    name = rf_utils.prism_artifact_name("pytest", "test_sfdr[A0]", "spectrum", ".csv")
+    assert name == "pytest__test_sfdr[A0]__spectrum.csv"
+    # Prism splits the stem on "__": exactly suite, case, label.
+    assert name[: -len(".csv")].split("__") == ["pytest", "test_sfdr[A0]", "spectrum"]
+
+
+def test_prism_artifact_name_rejects_the_separator_in_a_field():
+    with pytest.raises(ValueError):
+        rf_utils.prism_artifact_name("pytest", "test__odd", "spectrum", ".csv")
+
+
+def _read_spectrum_csv(path):
+    meta, rows = {}, []
+    for line in path.read_text().splitlines():
+        if line.startswith("#"):
+            key, sep, value = line.lstrip("# ").partition("=")
+            if sep:
+                meta[key] = value
+            continue
+        freq, level = line.split(",")
+        rows.append((float(freq), float(level)))
+    return meta, np.array(rows)
+
+
+def test_spectrum_csv_holds_the_calibrated_spectrum(tmp_path):
+    tone = rf_utils.coherent_bin(40e6, FS, N)
+    path = tmp_path / "img" / "spectrum.csv"
+    rf_utils.save_spectrum_csv(
+        _tone(tone, 0.5) + _noise(-90), FS, str(path), title="cfg sfdr: x = 1, y"
+    )
+    meta, rows = _read_spectrum_csv(path)
+
+    # Two numeric columns, one row per bin, lowest frequency first.
+    assert rows.shape == (N, 2)
+    assert np.all(np.diff(rows[:, 0]) > 0)
+    assert rows[0, 0] == pytest.approx(-FS / 2, abs=FS / N)
+    # The tone is where it was put and reads its real level.
+    peak = rows[np.argmax(rows[:, 1])]
+    assert peak[0] == pytest.approx(tone, abs=FS / N)
+    assert peak[1] == pytest.approx(-6.02, abs=0.5)
+    # Metadata Prism understands; the title must not add keys of its own.
+    assert set(meta) == {"unit", "center", "span", "rbw"}
+    assert meta["unit"] == "dBFS"
+    assert float(meta["span"]) == pytest.approx(FS)
+    assert float(meta["center"]) == pytest.approx(0.0, abs=1.0)
+    assert FS / N < float(meta["rbw"]) < 3 * FS / N
+
+
+def test_spectrum_csv_has_no_infinite_levels(tmp_path):
+    path = tmp_path / "zeros.csv"
+    rf_utils.save_spectrum_csv(np.zeros(N, dtype=complex), FS, str(path))
+    _, rows = _read_spectrum_csv(path)
+    assert np.all(np.isfinite(rows))
+    assert rows[:, 1].min() >= -200.0
+
+
+def test_matrix_figure_is_a_basic_plotly_figure(tmp_path):
+    matrix = {
+        "A0": {"A0": -12.34, "A1": -70.0},
+        "A1": {"A0": None, "A1": -14.0},
+    }
+    path = tmp_path / "img" / "matrix.json"
+    rf_utils.save_matrix_figure(matrix, "levels", str(path))
+    figure = json.loads(path.read_text())
+
+    assert set(figure) == {"data", "layout"}
+    (trace,) = figure["data"]
+    # plotly.js-basic-dist only draws scatter, bar and pie.
+    assert trace["type"] == "scatter"
+    # One square per measured cell; the missing one is left out.
+    cells = dict(zip(zip(trace["y"], trace["x"]), trace["customdata"]))
+    assert cells == {("A0", "A0"): -12.34, ("A0", "A1"): -70.0, ("A1", "A1"): -14.0}
+    assert trace["marker"]["color"] == trace["customdata"]
+    assert figure["layout"]["xaxis"]["categoryarray"] == ["A0", "A1"]
+    assert figure["layout"]["yaxis"]["categoryarray"] == ["A0", "A1"]
+    assert figure["layout"]["title"]["text"] == "levels"

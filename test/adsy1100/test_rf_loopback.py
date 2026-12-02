@@ -23,6 +23,10 @@ the run is report-only: values are measured, printed, attached to the JUnit
 report and written to ``boot_logs/rf_report.json`` and ``images/``, but only
 the captures themselves have to succeed. See ``rf_limits.py`` for calibration.
 
+Each test writes its figures to ``images/`` under a name that ties them to the
+test case in Prism: every tone test a spectrum CSV (Prism's interactive
+spectrum viewer) and a PNG, the matrix test a Plotly figure JSON and a PNG.
+
 The board is booted once per session by the ``board`` fixture in
 ``conftest.py``; this module shares that boot with the smoke and IIO
 attribute tests.
@@ -368,8 +372,18 @@ class Run:
     def save(self):
         rf_utils.write_report(self.report, REPORT_PATH)
 
-    def image_path(self, name):
-        return os.path.join(IMAGE_DIR, "rf_{}_{}.png".format(self.config, name))
+    def artifact_path(self, request, label, ext):
+        """Path in ``images/`` for a plot or figure of the running test.
+
+        The file name ties the file to this test case when the run is uploaded
+        to Prism (see ``rf_utils.prism_artifact_name``).
+        """
+        try:
+            suite = request.config.getini("junit_suite_name")
+        except (ValueError, KeyError):
+            suite = "pytest"
+        name = rf_utils.prism_artifact_name(suite, request.node.name, label, ext)
+        return os.path.join(IMAGE_DIR, name)
 
     def limit_pairs(self):
         return dict(self.limits.get("pairs", [])) if self.enforced else {}
@@ -448,6 +462,7 @@ def _frequency_tolerance(expected_hz, fs):
 
 
 def _finish_tone(
+    request,
     rf_run,
     record_property,
     label,
@@ -479,11 +494,15 @@ def _finish_tone(
     if sfdr_limit_key:
         title += ", SFDR {:.1f} dBc".format(result["sfdr_dbc"])
     print("[rf] " + title)
+    # CSV: plotted by Prism as an interactive spectrum on this test's page.
+    rf_utils.save_spectrum_csv(
+        data, bench.rx_fs, rf_run.artifact_path(request, "spectrum", ".csv"), title=title
+    )
     rf_utils.save_spectrum_png(
         data,
         bench.rx_fs,
         title,
-        rf_run.image_path("{}_{}_to_{}".format(label, tx.name, rx.name)),
+        rf_run.artifact_path(request, "spectrum", ".png"),
         expected_hz=expected,
     )
     for key in ("peak_dbfs", "peak_hz", "freq_err_hz", "expected_hz", "sfdr_dbc"):
@@ -519,7 +538,7 @@ def _finish_tone(
     return result
 
 
-def _tone_test(kind, tx_name, rf_run, record_property, with_sfdr=False):
+def _tone_test(kind, tx_name, request, rf_run, record_property, with_sfdr=False):
     """Drive one stimulus from ``tx_name``, measure it on its RX, record, enforce."""
     bench = rf_run.bench
     tx, rx = rf_run.target(tx_name)
@@ -544,6 +563,7 @@ def _tone_test(kind, tx_name, rf_run, record_property, with_sfdr=False):
         data = bench.capture([rx])[rx.name]
 
     return _finish_tone(
+        request,
         rf_run,
         record_property,
         "sfdr" if with_sfdr else kind,
@@ -556,7 +576,7 @@ def _tone_test(kind, tx_name, rf_run, record_property, with_sfdr=False):
     )
 
 
-def test_rf_loopback_matrix(rf_run, record_property):
+def test_rf_loopback_matrix(request, rf_run, record_property):
     """Level of each TX's NCO test tone on every RX: shows what is cabled to what."""
     bench = rf_run.bench
     assert bench.tx_ports and bench.rx_ports, "no TX or RX ports found on the device"
@@ -599,10 +619,14 @@ def test_rf_loopback_matrix(rf_run, record_property):
         matrix_tone_offset_hz=offset,
     )
     rf_run.save()
+    title = "{}: NCO test tone level, TX -> RX (dBFS)".format(rf_run.config)
+    # Prism draws a case's JSON as a Plotly figure only when "spectrum" is in
+    # its file name.
+    rf_utils.save_matrix_figure(
+        matrix, title, rf_run.artifact_path(request, "spectrum_level_matrix", ".json")
+    )
     rf_utils.save_matrix_png(
-        matrix,
-        "{}: NCO test tone level, TX -> RX (dBFS)".format(rf_run.config),
-        rf_run.image_path("loopback_matrix"),
+        matrix, title, rf_run.artifact_path(request, "level_matrix", ".png")
     )
     print("[rf] loopback matrix (dBFS), rows TX, columns RX")
     print(rf_utils.format_matrix(dict(matrix, idle=baseline)))
@@ -641,31 +665,31 @@ def test_rf_loopback_matrix(rf_run, record_property):
 
 
 @pytest.mark.parametrize("tx_name", PORT_NAMES)
-def test_nco_tone_loopback(tx_name, rf_run, record_property):
+def test_nco_tone_loopback(tx_name, request, rf_run, record_property):
     """AD9084 NCO test tone from one TX arrives on its RX at the right frequency and level."""
-    _tone_test("nco", tx_name, rf_run, record_property)
+    _tone_test("nco", tx_name, request, rf_run, record_property)
 
 
 @pytest.mark.parametrize("tx_name", PORT_NAMES)
-def test_dds_tone_loopback(tx_name, rf_run, record_property):
+def test_dds_tone_loopback(tx_name, request, rf_run, record_property):
     """FPGA DDS tone from one TX arrives on its RX at the right frequency and level."""
-    _tone_test("dds", tx_name, rf_run, record_property)
+    _tone_test("dds", tx_name, request, rf_run, record_property)
 
 
 @pytest.mark.parametrize("tx_name", PORT_NAMES)
-def test_dma_cw_loopback(tx_name, rf_run, record_property):
+def test_dma_cw_loopback(tx_name, request, rf_run, record_property):
     """Tone played from a cyclic DMA buffer arrives on its RX at the right frequency and level."""
-    _tone_test("dma", tx_name, rf_run, record_property)
+    _tone_test("dma", tx_name, request, rf_run, record_property)
 
 
 @pytest.mark.parametrize("tx_name", PORT_NAMES)
-def test_sfdr(tx_name, rf_run, record_property):
+def test_sfdr(tx_name, request, rf_run, record_property):
     """SFDR of a half-scale DMA tone looped from one TX to its RX."""
-    _tone_test("dma", tx_name, rf_run, record_property, with_sfdr=True)
+    _tone_test("dma", tx_name, request, rf_run, record_property, with_sfdr=True)
 
 
 @pytest.mark.parametrize("tx_name", PORT_NAMES)
-def test_jesd_loopback(tx_name, rf_run, record_property):
+def test_jesd_loopback(tx_name, request, rf_run, record_property):
     """DMA tone through the AD9084 JESD loopback comes back on the RX link.
 
     No cables involved. Every RX port is captured so the report shows where
@@ -718,6 +742,7 @@ def test_jesd_loopback(tx_name, rf_run, record_property):
         rx = bench.rx_port(max(levels, key=levels.get))
 
     _finish_tone(
+        request,
         rf_run,
         record_property,
         "jesd",

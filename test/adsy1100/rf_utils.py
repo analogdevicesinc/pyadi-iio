@@ -4,6 +4,11 @@ Nothing in here touches hardware, so everything is covered by synthetic-signal
 tests in ``test_rf_utils.py``. The spectral estimate and the SFDR figure come
 from ``test/rf/spec.py`` so the numbers line up with the rest of pyadi-iio's
 RF tests.
+
+Besides PNGs, results are written in the two forms Prism renders as
+interactive figures on a test case's page: a ``frequency,power`` spectrum CSV
+and a Plotly figure JSON. :func:`prism_artifact_name` builds the file names
+Prism uses to attach a file to its test case.
 """
 import importlib.util
 import json
@@ -109,6 +114,19 @@ def tone_level(data, fs, f_expected, tol_hz=None, ref=FULL_SCALE):
     }
 
 
+def calibrated_spectrum(data, fs):
+    """Windowed spectrum of ``data`` in dBFS, sorted by ascending frequency.
+
+    The window's coherent gain is removed, so a tone reads its true level.
+    Returns ``(freqs_hz, level_dbfs)``.
+    """
+    data = np.asarray(data)
+    ampl_db, freqs = windowed_spectrum(data, fs)
+    ampl_db = ampl_db - 20 * np.log10(np.mean(np.kaiser(len(data), _KAISER_BETA)))
+    order = np.argsort(freqs)
+    return freqs[order], ampl_db[order]
+
+
 def measure_sfdr(data, fs):
     """SFDR in dBc: strongest tone against the next strongest peak.
 
@@ -195,6 +213,122 @@ def write_report(report, path):
         handle.write("\n")
 
 
+def prism_artifact_name(suite, case, label, ext):
+    """File name that makes Prism attach an uploaded file to one test case.
+
+    Prism reads ``<suite>__<case>__<label><ext>`` and matches ``suite`` and
+    ``case`` against the JUnit report (pytest: suite ``pytest``, case the test
+    name including its parameter id, e.g. ``test_sfdr[A0]``). Files named any
+    other way end up on the run as plain downloads.
+    """
+    parts = [str(suite), str(case), str(label)]
+    for part in parts:
+        if "__" in part:
+            raise ValueError("'__' separates the fields, it cannot be in {!r}".format(part))
+    return "__".join(p.replace("/", "_").replace(os.sep, "_") for p in parts) + ext
+
+
+# Levels below this are written as this value: keeps -inf out of the files.
+_FLOOR_DBFS = -200.0
+
+
+def save_spectrum_csv(data, fs, path, title=None):
+    """Save the calibrated spectrum of ``data`` as a ``frequency,power`` CSV.
+
+    This is the instrument-style spectrum format Prism plots natively (zoom,
+    spur markers, masks): ``# key=value`` comment lines, then one
+    ``frequency_hz,level_dbfs`` row per FFT bin, lowest frequency first.
+    Frequencies are baseband offsets from the RX NCO.
+    """
+    data = np.asarray(data)
+    n = len(data)
+    freqs, level = calibrated_spectrum(data, fs)
+    window = np.kaiser(n, _KAISER_BETA)
+    # Equivalent noise bandwidth of the window: the resolution bandwidth.
+    rbw = fs * float(np.sum(window ** 2)) / float(np.sum(window)) ** 2
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w") as handle:
+        if title:
+            # '=' would make Prism read the title as metadata.
+            handle.write("# {}\n".format(" ".join(str(title).replace("=", ":").split())))
+        handle.write("# unit=dBFS\n")
+        # The bins tile [first, first + span): complex data is centred on 0.
+        span = len(freqs) * fs / float(n)
+        handle.write("# center={:.1f}\n".format(freqs[0] + span / 2.0))
+        handle.write("# span={:.1f}\n".format(span))
+        handle.write("# rbw={:.3f}\n".format(rbw))
+        for freq, value in zip(freqs, np.maximum(level, _FLOOR_DBFS)):
+            handle.write("{:.0f},{:.2f}\n".format(freq, value))
+
+
+def matrix_figure(matrix, title):
+    """TX x RX loopback level matrix as a Plotly figure (a plain dict).
+
+    Drawn as a grid of coloured squares with a scatter trace: Prism bundles
+    the basic Plotly build, which has no heatmap trace.
+    """
+    tx_names, rx_names = _matrix_axes(matrix)
+    xs, ys, values = [], [], []
+    for tx_name in tx_names:
+        for rx_name in rx_names:
+            value = matrix[tx_name].get(rx_name)
+            if value is not None:
+                xs.append(rx_name)
+                ys.append(tx_name)
+                values.append(round(float(value), 2))
+    trace = {
+        "type": "scatter",
+        "mode": "markers+text",
+        "x": xs,
+        "y": ys,
+        "customdata": values,
+        "text": ["{:.0f}".format(v) for v in values],
+        "textfont": {
+            "size": 12,
+            "color": ["#ffffff" if v < -40 else "#000000" for v in values],
+        },
+        "hovertemplate": "TX %{y} to RX %{x}<br>%{customdata:.1f} dBFS<extra></extra>",
+        "cliponaxis": False,
+        "marker": {
+            "symbol": "square",
+            "size": 46,
+            "color": values,
+            "colorscale": "Viridis",
+            "cmin": -100,
+            "cmax": 0,
+            "showscale": True,
+            "colorbar": {"title": {"text": "dBFS"}},
+        },
+    }
+    layout = {
+        "title": {"text": title},
+        "height": 170 + 58 * max(len(tx_names), 1),
+        "xaxis": {
+            "title": {"text": "RX channel"},
+            "type": "category",
+            "categoryorder": "array",
+            "categoryarray": rx_names,
+            "range": [-0.5, len(rx_names) - 0.5],
+            "showgrid": False,
+        },
+        "yaxis": {
+            "title": {"text": "TX stimulus"},
+            "type": "category",
+            "categoryorder": "array",
+            "categoryarray": tx_names,
+            # first TX on the top row, like the text table and the PNG
+            "range": [len(tx_names) - 0.5, -0.5],
+            "showgrid": False,
+        },
+    }
+    return {"data": [trace], "layout": layout}
+
+
+def save_matrix_figure(matrix, title, path):
+    """Save :func:`matrix_figure` as Plotly figure JSON."""
+    write_report(matrix_figure(matrix, title), path)
+
+
 def _pyplot():
     import matplotlib
 
@@ -207,14 +341,10 @@ def _pyplot():
 def save_spectrum_png(data, fs, title, path, expected_hz=None):
     """Save the windowed spectrum of ``data`` as a PNG."""
     plt = _pyplot()
-    data = np.asarray(data)
-    ampl_db, freqs = windowed_spectrum(data, fs)
-    # Undo the window's coherent gain so the y axis is close to true dBFS.
-    ampl_db = ampl_db - 20 * np.log10(np.mean(np.kaiser(len(data), _KAISER_BETA)))
-    order = np.argsort(freqs)
+    freqs, level = calibrated_spectrum(data, fs)
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     fig, ax = plt.subplots(figsize=(9, 4.5))
-    ax.plot(freqs[order] / 1e6, ampl_db[order], linewidth=0.8)
+    ax.plot(freqs / 1e6, level, linewidth=0.8)
     if expected_hz is not None:
         ax.axvline(expected_hz / 1e6, color="tab:red", linestyle=":", linewidth=1)
     ax.set_xlabel("Frequency (MHz)")
