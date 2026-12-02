@@ -376,15 +376,19 @@ properties are dynamically created:</p>
 </dl>
 </li>
 </ul>
-<p>Raises:
-Exception</p>
-<blockquote>
-<div><p>If the ‘axi_aion_trig’ device is not found in the IIO context.</p>
-</div></blockquote>
-<p>Examples:
-&gt;&gt;&gt; trig = axi_aion_trig(“ip:192.168.1.100”)
-&gt;&gt;&gt; trig.trig0_en = True
-&gt;&gt;&gt; print(trig.trig0_status)</p>
+<dl>
+<dt>Raises:</dt><dd><dl class="simple">
+<dt>Exception: If the ‘axi_aion_trig’ device is not found in the IIO</dt><dd><p>context.</p>
+</dd>
+</dl>
+</dd>
+<dt>Examples:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">trig</span> <span class="o">=</span> <span class="n">axi_aion_trig</span><span class="p">(</span><span class="s2">"ip:192.168.1.100"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">trig</span><span class="o">.</span><span class="n">trig0_en</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">trig</span><span class="o">.</span><span class="n">trig0_status</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
 </section>
 </dd></dl>
 
