@@ -88,7 +88,7 @@ class adxl313(rx_chan_comp, attribute):
 
         @property
         def scale(self):
-            """ADXL313 channel scale(gain)."""
+            """ADXL313 channel scale factor (gain)."""
             return float(self._get_iio_attr_str(self.name, "scale", False))
 
         @scale.setter

@@ -69,6 +69,7 @@ class ad5940(rx_chan_comp):
     @property
     def magnitude_mode(self):
         """In magnitude mode, device computes and returns the magnitude.
+
         Otherwise, a pair of real and imaginary parts of the complex
         result is returned by the device.
         """

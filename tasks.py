@@ -1,5 +1,4 @@
 # type:ignore
-# flake8: noqa
 import os
 import pathlib
 import sys
@@ -62,13 +61,13 @@ def add_libiio(do_prints=False, add_to_path=False):
 
 @task
 def libiiopath(c):
-    """Search for libiio python bindings"""
+    """Search for libiio python bindings."""
     add_libiio(do_prints=True)
 
 
 @task
 def setup(c):
-    """Install required python packages for development through pip"""
+    """Install required python packages for development through pip."""
     c.run("pip3 install -r requirements.txt")
     c.run("pip3 install -r requirements_dev.txt")
     c.run("pip3 install -r requirements_doc.txt")
@@ -77,13 +76,13 @@ def setup(c):
 
 @task
 def builddoc(c):
-    """Build sphinx doc"""
+    """Build sphinx doc."""
     c.run("sphinx-build -b dirhtml doc/source doc/build")
 
 
 @task(builddoc)
 def build(c, docs=False):
-    """Build python package"""
+    """Build python package."""
     c.run("python setup.py build")
 
 
@@ -94,7 +93,7 @@ def build(c, docs=False):
     }
 )
 def createrelease(c, message=None, inc="rev"):
-    """Create GitHub release
+    """Create GitHub release.
 
     The following is performed:
     1. Test are run to check passing
@@ -126,19 +125,19 @@ def createrelease(c, message=None, inc="rev"):
 
     for line in fileinput.input("adi/__init__.py", inplace=True, backup=".bkp"):
         if line.find("__version__") > -1:
-            l = line[len("__version__ = ") + 1 :].strip()[:-1].split(".")
+            ver = line[len("__version__ = ") + 1 :].strip()[:-1].split(".")
             if inc == "major":
-                major = int(l[0]) + 1
+                major = int(ver[0]) + 1
                 minor = 0
                 rev = 0
             elif inc == "minor":
-                major = int(l[0])
-                minor = int(l[1]) + 1
+                major = int(ver[0])
+                minor = int(ver[1]) + 1
                 rev = 0
             else:
-                major = int(l[0])
-                minor = int(l[1])
-                rev = int(l[2]) + 1
+                major = int(ver[0])
+                minor = int(ver[1])
+                rev = int(ver[2]) + 1
             line = '__version__ = "{}.{}.{}"\n'.format(major, minor, rev)
             ver_string = "v{}.{}.{}".format(major, minor, rev)
         print(line, end="")
@@ -148,7 +147,7 @@ def createrelease(c, message=None, inc="rev"):
 
 @task
 def test(c):
-    """Run pytest tests"""
+    """Run pytest tests."""
     if not add_libiio(do_prints=True):
         print("---libiio not on path. Need to add first before testing")
     else:
@@ -157,7 +156,7 @@ def test(c):
 
 @task
 def checkparts(c):
-    """Check for missing parts in supported_parts.md"""
+    """Check for missing parts in supported_parts.md."""
     print("Running supported_parts check")
     mod = __import__("adi")
     parts = []
@@ -186,7 +185,7 @@ def checkparts(c):
     for c in dir(mod):
         if (
             any(c.lower().startswith(pre) for pre in ("ad", "hmc", "lt", "cn", "max"))
-            and not c in ignored_parts
+            and c not in ignored_parts
         ):
             parts.append(c)
     # Check if in README
@@ -199,7 +198,7 @@ def checkparts(c):
         count = 0
         for p in parts:
             p = p.replace("_", "-")
-            if not p.lower() in rm.lower():
+            if p.lower() not in rm.lower():
                 count += 1
                 print("Missing", p, "from README")
         if count == 0:
@@ -211,7 +210,7 @@ def checkparts(c):
 
 @task
 def checkemulation(c):
-    """Check for missing emulation contexts for devices"""
+    """Check for missing emulation contexts for devices."""
     print("Running emulation context check")
     mod = __import__("adi")
     parts = []
@@ -296,7 +295,7 @@ def checkemulation(c):
     for c in dir(mod):
         if (
             any(c.lower().startswith(pre) for pre in ("ad", "hmc", "lt", "cn", "max"))
-            and not c in ignored_parts
+            and c not in ignored_parts
         ):
             parts.append(c)
     # read in yaml file
@@ -313,7 +312,7 @@ def checkemulation(c):
 
     count = 0
     for p in parts:
-        if not p in classes_wth_emu:
+        if p not in classes_wth_emu:
             print("Missing", p, "from hardware_map.yml emulation context map")
             count += 1
 
@@ -330,15 +329,15 @@ def checkemulation(c):
 
 @task(checkparts)
 def precommit(c):
-    """Run precommit checks"""
+    """Run precommit checks."""
     c.run("pre-commit run --all-files")
 
 
 @task
 def changelog(c, since=None):
-    """Print changelog from last release"""
+    """Print changelog from last release."""
     if not since:
-        r = c.run(f"git describe --abbrev=0 --tags", encoding="utf-8", hide=True)
+        r = c.run("git describe --abbrev=0 --tags", encoding="utf-8", hide=True)
         since = r.stdout.splitlines()[0]
     r = c.run(f"git log {since}..HEAD --format=%s", encoding="utf-8", hide=True)
     changes = r.stdout.splitlines()
@@ -349,7 +348,8 @@ def changelog(c, since=None):
 
 @task
 def bumpversion_test(c):
-    """Bump version to {current-version}.dev.{date}
+    """Bump version to {current-version}.dev.{date}.
+
     Used for marking development releases for test-pypi
     """
     import fileinput
@@ -357,10 +357,10 @@ def bumpversion_test(c):
 
     for line in fileinput.input("adi/__init__.py", inplace=True):
         if line.find("__version__") > -1:
-            l = line[len("__version__ = ") + 1 :].strip()[:-1].split(".")
-            major = int(l[0])
-            minor = int(l[1])
-            rev = int(l[2])
+            ver = line[len("__version__ = ") + 1 :].strip()[:-1].split(".")
+            major = int(ver[0])
+            minor = int(ver[1])
+            rev = int(ver[2])
             seconds = int(time.time())
             line = '__version__ = "{}.{}.{}.dev.{}"\n'.format(
                 major, minor, rev, seconds

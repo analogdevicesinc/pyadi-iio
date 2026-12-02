@@ -81,6 +81,7 @@ class ad9166(attribute, context_manager):
     @property
     def temperature_cal(self):
         """temperature_cal: AD9166 Chip Temperature single point calibration value.
+
         Enter the ambient temperature in degree Celsius.
         """
         return None
@@ -95,7 +96,7 @@ class ad9166(attribute, context_manager):
 
     @property
     def nco_enable(self):
-        """nco_enable: AD9166 NCO Modulation Enable:
+        """nco_enable: AD9166 NCO Modulation Enable.
 
         Options:
             True: NCO Modulation is enabled
@@ -117,7 +118,7 @@ class ad9166(attribute, context_manager):
 
     @property
     def FIR85_enable(self):
-        """FIR85_enable: AD9166 FIR85 Filter Enable:
+        """FIR85_enable: AD9166 FIR85 Filter Enable.
 
         Options:
             True: FIR85 Filter is enabled

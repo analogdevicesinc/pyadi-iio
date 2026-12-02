@@ -35,8 +35,9 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def loopback(self):
-        """loopback: Set loopback mode. Options are:
-        0 (Disable), 1 (Digital), 2 (RF).
+        """loopback: Set loopback mode.
+
+        Options are: 0 (Disable), 1 (Digital), 2 (RF).
         """
         return self._get_iio_debug_attr("loopback")
 
@@ -46,8 +47,9 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def gain_control_mode_chan0(self):
-        """gain_control_mode_chan0: Mode of receive path AGC. Options are:
-        slow_attack, fast_attack, manual.
+        """gain_control_mode_chan0: Mode of receive path AGC.
+
+        Options are: slow_attack, fast_attack, manual.
         """
         return self._get_iio_attr_str("voltage0", "gain_control_mode", False)
 
@@ -57,8 +59,9 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def rx_hardwaregain_chan0(self):
-        """rx_hardwaregain_chan0: Gain applied to RX path. Only applicable when
-        gain_control_mode is set to 'manual'.
+        """rx_hardwaregain_chan0: Gain applied to RX path.
+
+        Only applicable when gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage0", "hardwaregain", False)
 
@@ -217,7 +220,9 @@ class ad9361(ad9364):
 
     @property
     def gain_control_mode_chan1(self):
-        """gain_control_mode_chan1: Mode of receive path AGC. Options are:
+        """gain_control_mode_chan1: Mode of receive path AGC.
+
+        Options are:
         slow_attack, fast_attack, manual.
         """
         return self._get_iio_attr_str("voltage1", "gain_control_mode", False)
@@ -228,8 +233,9 @@ class ad9361(ad9364):
 
     @property
     def rx_hardwaregain_chan1(self):
-        """rx_hardwaregain_chan1: Gain applied to RX path. Only applicable when
-        gain_control_mode is set to 'manual'.
+        """rx_hardwaregain_chan1: Gain applied to RX path.
+
+        Only applicable when gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage1", "hardwaregain", False)
 

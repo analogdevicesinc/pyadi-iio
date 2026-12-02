@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Upload a pytest JUnit XML result to a Prism server.
+r"""Upload a pytest JUnit XML result to a Prism server.
 
 Typical use from CI:
 
-    python3 scripts/upload_run.py results.xml \\
-      --project my-service --run-name "$CI_JOB_ID" \\
+    python3 scripts/upload_run.py results.xml \
+      --project my-service --run-name "$CI_JOB_ID" \
       --tag branch=$GIT_BRANCH --tag sha=$GIT_SHA --wait
 
 All `--foo` flags fall back to `PRISM_FOO`-style environment variables,
 so a hardened CI pipeline can skip the command-line switches entirely:
 
-    PRISM_URL=...  PRISM_EMAIL=...  PRISM_PASSWORD=...  \\
-    PRISM_PROJECT=my-service  PRISM_RUN_NAME="$CI_JOB_ID"  \\
+    PRISM_URL=...  PRISM_EMAIL=...  PRISM_PASSWORD=...  \
+    PRISM_PROJECT=my-service  PRISM_RUN_NAME="$CI_JOB_ID"  \
       python3 scripts/upload_run.py results.xml
 
 Exit codes:

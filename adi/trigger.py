@@ -72,7 +72,7 @@ class sysfs_trig(context_manager, attribute):
 
         Args:
             uri: URI string for connecting to the hardware
-            trig_id: Trigger id or name. Default: sysfstrig0
+            trig_name: Trigger name. Default: sysfstrig0
         """
         context_manager.__init__(self, uri)
 

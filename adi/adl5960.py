@@ -9,7 +9,7 @@ from adi.context_manager import context_manager
 class adl5960(attribute, context_manager):
     """ADL5960 10 MHz to 20 GHz, Integrated Vector Network Analyzer Front-End.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of IIO context with ADL5960
     """

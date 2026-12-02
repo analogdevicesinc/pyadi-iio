@@ -67,8 +67,8 @@ class adg2128(context_manager, attribute):
         2x adg2128 is represented by a 24 by 8 matrix
         ...
 
-        Arguments:
-        addr - device address on i2c bus
+        Args:
+            addr: Device address on i2c bus.
         """
         self._i2c_devs.append(addr)
         self._xmax += 12

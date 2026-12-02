@@ -17,7 +17,8 @@ class ad5754r_channel(attribute):
 
     @property
     def raw(self):
-        """Get channel raw value
+        """Get channel raw value.
+
         DAC code in the range 0-65535.
         """
         return self._get_iio_attr(self.name, "raw", True)

@@ -71,7 +71,9 @@ class ad5706r_channel(attribute):
 
     @property
     def hw_active_edge_available(self):
-        """ad5706r channel HW active edge options. Options are:
+        """ad5706r channel HW active edge options.
+
+        Options are:
         rising_edge, falling_edge, any_edge.
         """
         return self._get_iio_attr_str(self.name, "hw_active_edge_available", True)
@@ -94,7 +96,9 @@ class ad5706r_channel(attribute):
 
     @property
     def multi_dac_sel_ch_available(self):
-        """ad5706r Multi DAC Channel Select options. Options are:
+        """ad5706r Multi DAC Channel Select options.
+
+        Options are:
         exclude, include.
         """
         return self._get_iio_attr_str(self.name, "multi_dac_sel_ch_available", True)
@@ -117,7 +121,9 @@ class ad5706r_channel(attribute):
 
     @property
     def range_sel_available(self):
-        """ad5706r channel range options. Options are:
+        """ad5706r channel range options.
+
+        Options are:
         50mA, 150mA, 200mA, 300mA.
         """
         return self._get_iio_attr_str(self.name, "range_sel_available", True)
@@ -140,7 +146,9 @@ class ad5706r_channel(attribute):
 
     @property
     def ldac_trigger_chn_available(self):
-        """ad5706r channel LDAC trigger options. Options are:
+        """ad5706r channel LDAC trigger options.
+
+        Options are:
         None, sw_ldac, hw_ldac.
         """
         return self._get_iio_attr_str(self.name, "ldac_trigger_chn_available", True)
@@ -163,7 +171,9 @@ class ad5706r_channel(attribute):
 
     @property
     def toggle_trigger_chn_available(self):
-        """ad5706r channel Toggle trigger options. Options are:
+        """ad5706r channel Toggle trigger options.
+
+        Options are:
         None, sw_toggle, hw_toggle.
         """
         return self._get_iio_attr_str(self.name, "toggle_trigger_chn_available", True)
@@ -186,8 +196,9 @@ class ad5706r_channel(attribute):
 
     @property
     def hw_func_sel_available(self):
-        """ad5706r channel HW function options. Options are:
-        None, LDAC, Toggle, Dither.
+        """ad5706r channel HW function options.
+
+        Options are: None, LDAC, Toggle, Dither.
         """
         return self._get_iio_attr_str(self.name, "hw_func_sel_available", True)
 
@@ -209,7 +220,9 @@ class ad5706r_channel(attribute):
 
     @property
     def output_state_available(self):
-        """ad5706r channel output state options. Options are:
+        """ad5706r channel output state options.
+
+        Options are:
         shutdown_to_tristate_sw, shutdown_to_gnd_sw, normal_sw,
         shutdown_to_tristate_hw, shutdown_to_gnd_hw, normal_hw.
         """
@@ -272,9 +285,7 @@ class ad5706r(tx_chan_comp):
 
     @property
     def addr_ascension_available(self):
-        """addr_ascension_available: Options are:
-        descending, ascending.
-        """
+        """addr_ascension_available: Options are: descending, ascending."""
         return self._get_iio_dev_attr_str("addr_ascension_available")
 
     @addr_ascension.setter
@@ -295,9 +306,7 @@ class ad5706r(tx_chan_comp):
 
     @property
     def single_instr_available(self):
-        """single_instr_available: Options are:
-        single_instruction, streaming.
-        """
+        """single_instr_available: Options are: single_instruction, streaming."""
         return self._get_iio_dev_attr_str("single_instr_available")
 
     @single_instr.setter
@@ -318,9 +327,7 @@ class ad5706r(tx_chan_comp):
 
     @property
     def hw_ldac_tg_state_available(self):
-        """hw_ldac_tg_state_available: Options are:
-        low, high.
-        """
+        """hw_ldac_tg_state_available: Options are: low, high."""
         return self._get_iio_dev_attr_str("hw_ldac_tg_state_available")
 
     @hw_ldac_tg_state.setter
@@ -341,9 +348,7 @@ class ad5706r(tx_chan_comp):
 
     @property
     def hw_shutdown_state_available(self):
-        """hw_shutdown_state_available: Options are:
-        low, high.
-        """
+        """hw_shutdown_state_available: Options are: low, high."""
         return self._get_iio_dev_attr_str("hw_shutdown_state_available")
 
     @hw_shutdown_state.setter
@@ -389,9 +394,7 @@ class ad5706r(tx_chan_comp):
 
     @property
     def ref_select_available(self):
-        """ref_select_available: Options are:
-        internal, external.
-        """
+        """ref_select_available: Options are: internal, external."""
         return self._get_iio_dev_attr_str("ref_select_available")
 
     @ref_select.setter
@@ -412,9 +415,7 @@ class ad5706r(tx_chan_comp):
 
     @property
     def multi_dac_sw_ldac_trigger_available(self):
-        """multi_dac_sw_ldac_trigger_available: Options are:
-        trigger.
-        """
+        """multi_dac_sw_ldac_trigger_available: Options are: trigger."""
         return self._get_iio_dev_attr_str("multi_dac_sw_ldac_trigger_available")
 
     @multi_dac_sw_ldac_trigger.setter
@@ -435,9 +436,7 @@ class ad5706r(tx_chan_comp):
 
     @property
     def hw_ldac_tg_pwm_available(self):
-        """hw_ldac_tg_pwm_available: Options are:
-        disable, enable.
-        """
+        """hw_ldac_tg_pwm_available: Options are: disable, enable."""
         return self._get_iio_dev_attr_str("hw_ldac_tg_pwm_available")
 
     @hw_ldac_tg_pwm.setter

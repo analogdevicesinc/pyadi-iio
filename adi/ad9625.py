@@ -47,7 +47,9 @@ class ad9625(rx, context_manager, sync_start):
 
     @property
     def test_mode(self):
-        """test_mode: Select Test Mode. Options are:
+        """test_mode: Select Test Mode.
+
+        Options are:
         off, midscale_short, pos_fullscale, neg_fullscale, checkerboard,
         pn_long, pn_short, one_zero_toggle, user, ramp.
         """

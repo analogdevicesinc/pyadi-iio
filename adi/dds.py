@@ -9,6 +9,7 @@ from adi.attribute import attribute
 
 class dds(attribute):
     """DDS Signal generators: Each reference design contains two DDSs per channel.
+
     this allows for two complex tones to be generated per complex channel.
     """
 
@@ -67,7 +68,8 @@ class dds(attribute):
 
     @property
     def dds_scales(self):
-        """Scale of DDS signal generators
+        """Scale of DDS signal generators.
+
         Ranges [0,1].
         """
         return self._read_dds("scale")
@@ -79,6 +81,7 @@ class dds(attribute):
     @property
     def dds_phases(self):
         """Phases of DDS signal generators.
+
         Range in millidegrees [0,360000].
         """
         return self._read_dds("phase")
@@ -97,12 +100,13 @@ class dds(attribute):
         self.__update_dds("raw", value)
 
     def dds_single_tone(self, frequency, scale, channel=0, exclusive=True):
-        """Generate a single tone using the DDSs
+        """Generate a single tone using the DDSs.
+
         For complex data devices this will create a complex
         or single sided tone spectrally using two DDSs.
         For non-complex devices the tone will use a single DDS.
 
-        parameters:
+        Args:
             frequency: type=integer
                 Frequency in hertz of the generated tone. This must be
                 less than 1/2 the sample rate.
@@ -185,12 +189,13 @@ class dds(attribute):
     def dds_dual_tone(
         self, frequency1, scale1, frequency2, scale2, channel=0, exclusive=True
     ):
-        """Generate two tones simultaneously using the DDSs
+        """Generate two tones simultaneously using the DDSs.
+
         For complex data devices this will create two complex
         or single sided tones spectrally using four DDSs.
         For non-complex devices the tone will use two DDSs.
 
-        parameters:
+        Args:
             frequency1: type=integer
                 Frequency of first tone in hertz of the generated tone.
                 This must be less than 1/2 the sample rate.

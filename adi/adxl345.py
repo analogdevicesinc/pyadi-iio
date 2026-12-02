@@ -33,7 +33,7 @@ class adxl345_channel(attribute):
 
     @property
     def scale(self):
-        """ADXL345 channel scale(gain)."""
+        """ADXL345 channel scale factor (gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
 

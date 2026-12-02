@@ -11,6 +11,7 @@ from adi.device_base import rx_def
 
 def reset_buffer(func):
     """Wrapper for set calls which require the SPI engine.
+
     Without disabling the buffer the DMA would block forever.
     """
 

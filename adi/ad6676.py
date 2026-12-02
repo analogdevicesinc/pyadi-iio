@@ -20,7 +20,9 @@ class ad6676(rx_def):
 
     @property
     def adc_frequency(self):
-        """adc_frequency: The clock frequency of the ADC. Maximizing the clock frequency is helpful
+        """adc_frequency: The clock frequency of the ADC.
+
+        Maximizing the clock frequency is helpful
         when the IF or bandwidth are high. A lower clock frequency reduces power consumption and is
         appropriate for low IFs and narrow bandwidths.
 
@@ -35,7 +37,9 @@ class ad6676(rx_def):
 
     @property
     def bandwidth(self):
-        """bandwidth: The bandwidth of the ADC. Since the AD6676 uses delta-sigma technology,
+        """bandwidth: The bandwidth of the ADC.
+
+        Since the AD6676 uses delta-sigma technology,
         the available bandwidth is a relatively small fraction of the ADC clock rate and
         the AD6676 achieves the lowest noise and distortion when the bandwidth is small.
 
@@ -50,6 +54,7 @@ class ad6676(rx_def):
     @property
     def bw_margin_high(self):
         """bw_margin_high: High/upper bandwidth margins for the noise-shaping profile of the ADC.
+
         Typical values are 5 MHz, but the user may want to increase these margins in wideband operation
         in order to optimize the noise profile of the ADC.
         Typical range [0,30] MHz in MHz.
@@ -76,6 +81,7 @@ class ad6676(rx_def):
     @property
     def bw_margin_low(self):
         """bw_margin_low: Lower bandwidth margins for the noise-shaping profile of the ADC.
+
         Typical values are 5 MHz, but the user may want to increase these margins in wideband operation
         in order to optimize the noise profile of the ADC.
         Typical range [0,30] MHz in MHz.
@@ -89,6 +95,7 @@ class ad6676(rx_def):
     @property
     def hardwaregain(self):
         """hardwaregain: The AD6676 contains a 50-ohm input attenuator programmable in 1-dB steps.
+
         Use this device attribute to set the attenuator's attenuation.
         The dynamic range of the system increases somewhat with moderate attenuation settings of 6-12 dB,
         at the expense of an increased noise figure.
@@ -120,6 +127,7 @@ class ad6676(rx_def):
     @property
     def intermediate_frequency(self):
         """intermediate_frequency: The IF (intermediate frequency) to which the ADC is tuned.
+
         The AD6676 supports IFs from 70 to 450 MHz provided the external inductors are chosen appropriately.
         Since the AD6676-EBZ by default includes a pair of 19-nH inductors soldered to the evaluation board,
         the IF range allowed is less than the full range supported by the AD6676.
@@ -133,6 +141,7 @@ class ad6676(rx_def):
     @property
     def sampling_frequency(self):
         """sampling_frequency: The complex (I/Q) data rate in SPS.
+
         The AD6676 supports decimation factors (DFs) of 12, 16, 24 and 32.
         The complex (I/Q) data rate at the JESD204B outputs is FADC / DF.
         """
@@ -179,7 +188,9 @@ class ad6676(rx_def):
 
     @property
     def test_mode(self):
-        """test_mode: Select Test Mode. Options are:
+        """test_mode: Select Test Mode.
+
+        Options are:
         off midscale_short pos_fullscale neg_fullscale checkerboard pn_long pn_short one_zero_toggle user ramp.
         """
         return self._get_iio_attr("voltage0", "test_mode", False)

@@ -39,6 +39,7 @@ class tdd(context_manager, attribute):
     @property
     def burst_count(self) -> int:
         """burst_count: Amount of frames to produce.
+
         Should be 0 <= burst_count <= 255, where 0 means don't stop.
         """
         return self._get_iio_dev_attr("burst_count")
@@ -85,7 +86,9 @@ class tdd(context_manager, attribute):
 
     @property
     def secondary(self) -> bool:
-        """secondary: Enable secondary times. This allows one signal to go high
+        """secondary: Enable secondary times.
+
+        This allows one signal to go high
         twice at two times within a single frame.
         """
         return bool(int(self._get_iio_dev_attr("secondary")))
@@ -125,6 +128,7 @@ class tdd(context_manager, attribute):
     @property
     def tx_dma_raw(self) -> List[int]:
         """tx_dma_raw: TX DMA port timing parameters in clock cycles.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("dp_", True, True)
@@ -136,6 +140,7 @@ class tdd(context_manager, attribute):
     @property
     def rx_dma_raw(self) -> List[int]:
         """rx_dma_raw: RX DMA port timing parameters in clock cycles.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("dp_", False, True)
@@ -147,6 +152,7 @@ class tdd(context_manager, attribute):
     @property
     def tx_dma_ms(self) -> List[int]:
         """tx_dma_ms: TX DMA port timing parameters in ms.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("dp_", True, False)
@@ -158,6 +164,7 @@ class tdd(context_manager, attribute):
     @property
     def rx_dma_ms(self) -> List[int]:
         """rx_dma_ms: RX DMA port timing parameters in ms.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("dp_", False, False)
@@ -169,6 +176,7 @@ class tdd(context_manager, attribute):
     @property
     def tx_rf_raw(self) -> List[int]:
         """tx_rf_raw: TX RF port timing parameters in clock cycles.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("", True, True)
@@ -180,6 +188,7 @@ class tdd(context_manager, attribute):
     @property
     def rx_rf_raw(self) -> List[int]:
         """rx_rf_raw: RX RF port timing parameters in clock cycles.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("", False, True)
@@ -191,6 +200,7 @@ class tdd(context_manager, attribute):
     @property
     def tx_rf_ms(self) -> List[int]:
         """tx_rf_ms: TX RF port timing parameters in ms.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("", True, False)
@@ -202,6 +212,7 @@ class tdd(context_manager, attribute):
     @property
     def rx_rf_ms(self) -> List[int]:
         """rx_rf_ms: RX RF port timing parameters in ms.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("", False, False)
@@ -213,6 +224,7 @@ class tdd(context_manager, attribute):
     @property
     def tx_vco_raw(self) -> List[int]:
         """tx_vco_raw: TX VCO port timing parameters in clock cycles.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("vco_", True, True)
@@ -224,6 +236,7 @@ class tdd(context_manager, attribute):
     @property
     def rx_vco_raw(self) -> List[int]:
         """rx_vco_raw: RX VCO port timing parameters in clock cycles.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("vco_", False, True)
@@ -235,6 +248,7 @@ class tdd(context_manager, attribute):
     @property
     def tx_vco_ms(self) -> List[int]:
         """tx_vco_ms: TX VCO port timing parameters in ms.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("vco_", True, False)
@@ -246,6 +260,7 @@ class tdd(context_manager, attribute):
     @property
     def rx_vco_ms(self) -> List[int]:
         """rx_vco_ms: RX VCO port timing parameters in ms.
+
         List of four values: [primary_on, primary_off, secondary_on, secondary_off].
         """
         return self.__get_tdd_channel("vco_", False, False)

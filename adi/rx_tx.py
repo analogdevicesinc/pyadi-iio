@@ -79,6 +79,7 @@ class rx_core(rx_tx_common, metaclass=ABCMeta):
     @property
     def _complex_data(self) -> bool:
         """Data to/from device is quadrature (Complex).
+
         When True ADC channel pairs are used together and the
         rx method will generate complex data types.
         """
@@ -326,6 +327,7 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
     @property
     def _complex_data(self):
         """Data to device is quadrature (Complex).
+
         When True DAC channel pairs are used together and the
         tx method will assume complex samples.
         """
@@ -592,6 +594,7 @@ class shared_def(context_manager, metaclass=ABCMeta):
     @abstractmethod
     def _complex_data(self) -> None:
         """Data to/from device is quadrature (Complex).
+
         When True ADC channel pairs are used together and the
         rx method will generate complex data types.
 
@@ -604,6 +607,7 @@ class shared_def(context_manager, metaclass=ABCMeta):
     @abstractmethod
     def _control_device_name(self) -> None:
         """Name of driver used for primary attribute control.
+
         This is the default IIO device used to address properties.
         """
         raise NotImplementedError  # pragma: no cover
@@ -725,6 +729,7 @@ class rx_def_no_buff(shared_def, rx, context_manager, metaclass=ABCMeta):
     @abstractmethod
     def _rx_data_device_name(self) -> None:
         """Name of driver used for receiving data.
+
         This is the IIO device used collect data from.
         """
         raise NotImplementedError  # pragma: no cover
@@ -815,6 +820,7 @@ class tx_def_no_buff(shared_def, tx, context_manager, metaclass=ABCMeta):
     @abstractmethod
     def _tx_data_device_name(self) -> None:
         """Name of driver used for transmitting data.
+
         This is the IIO device used collect data from.
         """
         raise NotImplementedError  # pragma: no cover

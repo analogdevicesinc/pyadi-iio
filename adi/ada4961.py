@@ -22,7 +22,9 @@ class ada4961(context_manager, attribute):
 
     @property
     def hardwaregain(self):
-        """hardwaregain: Set hardware gain. Options are:
+        """hardwaregain: Set hardware gain.
+
+        Options are:
         up to 15 dB.
         """
         return self._get_iio_attr("voltage0", "hardwaregain", False, self._ctrl)

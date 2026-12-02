@@ -72,7 +72,9 @@ class FMComms5(ad9361):
 
     @property
     def loopback_chip_b(self):
-        """loopback_chip_b: Set loopback mode of second transceiver. Options are:
+        """loopback_chip_b: Set loopback mode of second transceiver.
+
+        Options are:
         0 (Disable), 1 (Digital), 2 (RF).
         """
         return self._get_iio_debug_attr("loopback", self._ctrl_b)
@@ -84,6 +86,7 @@ class FMComms5(ad9361):
     @property
     def gain_control_mode_chip_b_chan0(self):
         """gain_control_mode_chip_b_chan0: Mode of receive path AGC of second transceiver.
+
         Options are: slow_attack, fast_attack, manual.
         """
         return self._get_iio_attr_str(
@@ -97,6 +100,7 @@ class FMComms5(ad9361):
     @property
     def gain_control_mode_chip_b_chan1(self):
         """gain_control_mode_chip_b_chan1: Mode of receive path AGC of second transceiver.
+
         Options are: slow_attack, fast_attack, manual.
         """
         return self._get_iio_attr_str(
@@ -110,6 +114,7 @@ class FMComms5(ad9361):
     @property
     def rx_hardwaregain_chip_b_chan0(self):
         """rx_hardwaregain_chip_b_chan0: Gain applied to RX path of second transceiver.
+
         Only applicable when gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage0", "hardwaregain", False, self._ctrl_b)
@@ -122,6 +127,7 @@ class FMComms5(ad9361):
     @property
     def rx_hardwaregain_chip_b_chan1(self):
         """rx_hardwaregain_chip_b_chan1: Gain applied to RX path of second transceiver.
+
         Only applicable when gain_control_mode is set to 'manual'.
         """
         return self._get_iio_attr("voltage1", "hardwaregain", False, self._ctrl_b)

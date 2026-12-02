@@ -9,7 +9,7 @@ from adi.context_manager import context_manager
 class adf4382(attribute, context_manager):
     """ADF4382 Microwave Wideband Synthesizer with Integrated VCO.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of IIO context with ADF4382
     """

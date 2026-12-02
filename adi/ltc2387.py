@@ -27,6 +27,7 @@ class ltc2387(rx_def):
     @property
     def sampling_frequency(self):
         """sample_rate: Sample rate in samples per second.
+
         Valid options are:
         Device's maximum sample rate (15000000 in the case of the LTC2387-18) and lower.
         Actual sample rates will be the master clock divided by an integer, for example,

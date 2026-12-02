@@ -28,7 +28,7 @@ class ltc2314_14_channel(attribute):
 class ltc2314_14(rx_chan_comp_no_buff):
     """LTC2314-14 14-Bit, 4.5Msps Serial Sampling ADC.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of IIO context with LTC2314-14
     """

@@ -201,7 +201,8 @@ class ad9081(rx_tx, context_manager, sync_start):
         return self._path_map
 
     def write_pfilt_config(self, value):
-        """Load a new PFILT configuration file
+        """Load a new PFILT configuration file.
+
         Input is path to PFILT configuration file. Please see
         driver documentation about PFILT generation and limitations.
         """
@@ -371,7 +372,9 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def rx_main_ffh_mode(self):
-        """rx_main_ffh_mode: ADC FFH mode. Options are:
+        """rx_main_ffh_mode: ADC FFH mode.
+
+        Options are:
         instantaneous_update, synchronous_update_by_transfer_bit,
         synchronous_update_by_gpio.
         """
@@ -563,7 +566,9 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def tx_main_ffh_frequency(self):
-        """tx_main_ffh_frequency: Transmitter fast frequency hop frequency. This will set
+        """tx_main_ffh_frequency: Transmitter fast frequency hop frequency.
+
+        This will set
         The NCO frequency of the NCO selected from the bank defined by tx_main_ffh_index.
         """
         return self._get_iio_attr_vec(
@@ -658,7 +663,9 @@ class ad9081(rx_tx, context_manager, sync_start):
         )
 
     def set_tx_dac_full_scale_current(self, value):
-        """tx_dac_full_scale_current: Set full scale current of DACs. This value
+        """tx_dac_full_scale_current: Set full scale current of DACs.
+
+        This value
         is in microamps.
         """
         self._set_iio_debug_attr_str(

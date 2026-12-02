@@ -11,18 +11,18 @@ class ad5592r(rx, context_manager):
     """AD5592R and AD5593R SPI / I2C interface, 8-channel, 12-bit Confiburable ADC/DAC, digital GPIO.
 
     Analog I/O pins are configured in the device tree and can be ADC, DAC, or both. Channel attributes are as follows, where X corresponds to device channel number:
-        voltageX_adc.raw:              Raw 12-bit ADC code. read only for ADC channels\n
-        voltageX_adc.scale:            ADC scale, millivolts per lsb\n
-        voltageX_adc.scale_available:  Available scales, corresponding to Vref*1, Vref*2\n
-        voltageX():                    Returns ADC reading in millivolts (read only)\n
-        voltageX_dac.raw:              Raw 12-bit DAC code. read/write for DAC channels\n
-        voltageX_dac.scale:            ADC scale, millivolts per lsb\n
-        voltageX_dac.scale_available:  Available scales (corresponding to 1X/2X gain)\n
-        voltageX(1234.5):              Sets/Returns ADC reading in millivolts\n
-        temp.raw:                      Temperature raw value\n
-        temp.scale:                    Temperature scale value\n
-        temp.offset                    Temperature offset value\n
-        temp():                        Returns temperature in degrees Celsius\n
+        voltageX_adc.raw:              Raw 12-bit ADC code. read only for ADC channels
+        voltageX_adc.scale:            ADC scale, millivolts per lsb
+        voltageX_adc.scale_available:  Available scales, corresponding to Vref*1, Vref*2
+        voltageX():                    Returns ADC reading in millivolts (read only)
+        voltageX_dac.raw:              Raw 12-bit DAC code. read/write for DAC channels
+        voltageX_dac.scale:            ADC scale, millivolts per lsb
+        voltageX_dac.scale_available:  Available scales (corresponding to 1X/2X gain)
+        voltageX(1234.5):              Sets/Returns ADC reading in millivolts
+        temp.raw:                      Temperature raw value
+        temp.scale:                    Temperature scale value
+        temp.offset                    Temperature offset value
+        temp():                        Returns temperature in degrees Celsius
     """
 
     _device_name = ""
@@ -134,7 +134,8 @@ ad5592r(uri="{self.uri}, device_name={self._device_name})"
             return self.raw * self.scale
 
     class _channel_dac(_channel_adc):
-        """AD5592R Output Voltage Channels
+        """AD5592R Output Voltage Channels.
+
         (Add setter to raw property).
         """
 
