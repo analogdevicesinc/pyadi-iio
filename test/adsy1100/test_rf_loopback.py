@@ -456,14 +456,74 @@ def bench(rf_uri):
     instance.restore()
 
 
-# JESD204 link state of every link, as the kernel reports it.
-LINK_STATUS_COMMAND = (
-    'for f in /sys/bus/platform/devices/*jesd204*/status; do echo "== $f"; cat "$f"; done'
+# Read-only views of the RX data path on the board, from the JESD link down to
+# the DMA: link layer, the data offload FIFO between the link and the DMA, the
+# DMA interrupt counts and the raw registers of the ADC cores and the DMAs.
+BOARD_STATE_COMMANDS = {
+    "link_status": (
+        'for f in /sys/bus/platform/devices/*jesd204*/status; do echo "== $f"; cat "$f"; done'
+    ),
+    "data_offload": (
+        "for d in /sys/kernel/debug/adi*offload*/*/; do "
+        'echo "== $d"; '
+        "for f in synthesis_tx_rxn resetn control_bypass control_oneshot sync_config "
+        "transfer_length phy_calib_complete fsm_debug_state_write fsm_debug_state_read; do "
+        'echo "$f=$(cat "$d$f" 2>&1)"; done; done'
+    ),
+    "interrupts": "grep -iE 'CPU|dma|intc' /proc/interrupts",
+    "adc_core_registers": (
+        "if command -v devmem >/dev/null 2>&1; then "
+        "for d in /sys/bus/platform/devices/*axi-ad9084*rx*; do "
+        'n=${d##*/}; b=0x${n%%.*}; echo "== $n"; '
+        "for o in 0x40 0x44 0x48 0x54 0x58 0x5c 0x68 0x400 0x404; do "
+        'echo "$o=$(devmem $((b + o)) 32 2>&1)"; done; done; '
+        "else echo 'no devmem on the board'; fi"
+    ),
+    "dma_registers": (
+        "if command -v devmem >/dev/null 2>&1; then "
+        "for d in /sys/bus/platform/devices/*.dma; do "
+        'n=${d##*/}; b=0x${n%%.*}; echo "== $n"; '
+        "for o in 0x80 0x84 0x88 0x400 0x404 0x408 0x428 0x42c 0x430 0x434; do "
+        'echo "$o=$(devmem $((b + o)) 32 2>&1)"; done; done; '
+        "else echo 'no devmem on the board'; fi"
+    ),
+}
+KERNEL_LOG_COMMAND = (
+    "dmesg | grep -iE 'ad908|jesd|dma|offload|cf_axi|adxcvr|sysref' | tail -n 80"
+)
+# Pulse the reset of every RX data offload (synthesis_tx_rxn is 0 on an RX
+# instance). Only used as a last diagnostic step on a side that is already dead.
+RX_OFFLOAD_RESET_COMMAND = (
+    "for d in /sys/kernel/debug/adi*offload*/*/; do "
+    'if [ "$(cat "${d}synthesis_tx_rxn" 2>/dev/null)" = 0 ]; then '
+    'echo 0 > "${d}resetn"; echo 1 > "${d}resetn"; echo "reset $d"; fi; done'
 )
 
 
+def _board_run(board_command, command):
+    try:
+        return board_command(command)
+    except Exception as exc:  # diagnostics must not cost the run its results
+        return "{}: {}".format(type(exc).__name__, exc)
+
+
+def _board_state(board_command):
+    """Output of every ``BOARD_STATE_COMMANDS`` entry, or {} without a board shell."""
+    if board_command is None:
+        return {}
+    return {
+        name: _board_run(board_command, command)
+        for name, command in BOARD_STATE_COMMANDS.items()
+    }
+
+
+def _print_board_state(when, state):
+    for name, text in state.items():
+        print("[rf] {} {}:\n{}".format(name, when, text))
+
+
 def _snapshot(run, board_command, when):
-    """Record whether each RX side delivers samples, and the JESD link status.
+    """Record whether each RX side delivers samples, and the board's RX data path state.
 
     Taken before the tests touch the device, after the ports are configured
     and at the end, so an RX side that stops delivering samples can be dated:
@@ -476,12 +536,8 @@ def _snapshot(run, board_command, when):
         "when": when,
         "rx_delivering": sorted(captured),
         "rx_capture_errors": errors,
+        "board": _board_state(board_command),
     }
-    if board_command is not None:
-        try:
-            entry["link_status"] = board_command(LINK_STATUS_COMMAND)
-        except Exception as exc:  # diagnostics must not cost the run its results
-            entry["link_status"] = "{}: {}".format(type(exc).__name__, exc)
     run.report.setdefault("snapshots", []).append(entry)
     run.save()
     print(
@@ -489,14 +545,34 @@ def _snapshot(run, board_command, when):
             when, entry["rx_delivering"] or "none", sorted(errors) or "none"
         )
     )
-    if errors or when == "before RF setup":
-        print("[rf] JESD link status {}:\n{}".format(when, entry.get("link_status", "n/a")))
+    if errors:
+        _print_board_state(when, entry["board"])
     return entry
+
+
+def _try_rx_offload_reset(run, board_command):
+    """Last diagnostic step: does resetting the RX data offloads revive a dead side?
+
+    Only runs when an RX side delivers no samples at the end of the RF tests.
+    The answer says whether the fault sits in the data offload or before it.
+    """
+    if board_command is None:
+        return
+    output = _board_run(board_command, RX_OFFLOAD_RESET_COMMAND)
+    print("[rf] RX data offload reset:\n{}".format(output))
+    entry = _snapshot(run, board_command, "after RX data offload reset")
+    entry["offload_reset_output"] = output
+    run.save()
 
 
 @pytest.fixture(scope="module")
 def rf_run(bench, rf_config, rf_limits, board_command):
     run = Run(bench, rf_config, rf_limits)
+    # The board as the boot left it, before the first capture is requested.
+    run.report["board_at_start"] = _board_state(board_command)
+    if board_command is not None:
+        run.report["kernel_log"] = _board_run(board_command, KERNEL_LOG_COMMAND)
+    _print_board_state("before the first capture", run.report["board_at_start"])
     _snapshot(run, board_command, "before RF setup")
     run.report["configure_errors"] = bench.configure(run.carrier_hz)
     _snapshot(run, board_command, "after RF setup")
@@ -520,7 +596,8 @@ def rf_run(bench, rf_config, rf_limits, board_command):
     run.save()
     yield run
     try:
-        _snapshot(run, board_command, "after RF tests")
+        if _snapshot(run, board_command, "after RF tests")["rx_capture_errors"]:
+            _try_rx_offload_reset(run, board_command)
     finally:
         run.save()
 
