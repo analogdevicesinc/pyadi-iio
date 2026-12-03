@@ -484,15 +484,36 @@ BOARD_STATE_COMMANDS = {
         'echo "0x$o=$(cat "$d/direct_reg_access" 2>&1)"; done;; esac; done'
     ),
 }
+# Driver messages of the boot, without the routine JESD state machine transitions.
 KERNEL_LOG_COMMAND = (
-    "dmesg | grep -iE 'ad908|jesd|dma|offload|cf_axi|adxcvr|sysref' | tail -n 80"
+    "dmesg | grep -iE 'ad908|jesd|dma|offload|cf_axi|adxcvr|sysref' "
+    "| grep -v transition | cut -c1-160 | tail -n 60"
 )
-# Pulse the reset of every RX data offload (synthesis_tx_rxn is 0 on an RX
-# instance). Only used as a last diagnostic step on a side that is already dead.
-RX_OFFLOAD_RESET_COMMAND = (
+# The steps below only run as last diagnostics on an RX side that is already
+# dead. They act on the RX data offloads (synthesis_tx_rxn is 0 on an RX one).
+_RX_OFFLOADS = (
     "for d in /sys/kernel/debug/adi*offload*/*/; do "
     'if [ "$(cat "${d}synthesis_tx_rxn" 2>/dev/null)" = 0 ]; then '
-    'echo 0 > "${d}resetn"; echo 1 > "${d}resetn"; echo "reset $d"; fi; done'
+)
+RX_OFFLOAD_STATE_COMMAND = _RX_OFFLOADS + (
+    'echo "$d resetn=$(cat "${d}resetn") write=$(cat "${d}fsm_debug_state_write") '
+    'read=$(cat "${d}fsm_debug_state_read")"; fi; done'
+)
+RX_OFFLOAD_RESET_STEPS = (
+    ("hold in reset", _RX_OFFLOADS + 'echo 0 > "${d}resetn"; fi; done'),
+    ("release reset", _RX_OFFLOADS + 'echo 1 > "${d}resetn"; fi; done'),
+)
+# Pulse the reset of the ADC transport-layer core of one RX side (register
+# 0x40 through the IIO debugfs register window), restoring the value it had.
+# The same reset also clears the channel packer behind the core.
+ADC_CORE_NAME_PATTERN = {"A": "axi-ad9084-rx*", "B": "axi-ad9084b-rx*"}
+ADC_CORE_RESET_COMMAND = (
+    "for d in /sys/kernel/debug/iio/iio:device*; do "
+    'n=$(cat "/sys/bus/iio/devices/${{d##*/}}/name" 2>/dev/null); '
+    "case $n in {pattern}) "
+    'r="$d/direct_reg_access"; echo 0x80000040 > "$r"; v=$(cat "$r"); '
+    'echo "0x80000040 0x0" > "$r"; echo "0x80000040 $v" > "$r"; '
+    'echo "$n: reset pulsed, register 0x40 restored to $v";; esac; done'
 )
 
 
@@ -547,18 +568,51 @@ def _snapshot(run, board_command, when):
 
 
 def _try_rx_offload_reset(run, board_command):
-    """Last diagnostic step: does resetting the RX data offloads revive a dead side?
+    """Does resetting the RX data offloads revive a dead side?
 
-    Only runs when an RX side delivers no samples at the end of the RF tests.
-    The answer says whether the fault sits in the data offload or before it.
+    The offload state is read while the reset is held and again after it is
+    released, before any capture: a write side that does not return to idle is
+    not being clocked or reset. Returns the snapshot taken afterwards.
+    """
+    steps = []
+    for name, command in RX_OFFLOAD_RESET_STEPS:
+        output = _board_run(board_command, command)
+        state = _board_run(board_command, RX_OFFLOAD_STATE_COMMAND)
+        steps.append({"step": name, "output": output, "offload_state": state})
+        print("[rf] RX data offload, {}:\n{}".format(name, state))
+    entry = _snapshot(run, board_command, "after RX data offload reset")
+    entry["offload_reset_steps"] = steps
+    run.save()
+    return entry
+
+
+def _try_adc_core_reset(run, board_command, dead_ports):
+    """Does resetting the ADC core and channel packer of a dead side revive it?"""
+    outputs = {}
+    for side in sorted({name[0] for name in dead_ports}):
+        pattern = ADC_CORE_NAME_PATTERN.get(side)
+        if pattern is None:
+            continue
+        outputs[side] = _board_run(
+            board_command, ADC_CORE_RESET_COMMAND.format(pattern=pattern)
+        )
+        print("[rf] ADC core reset, side {}:\n{}".format(side, outputs[side]))
+    entry = _snapshot(run, board_command, "after ADC core reset")
+    entry["adc_core_reset_output"] = outputs
+    run.save()
+
+
+def _diagnose_dead_rx(run, board_command):
+    """Last diagnostic steps, only when an RX side delivers no samples at the end.
+
+    Which reset revives the side, if any, says where the samples stop: in the
+    data offload, or in the ADC core and channel packer before it.
     """
     if board_command is None:
         return
-    output = _board_run(board_command, RX_OFFLOAD_RESET_COMMAND)
-    print("[rf] RX data offload reset:\n{}".format(output))
-    entry = _snapshot(run, board_command, "after RX data offload reset")
-    entry["offload_reset_output"] = output
-    run.save()
+    entry = _try_rx_offload_reset(run, board_command)
+    if entry["rx_capture_errors"]:
+        _try_adc_core_reset(run, board_command, entry["rx_capture_errors"])
 
 
 @pytest.fixture(scope="module")
@@ -593,7 +647,7 @@ def rf_run(bench, rf_config, rf_limits, board_command):
     yield run
     try:
         if _snapshot(run, board_command, "after RF tests")["rx_capture_errors"]:
-            _try_rx_offload_reset(run, board_command)
+            _diagnose_dead_rx(run, board_command)
     finally:
         run.save()
 
