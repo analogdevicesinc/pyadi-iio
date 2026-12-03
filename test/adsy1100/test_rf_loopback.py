@@ -456,10 +456,50 @@ def bench(rf_uri):
     instance.restore()
 
 
+# JESD204 link state of every link, as the kernel reports it.
+LINK_STATUS_COMMAND = (
+    'for f in /sys/bus/platform/devices/*jesd204*/status; do echo "== $f"; cat "$f"; done'
+)
+
+
+def _snapshot(run, board_command, when):
+    """Record whether each RX side delivers samples, and the JESD link status.
+
+    Taken before the tests touch the device, after the ports are configured
+    and at the end, so an RX side that stops delivering samples can be dated:
+    dead since boot, or stopped by something the tests did.
+    """
+    bench = run.bench
+    errors = {}
+    captured = bench.capture(bench.rx_ports, errors=errors)
+    entry = {
+        "when": when,
+        "rx_delivering": sorted(captured),
+        "rx_capture_errors": errors,
+    }
+    if board_command is not None:
+        try:
+            entry["link_status"] = board_command(LINK_STATUS_COMMAND)
+        except Exception as exc:  # diagnostics must not cost the run its results
+            entry["link_status"] = "{}: {}".format(type(exc).__name__, exc)
+    run.report.setdefault("snapshots", []).append(entry)
+    run.save()
+    print(
+        "[rf] {}: RX delivering samples: {}; not delivering: {}".format(
+            when, entry["rx_delivering"] or "none", sorted(errors) or "none"
+        )
+    )
+    if errors or when == "before RF setup":
+        print("[rf] JESD link status {}:\n{}".format(when, entry.get("link_status", "n/a")))
+    return entry
+
+
 @pytest.fixture(scope="module")
-def rf_run(bench, rf_config, rf_limits):
+def rf_run(bench, rf_config, rf_limits, board_command):
     run = Run(bench, rf_config, rf_limits)
+    _snapshot(run, board_command, "before RF setup")
     run.report["configure_errors"] = bench.configure(run.carrier_hz)
+    _snapshot(run, board_command, "after RF setup")
     for key, error in run.report["configure_errors"].items():
         print("[rf] configure failed: {}: {}".format(key, error))
     run.report["device"]["nco_readback_hz"] = {
@@ -479,7 +519,10 @@ def rf_run(bench, rf_config, rf_limits):
     print("[rf] tx ports: {}".format([p.name for p in bench.tx_ports]))
     run.save()
     yield run
-    run.save()
+    try:
+        _snapshot(run, board_command, "after RF tests")
+    finally:
+        run.save()
 
 
 def _frequency_tolerance(expected_hz, fs):

@@ -254,6 +254,32 @@ def rf_uri(request, resolved_iio_uri):
 
 
 @pytest.fixture(scope="module")
+def board_command(request):
+    """Callable running a shell command on the DUT through labgrid, or None.
+
+    ``board_command(cmd)`` returns the command's output as one string. It is
+    None when the tests were pointed at a board by URI, without labgrid.
+    """
+    if not _labgrid_configured(request.config):
+        return None
+    try:
+        target = request.getfixturevalue("board")
+        try:
+            shell = target.get_driver("ADIShellDriver")
+        except Exception:
+            shell = target.get_driver("ShellDriver")
+    except Exception as exc:
+        print(f"[conftest] No board shell for diagnostics: {exc}")
+        return None
+
+    def run(command):
+        stdout, stderr, _ = shell.run(command, timeout=30)
+        return "\n".join(list(stdout) + list(stderr))
+
+    return run
+
+
+@pytest.fixture(scope="module")
 def rf_config(request):
     """CI configuration name the RF limits are keyed by ('' if not given)."""
     return request.config.getoption("--rf-config") or ""
