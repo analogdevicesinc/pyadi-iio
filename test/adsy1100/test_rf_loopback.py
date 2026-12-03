@@ -458,7 +458,7 @@ def bench(rf_uri):
 
 # Read-only views of the RX data path on the board, from the JESD link down to
 # the DMA: link layer, the data offload FIFO between the link and the DMA, the
-# DMA interrupt counts and the raw registers of the ADC cores and the DMAs.
+# DMA and JESD interrupt counts and the registers of the ADC cores.
 BOARD_STATE_COMMANDS = {
     "link_status": (
         'for f in /sys/bus/platform/devices/*jesd204*/status; do echo "== $f"; cat "$f"; done'
@@ -470,22 +470,18 @@ BOARD_STATE_COMMANDS = {
         "transfer_length phy_calib_complete fsm_debug_state_write fsm_debug_state_read; do "
         'echo "$f=$(cat "$d$f" 2>&1)"; done; done'
     ),
-    "interrupts": "grep -iE 'CPU|dma|intc' /proc/interrupts",
+    "interrupts": "grep -E '88[0-9a-f]+\\.(dma|axi-jesd)' /proc/interrupts",
+    # ADC transport-layer core of each RX side, through the IIO debugfs register
+    # window (bit 31 selects the FPGA core): reset, control, measured clock,
+    # status, then control and status of the first four converters.
     "adc_core_registers": (
-        "if command -v devmem >/dev/null 2>&1; then "
-        "for d in /sys/bus/platform/devices/*axi-ad9084*rx*; do "
-        'n=${d##*/}; b=0x${n%%.*}; echo "== $n"; '
-        "for o in 0x40 0x44 0x48 0x54 0x58 0x5c 0x68 0x400 0x404; do "
-        'echo "$o=$(devmem $((b + o)) 32 2>&1)"; done; done; '
-        "else echo 'no devmem on the board'; fi"
-    ),
-    "dma_registers": (
-        "if command -v devmem >/dev/null 2>&1; then "
-        "for d in /sys/bus/platform/devices/*.dma; do "
-        'n=${d##*/}; b=0x${n%%.*}; echo "== $n"; '
-        "for o in 0x80 0x84 0x88 0x400 0x404 0x408 0x428 0x42c 0x430 0x434; do "
-        'echo "$o=$(devmem $((b + o)) 32 2>&1)"; done; done; '
-        "else echo 'no devmem on the board'; fi"
+        "for d in /sys/kernel/debug/iio/iio:device*; do "
+        'n=$(cat "/sys/bus/iio/devices/${d##*/}/name" 2>/dev/null); '
+        "case $n in axi-ad9084*rx*) "
+        'echo "== $n"; '
+        "for o in 040 044 048 054 058 05c 068 400 404 440 444 480 484 4c0 4c4; do "
+        'echo "0x80000$o" > "$d/direct_reg_access"; '
+        'echo "0x$o=$(cat "$d/direct_reg_access" 2>&1)"; done;; esac; done'
     ),
 }
 KERNEL_LOG_COMMAND = (
