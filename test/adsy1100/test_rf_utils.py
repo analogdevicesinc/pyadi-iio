@@ -103,6 +103,36 @@ def test_best_pairs_rejects_strong_margin_below_level_floor():
     assert not pair["cabled"]
 
 
+def test_best_pairs_with_baseline_ignores_a_signal_that_is_always_there():
+    # Seen on the uc61_revB rig: RX B1 reads -36 dBFS at the tone frequency
+    # whether or not any TX is on. That is not a cable.
+    baseline = {"A0": -105.0, "B0": -62.0, "B1": -36.6}
+    matrix = {"A0": {"A0": -102.0, "B0": -58.7, "B1": -35.3}}
+    (pair,) = rf_utils.best_pairs(matrix, baseline=baseline)
+    assert not pair["cabled"] and pair["coupled_rx"] == []
+    assert pair["rx"] == "B1"
+    assert pair["rise_db"] == pytest.approx(1.3)
+
+
+def test_best_pairs_with_baseline_finds_a_tx_split_to_several_rx():
+    # Seen on the revB1 rig: one TX arrives on every RX at the same level, so
+    # there is no margin over the runner-up, but each RX rises 55 dB.
+    baseline = {"A0": -84.1, "A1": -82.6, "B0": -82.7}
+    matrix = {
+        "A0": {"A0": -76.0, "A1": -69.3, "B0": -84.7},
+        "A1": {"A0": -28.2, "A1": -27.8, "B0": -29.4},
+    }
+    pairs = {p["tx"]: p for p in rf_utils.best_pairs(matrix, baseline=baseline)}
+    assert pairs["A1"]["cabled"] and pairs["A1"]["rx"] == "A1"
+    assert pairs["A1"]["coupled_rx"] == ["A1", "A0", "B0"]
+    assert pairs["A1"]["rise_db"] == pytest.approx(54.8)
+    assert not pairs["A0"]["cabled"]  # rises, but far too weak
+
+
+def test_measure_sfdr_is_none_without_a_signal():
+    assert rf_utils.measure_sfdr(np.zeros(N, dtype=complex), FS) is None
+
+
 def test_best_pairs_ignores_missing_measurements():
     matrix = {"A0": {"A0": None, "A1": -20.0}, "A1": {}}
     pairs = {p["tx"]: p for p in rf_utils.best_pairs(matrix)}

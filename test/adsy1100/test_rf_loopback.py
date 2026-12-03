@@ -79,6 +79,10 @@ def pick_carrier(adc_frequency, dac_frequency, limits=None):
     return int(min(1e9, 0.2 * adc_frequency, 0.2 * dac_frequency))
 
 
+class CaptureError(RuntimeError):
+    """An RX capture did not complete: the RX data path delivered no samples."""
+
+
 class Bench:
     """One ``adi.ad9084`` instance plus the port bookkeeping the tests need."""
 
@@ -314,8 +318,14 @@ class Bench:
 
     # -- capture -----------------------------------------------------------
 
-    def capture(self, ports):
-        """Capture ``N`` samples from each RX port. Returns ``{port name: samples}``."""
+    def capture(self, ports, errors=None):
+        """Capture ``N`` samples from each RX port. Returns ``{port name: samples}``.
+
+        The two sides are separate captures. A side that delivers no samples
+        raises :class:`CaptureError`, unless a dict is passed as ``errors``:
+        then the failure is noted there under each port name, those ports are
+        left out of the result and the other side is still captured.
+        """
         captured = {}
         for buffer_number in (1, 2):
             group = sorted(
@@ -328,11 +338,25 @@ class Bench:
             setattr(self.dev, prefix + "_enabled_channels", [p.index for p in group])
             setattr(self.dev, prefix + "_buffer_size", N)
             read = self.dev.rx if buffer_number == 1 else self.dev.rx2
+            error = None
             try:
                 for _ in range(FLUSH):
                     data = read()
+            except OSError as exc:
+                error = "{}: {}".format(type(exc).__name__, exc)
             finally:
                 getattr(self.dev, prefix + "_destroy_buffer")()
+            if error is not None:
+                # Raised here and not from the handler: the original traceback
+                # holds the libiio buffer, which would stay open on the device
+                # and make the next capture fail with "Device or resource busy".
+                message = "no samples from RX port(s) {} (side {} capture, {} samples): {}".format(
+                    ", ".join(p.name for p in group), group[0].name[0], N, error
+                )
+                if errors is None:
+                    raise CaptureError(message)
+                errors.update({p.name: message for p in group})
+                continue
             if len(group) == 1:
                 data = [data]
             for port, samples in zip(group, data):
@@ -493,7 +517,10 @@ def _finish_tone(
         rf_run.config, label, tx.name, rx.name, result["peak_dbfs"], result["peak_hz"] / 1e6
     )
     if sfdr_limit_key:
-        title += ", SFDR {:.1f} dBc".format(result["sfdr_dbc"])
+        if result["sfdr_dbc"] is None:
+            title += ", no signal to take an SFDR from"
+        else:
+            title += ", SFDR {:.1f} dBc".format(result["sfdr_dbc"])
     print("[rf] " + title)
     # CSV: plotted by Prism as an interactive spectrum on this test's page.
     rf_utils.save_spectrum_csv(
@@ -507,7 +534,7 @@ def _finish_tone(
         expected_hz=expected,
     )
     for key in ("peak_dbfs", "peak_hz", "freq_err_hz", "expected_hz", "sfdr_dbc"):
-        if key in result:
+        if result.get(key) is not None:
             record_property("rf_" + key, round(result[key], 3))
     record_property("rf_rx", rx.name)
     rf_run.report["tests"]["{}/{}".format(label, tx.name)] = result
@@ -531,6 +558,11 @@ def _finish_tone(
     )
     if sfdr_limit_key:
         sfdr_min = rf_run.limits[sfdr_limit_key]
+        assert result["sfdr_dbc"] is not None, (
+            "{} capture from TX {} on RX {} holds no signal to take an SFDR from".format(
+                label, tx.name, rx.name
+            )
+        )
         assert result["sfdr_dbc"] >= sfdr_min, (
             "{} SFDR from TX {} on RX {} is {:.1f} dBc, limit is {:.1f} dBc".format(
                 label, tx.name, rx.name, result["sfdr_dbc"], sfdr_min
@@ -584,10 +616,14 @@ def test_rf_loopback_matrix(request, rf_run, record_property):
     offset = int(bench.rx_fs * TONE_FRACTION)
 
     # Reference: what every RX sees at the tone frequency with all tones off.
-    idle = bench.capture(bench.rx_ports)
+    # A side that delivers no samples is noted and fails the test at the end;
+    # the other side is still measured.
+    capture_errors = {}
+    idle = bench.capture(bench.rx_ports, errors=capture_errors)
     baseline = {
         rx.name: rf_utils.tone_level(idle[rx.name], bench.rx_fs, offset)["expected_dbfs"]
         for rx in bench.rx_ports
+        if rx.name in idle
     }
 
     matrix = {}
@@ -601,22 +637,24 @@ def test_rf_loopback_matrix(request, rf_run, record_property):
                 expected = {
                     rx.name: bench.expected_offset(tx, rx) for rx in bench.rx_ports
                 }
-                data = bench.capture(bench.rx_ports)
+                data = bench.capture(bench.rx_ports, errors=capture_errors)
             for rx in bench.rx_ports:
-                row[rx.name] = rf_utils.tone_level(
-                    data[rx.name], bench.rx_fs, expected[rx.name]
-                )["expected_dbfs"]
+                if rx.name in data:
+                    row[rx.name] = rf_utils.tone_level(
+                        data[rx.name], bench.rx_fs, expected[rx.name]
+                    )["expected_dbfs"]
         except Exception as exc:  # keep going: the other rows are still useful
             errors[tx.name] = "{}: {}".format(type(exc).__name__, exc)
         matrix[tx.name] = row
 
-    pairs = rf_utils.best_pairs(matrix)
+    pairs = rf_utils.best_pairs(matrix, baseline=baseline)
     rf_run.matrix_pairs = {p["tx"]: p["rx"] for p in pairs if p["rx"] is not None}
     rf_run.report.update(
         matrix_dbfs=matrix,
         matrix_baseline_dbfs=baseline,
         matrix_pairs=pairs,
         matrix_errors=errors,
+        matrix_capture_errors=capture_errors,
         matrix_tone_offset_hz=offset,
     )
     rf_run.save()
@@ -638,6 +676,9 @@ def test_rf_loopback_matrix(request, rf_run, record_property):
             "{} ({})".format(pair["rx"], "cabled" if pair["cabled"] else "not cabled"),
         )
 
+    assert not capture_errors, "RX capture failed: {}".format(
+        sorted(set(capture_errors.values()))
+    )
     assert not errors, "stimulus or capture failed for TX ports: {}".format(errors)
     assert not rf_run.report["configure_errors"], (
         "could not put every port on the test carrier: {}".format(
@@ -653,14 +694,20 @@ def test_rf_loopback_matrix(request, rf_run, record_property):
         assert pair is not None, "TX {} is in rf_limits but not on this build".format(
             tx_name
         )
-        assert pair["rx"] == rx_name, (
-            "TX {} should loop back to RX {} but is strongest on RX {} ({:.1f} dBFS)".format(
-                tx_name, rx_name, pair["rx"], pair["level_dbfs"]
+        level = matrix[tx_name].get(rx_name)
+        assert rx_name in pair["coupled_rx"], (
+            "TX {} should loop back to RX {} but its tone is not seen there "
+            "({} dBFS, {} dBFS with the tone off); it is seen on {}".format(
+                tx_name,
+                rx_name,
+                "no reading" if level is None else round(level, 1),
+                baseline.get(rx_name) and round(baseline[rx_name], 1),
+                pair["coupled_rx"] or "no RX",
             )
         )
-        assert pair["level_dbfs"] >= floor, (
+        assert level >= floor, (
             "TX {} -> RX {} is {:.1f} dBFS, limit is {:.1f} dBFS".format(
-                tx_name, rx_name, pair["level_dbfs"], floor
+                tx_name, rx_name, level, floor
             )
         )
 
@@ -726,13 +773,18 @@ def test_jesd_loopback(tx_name, request, rf_run, record_property):
             expected = {
                 p.name: bench.expected_offset(tx, p) + baseband for p in bench.rx_ports
             }
-            data = bench.capture(bench.rx_ports)
+            # Only the RX the tone is measured on has to capture; a dead
+            # side elsewhere is reported by the tests that need it.
+            capture_errors = {}
+            data = bench.capture(bench.rx_ports, errors=capture_errors)
+    assert data, "RX capture failed: {}".format(sorted(set(capture_errors.values())))
 
     levels = {
         p.name: rf_utils.tone_level(data[p.name], bench.rx_fs, expected[p.name])[
             "expected_dbfs"
         ]
         for p in bench.rx_ports
+        if p.name in data
     }
     print(
         "[rf] jesd loopback TX {} level on each RX (dBFS): {}".format(
@@ -741,6 +793,7 @@ def test_jesd_loopback(tx_name, request, rf_run, record_property):
     )
     if rx is None:  # report-only: follow the data
         rx = bench.rx_port(max(levels, key=levels.get))
+    assert rx.name in data, capture_errors[rx.name]
 
     _finish_tone(
         request,
@@ -753,5 +806,5 @@ def test_jesd_loopback(tx_name, request, rf_run, record_property):
         data[rx.name],
         expected[rx.name],
         sfdr_limit_key="jesd_sfdr_min_dbc",
-        extra={"levels_dbfs": levels},
+        extra={"levels_dbfs": levels, "capture_errors": capture_errors},
     )

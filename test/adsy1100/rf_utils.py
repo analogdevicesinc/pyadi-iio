@@ -132,22 +132,41 @@ def measure_sfdr(data, fs):
 
     Thin wrapper over ``spec.sfdr``. The capture should hold a coherent tone
     (see :func:`coherent_bin`) since no window is applied.
+
+    Returns None when the capture holds no tone to measure (all-zero samples,
+    or a spectrum without peaks).
     """
-    value, _, _ = spec.sfdr(np.asarray(data), fs=fs, plot=False)
-    return float(value)
+    data = np.asarray(data)
+    if not np.any(data):
+        return None
+    try:
+        value, _, _ = spec.sfdr(data, fs=fs, plot=False)
+    except IndexError:  # spec.sfdr found no peaks
+        return None
+    return float(value) if np.isfinite(value) else None
 
 
-def best_pairs(matrix, min_margin_db=10.0, min_level_dbfs=-50.0):
+def best_pairs(
+    matrix, baseline=None, min_rise_db=20.0, min_margin_db=10.0, min_level_dbfs=-50.0
+):
     """Decide which RX each TX is cabled to from a loopback level matrix.
 
     parameters:
         matrix: ``{tx_name: {rx_name: level_dbfs or None}}``
-        min_margin_db: the strongest RX must beat the runner-up by this much
+        baseline: ``{rx_name: level_dbfs}`` seen with every TX tone off. With
+            it, an RX counts only if the TX raises its level by
+            ``min_rise_db``, so a signal that is there anyway (an interferer,
+            a spur) is not taken for a cable, and one TX split to several RX
+            is still found.
+        min_margin_db: without a baseline, the strongest RX must beat the
+            runner-up by this much
         min_level_dbfs: and must be at least this strong to count as a cable
 
-    returns one dict per TX: ``tx``, ``rx`` (strongest RX or None),
-    ``level_dbfs``, ``margin_db`` (None with fewer than two RX readings) and
-    ``cabled``.
+    returns one dict per TX: ``tx``, ``rx`` (strongest RX that qualifies, else
+    the strongest RX, else None), ``level_dbfs``, ``margin_db`` over the
+    runner-up (None with fewer than two RX readings), ``rise_db`` over the
+    baseline (None without one), ``coupled_rx`` (every RX that qualifies,
+    strongest first) and ``cabled``.
     """
     pairs = []
     for tx_name, row in matrix.items():
@@ -156,19 +175,46 @@ def best_pairs(matrix, min_margin_db=10.0, min_level_dbfs=-50.0):
         )
         if not levels:
             pairs.append(
-                dict(tx=tx_name, rx=None, level_dbfs=None, margin_db=None, cabled=False)
+                dict(
+                    tx=tx_name,
+                    rx=None,
+                    level_dbfs=None,
+                    margin_db=None,
+                    rise_db=None,
+                    coupled_rx=[],
+                    cabled=False,
+                )
             )
             continue
-        level, rx_name = levels[0]
-        margin = level - levels[1][0] if len(levels) > 1 else None
-        cabled = level >= min_level_dbfs and (margin is None or margin >= min_margin_db)
+        margin = levels[0][0] - levels[1][0] if len(levels) > 1 else None
+
+        def rise(level, rx_name):
+            idle = None if baseline is None else baseline.get(rx_name)
+            return None if idle is None else level - idle
+
+        if baseline is None:
+            clear = margin is None or margin >= min_margin_db
+            coupled = [levels[0][1]] if levels[0][0] >= min_level_dbfs and clear else []
+        else:
+            coupled = [
+                rx_name
+                for level, rx_name in levels
+                if level >= min_level_dbfs
+                and rise(level, rx_name) is not None
+                and rise(level, rx_name) >= min_rise_db
+            ]
+        rx_name = coupled[0] if coupled else levels[0][1]
+        level = row[rx_name]
+        pair_rise = rise(level, rx_name)
         pairs.append(
             dict(
                 tx=tx_name,
                 rx=rx_name,
                 level_dbfs=float(level),
                 margin_db=None if margin is None else float(margin),
-                cabled=bool(cabled),
+                rise_db=None if pair_rise is None else float(pair_rise),
+                coupled_rx=coupled,
+                cabled=bool(coupled),
             )
         )
     return pairs
