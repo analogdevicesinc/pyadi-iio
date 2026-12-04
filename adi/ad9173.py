@@ -262,7 +262,7 @@ class ad9173(attribute, context_manager):
         :param current_ma: Desired full scale current in mA
         """
         code = int(math.floor(1024 * (current_ma - self.FSC_MIN) / self.FSC_RANGE))
-        self.reg_write(self.FSC0_REG, code&0b11)
+        self.write_bitfield(self.FSC0_REG, 1, 0, code & 0x03)
         self.reg_write(self.FSC1_REG, code>>2)
 
     @property
