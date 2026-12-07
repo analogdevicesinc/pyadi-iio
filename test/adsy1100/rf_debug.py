@@ -114,9 +114,16 @@ def explain(probe):
     if not probe["rx_rstgen_aresetn"]:
         if probe["adc_rst"]:
             return "RX reset generator and ADC transport layer both in reset"
+        if probe["cpack_reset"]:
+            return (
+                "RX device clock reset generator holds the packer and the offload "
+                "in reset (device clock running, transport layer out of reset)"
+            )
+        # RESET_FROM_TPL builds: the generator no longer drives the packer or
+        # the offload, so its state does not explain a dead side.
         return (
-            "RX device clock reset generator holds the packer and the offload "
-            "in reset (device clock running, transport layer out of reset)"
+            "RX reset generator in reset but not driving the packer "
+            "(RESET_FROM_TPL build); packer and transport layer out of reset"
         )
     if probe["cpack_reset"]:
         return "packer held in reset by the transport layer (adc_rst)"

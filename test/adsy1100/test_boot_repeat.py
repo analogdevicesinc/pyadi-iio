@@ -13,6 +13,7 @@ statistic is what a fix has to change).
 """
 
 import os
+import time
 
 import pytest
 
@@ -20,6 +21,7 @@ import rf_debug
 import rf_utils
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+MAX_FAILED_BOOTS_IN_A_ROW = 2
 REPORT_PATH = os.path.join(HERE, "boot_logs", "boot_repeat.json")
 
 pytestmark = pytest.mark.stage(20)
@@ -55,14 +57,24 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
     debug_hdl = request.config.getoption("--rf-debug-hdl")
     strategy = request.getfixturevalue("strategy")
     report = {"repeats": repeats, "debug_hdl": debug_hdl, "boots": []}
+    failed_in_a_row = 0
     for index in range(1, repeats + 1):
-        if index > 1:
-            strategy.transition("soft_off")
-            strategy.transition("shell")
+        if failed_in_a_row >= MAX_FAILED_BOOTS_IN_A_ROW:
+            report["stopped"] = "{} boots in a row failed".format(failed_in_a_row)
+            break
         try:
+            if index > 1:
+                started = time.monotonic()
+                strategy.transition("soft_off")
+                strategy.transition("shell")
+                boot_s = round(time.monotonic() - started, 1)
+            else:
+                boot_s = None
             entry = _one_boot(index, board_command, rf_uri, debug_hdl)
+            entry["boot_s"] = boot_s
         except Exception as exc:  # one bad boot must not lose the others
             entry = {"boot": index, "error": "{}: {}".format(type(exc).__name__, exc)}
+        failed_in_a_row = failed_in_a_row + 1 if "error" in entry else 0
         report["boots"].append(entry)
         rf_utils.write_report(report, REPORT_PATH)
         rx_down = sorted(
