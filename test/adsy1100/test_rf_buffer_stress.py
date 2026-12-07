@@ -61,6 +61,7 @@ CASES = (
     "integrity",
 )
 MAX_RECORDED_FAILURES = 20
+MAX_LOGGED_OPERATIONS = 20000
 INTEGRITY_SIZE = 16384
 INTEGRITY_MIN_SNR_DB = 30.0
 INTEGRITY_MAX_RESIDUAL_DBC = -25.0
@@ -113,6 +114,18 @@ class Stress:
         with self.lock:
             entry = self.case(case_name)
             entry["operations"] += 1
+            # Every operation, passed or failed, so that failures can be put
+            # against the sizes and channel masks that worked.
+            log = entry.setdefault("log", [])
+            if len(log) < MAX_LOGGED_OPERATIONS:
+                log.append(
+                    dict(
+                        detail,
+                        side=side,
+                        ms=round(latency_s * 1e3, 2),
+                        ok=error is None,
+                    )
+                )
             if error is None:
                 entry["latency_s"].append(round(latency_s, 4))
                 return
@@ -256,6 +269,17 @@ def _latency_png(request, stress, case_name):
     plt.close(figure)
 
 
+def by_size(log):
+    """``{size: {"ok": n, "failed": n}}`` over the logged operations with a size."""
+    counts = {}
+    for operation in log:
+        if "size" not in operation:
+            continue
+        slot = counts.setdefault(str(operation["size"]), {"ok": 0, "failed": 0})
+        slot["ok" if operation["ok"] else "failed"] += 1
+    return dict(sorted(counts.items(), key=lambda item: int(item[0])))
+
+
 def _finish(request, stress, case_name, record_property):
     entry = stress.case(case_name)
     latencies = entry["latency_s"]
@@ -266,6 +290,7 @@ def _finish(request, stress, case_name, record_property):
         if latencies
         else None,
         "latency_ms_max": round(max(latencies) * 1e3, 2) if latencies else None,
+        "by_size": by_size(entry.get("log", [])),
     }
     entry["summary"] = summary
     stress.save()
@@ -346,7 +371,13 @@ def test_stress_back_to_back(request, stress, record_property):
             while time.monotonic() < side_deadline:
                 start = time.monotonic()
                 read()
-                stress.record("back_to_back", side, time.monotonic() - start)
+                stress.record(
+                    "back_to_back",
+                    side,
+                    time.monotonic() - start,
+                    size=16384,
+                    channels=channels,
+                )
         except OSError as exc:
             error = "{}: {}".format(type(exc).__name__, exc)
         finally:
@@ -371,7 +402,14 @@ def test_stress_kernel_buffers(request, stress, record_property):
                         dev, side, channels, size, refills=3, kernel_buffers=count
                     )
                     for latency in latencies:
-                        stress.record("kernel_buffers", side, latency)
+                        stress.record(
+                            "kernel_buffers",
+                            side,
+                            latency,
+                            size=size,
+                            channels=channels,
+                            kernel_buffers=count,
+                        )
                     if error is not None:
                         stress.record(
                             "kernel_buffers",

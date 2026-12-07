@@ -837,11 +837,16 @@ def test_rf_loopback_matrix(request, rf_run, record_property):
 
     matrix = {}
     errors = {}
+    # TX ports without an NCO control channel (B2/B3 on the uc47 builds) cannot
+    # send the test tone; the per-port tests skip them, so the matrix does too.
+    no_control = sorted(tx.name for tx in bench.tx_ports if tx.ctrl is None)
+    if no_control:
+        print("[rf] matrix skips TX without a control channel: {}".format(no_control))
     for tx in bench.tx_ports:
+        if tx.ctrl is None:
+            continue
         row = {rx.name: None for rx in bench.rx_ports}
         try:
-            if tx.ctrl is None:
-                raise RuntimeError("no control channel for TX port " + tx.name)
             with bench.nco_tone(tx, offset):
                 expected = {
                     rx.name: bench.expected_offset(tx, rx) for rx in bench.rx_ports
@@ -863,6 +868,7 @@ def test_rf_loopback_matrix(request, rf_run, record_property):
         matrix_baseline_dbfs=baseline,
         matrix_pairs=pairs,
         matrix_errors=errors,
+        matrix_skipped_no_control=no_control,
         matrix_capture_errors=capture_errors,
         matrix_tone_offset_hz=offset,
     )
