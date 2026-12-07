@@ -251,6 +251,52 @@ def _json_default(obj):
     return str(obj)
 
 
+def _refine_tone(x, n, w):
+    """Least-squares amplitude and a phase-slope correction of ``w``."""
+    a = np.mean(x * np.exp(-1j * w * n))
+    phase = np.unwrap(np.angle(x * np.exp(-1j * w * n)))
+    slope = np.polyfit(n, phase, 1)[0]
+    return a, w + slope
+
+
+def tone_residual(data, blocks=16):
+    """How well ``data`` is one continuous complex tone.
+
+    Fits the strongest tone (frequency from a zero-padded FFT, refined on the
+    phase slope, then amplitude and phase by least squares) and returns
+    ``{"residual_dbc", "worst_block_dbc", "worst_block", "snr_db"}``: the power
+    of everything that is not the tone relative to the tone, over the whole
+    capture and in the worst of ``blocks`` equal blocks. A dropped, repeated or
+    reordered sample shifts the phase of the rest of the capture, which no
+    single tone fits, so the residual rises from the noise and spur level
+    (about -50 dBc or lower) to within a few dB of the tone.
+    """
+    x = np.asarray(data, dtype=complex)
+    count = len(x)
+    if count < 2 * blocks:
+        raise ValueError("capture too short: {} samples".format(count))
+    n = np.arange(count)
+    pad = 8 * count
+    spectrum = np.abs(np.fft.fft(x, pad))
+    w = 2 * np.pi * np.argmax(spectrum) / pad
+    for _ in range(3):
+        a, w = _refine_tone(x, n, w)
+    a = np.mean(x * np.exp(-1j * w * n))
+    tone_power = abs(a) ** 2
+    if tone_power == 0:
+        return {"residual_dbc": 0.0, "worst_block_dbc": 0.0, "worst_block": 0, "snr_db": float("-inf")}
+    residual = np.abs(x - a * np.exp(1j * w * n)) ** 2
+    per_block = [np.mean(chunk) for chunk in np.array_split(residual, blocks)]
+    worst = int(np.argmax(per_block))
+    return {
+        "residual_dbc": float(10 * np.log10(max(np.mean(residual), 1e-30) / tone_power)),
+        "worst_block_dbc": float(10 * np.log10(max(per_block[worst], 1e-30) / tone_power)),
+        "worst_block": worst,
+        "snr_db": float(10 * np.log10(tone_power / max(np.median(residual), 1e-30))),
+        "frequency_cycles_per_sample": float(w / (2 * np.pi)),
+    }
+
+
 def write_report(report, path):
     """Write ``report`` (a dict) as JSON, creating the directory if needed."""
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)

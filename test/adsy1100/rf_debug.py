@@ -1,0 +1,292 @@
+"""Reset path debug probes of the ADSY1100 debug bitstream.
+
+The debug HDL build (``DEBUG_RESET_PROBES=1``, rx_reset_probe.v in the HDL
+repository) puts one probe per converter side behind the general purpose
+register pair of that side's RX transport layer core:
+
+* ``0xb8`` (read): device clock reset generator outputs, packer resets, the
+  transport layer reset and valid, and two activity counters.
+* ``0xbc`` (write): bit 0 holds the side's RX device clock reset generator in
+  reset, bit 1 the TX one, bit 2 clears the sticky status bits.
+
+The boards have no ``devmem``; the registers are reached through the IIO
+debugfs ``direct_reg_access`` file of the side's ADC core (bit 31 of the
+address selects the FPGA core). All board access goes through the labgrid
+shell (``board_command``), so every command here is kept short.
+"""
+
+import re
+import time
+
+PROBE_STATUS = 0x800000B8
+PROBE_CONTROL = 0x800000BC
+PROBE_SIGNATURE = 0xA
+
+CONTROL_RX_RESET = 0x1
+CONTROL_TX_RESET = 0x2
+CONTROL_CLEAR = 0x4
+
+SIDES = "AB"
+SIDE_PATTERN = {"A": "axi-ad9084-rx*", "B": "axi-ad9084b-rx*"}
+
+# Single status bits, (bit, name).
+STATUS_BITS = (
+    (0, "rx_rstgen_aresetn"),
+    (1, "rx_rstgen_released"),
+    (2, "rx_rstgen_interconnect_aresetn"),
+    (3, "rx_rstgen_bus_struct_reset"),
+    (4, "rx_rstgen_reasserted"),
+    (5, "tx_rstgen_aresetn"),
+    (6, "tx_rstgen_released"),
+    (7, "cpack_reset"),
+    (8, "upack_reset"),
+    (9, "adc_rst"),
+    (10, "adc_valid"),
+    (11, "adc_valid_seen"),
+)
+
+_FOR_SIDE = (
+    "for d in /sys/kernel/debug/iio/iio:device*; do "
+    'n=$(cat "/sys/bus/iio/devices/${{d##*/}}/name" 2>/dev/null); '
+    'case $n in {pattern}) r="$d/direct_reg_access"; {body};; esac; done'
+)
+
+_HEX = re.compile(r"0x[0-9a-fA-F]+")
+
+
+def _side_command(side, body):
+    return _FOR_SIDE.format(pattern=SIDE_PATTERN[side], body=body)
+
+
+def read_command(side, samples=2, interval_s=1):
+    """Shell command printing ``samples`` reads of the side's probe register."""
+    steps = []
+    for index in range(samples):
+        if index:
+            steps.append("sleep {}".format(interval_s))
+        steps.append(
+            'echo {:#x} > "$r"; printf "%s " "$(cat "$r")"'.format(PROBE_STATUS)
+        )
+    return _side_command(side, "; ".join(steps) + "; echo")
+
+
+def control_command(side, *values, hold_s=0.2):
+    """Shell command writing ``values`` to the control register in order."""
+    writes = "; sleep {}; ".format(hold_s).join(
+        'echo "{:#x} {:#x}" > "$r"'.format(PROBE_CONTROL, value) for value in values
+    )
+    return _side_command(side, writes + '; echo "$n: control written"')
+
+
+def gray_to_binary(value):
+    result = value
+    shift = value >> 1
+    while shift:
+        result ^= shift
+        shift >>= 1
+    return result
+
+
+def decode(value):
+    """Fields of one probe status word."""
+    fields = {name: (value >> bit) & 1 for bit, name in STATUS_BITS}
+    fields["signature"] = (value >> 12) & 0xF
+    fields["heartbeat"] = gray_to_binary((value >> 16) & 0xFF)
+    fields["valid_count"] = gray_to_binary((value >> 24) & 0xFF)
+    return fields
+
+
+def parse_reads(output):
+    """Register values from the output of :func:`read_command`."""
+    return [int(token, 16) for token in _HEX.findall(output or "")]
+
+
+def explain(probe):
+    """One-line reading of a decoded probe, for logs and failure messages."""
+    if "error" in probe:
+        return "probe not readable: {}".format(probe["error"])
+    if probe["signature"] != PROBE_SIGNATURE:
+        return "no debug probe (signature {:#x}); not the debug bitstream".format(
+            probe["signature"]
+        )
+    if not probe.get("heartbeat_moving", True):
+        return "device clock heartbeat not moving: no device clock on this side"
+    if not probe["rx_rstgen_aresetn"]:
+        if probe["adc_rst"]:
+            return "RX reset generator and ADC transport layer both in reset"
+        return (
+            "RX device clock reset generator holds the packer and the offload "
+            "in reset (device clock running, transport layer out of reset)"
+        )
+    if probe["cpack_reset"]:
+        return "packer held in reset by the transport layer (adc_rst)"
+    if not probe["adc_valid_seen"]:
+        return "reset path released but the transport layer never asserted valid"
+    if not probe.get("valid_moving", True):
+        return "transport layer valid stopped"
+    return "reset path released and transport layer data valid"
+
+
+def read_probe(board_command, side, samples=2, interval_s=1):
+    """Decoded probe of ``side``: the last read, plus whether the counters move."""
+    output = board_command(read_command(side, samples, interval_s))
+    values = parse_reads(output)
+    if not values:
+        return {"error": (output or "").strip()[:200]}
+    probe = decode(values[-1])
+    probe["raw"] = ["{:#010x}".format(v) for v in values]
+    if len(values) > 1:
+        first = decode(values[0])
+        probe["heartbeat_moving"] = first["heartbeat"] != probe["heartbeat"]
+        probe["valid_moving"] = first["valid_count"] != probe["valid_count"]
+    probe["explanation"] = explain(probe)
+    return probe
+
+
+def read_probes(board_command, samples=2, interval_s=1):
+    return {
+        side: read_probe(board_command, side, samples, interval_s) for side in SIDES
+    }
+
+
+def clear_sticky(board_command, side):
+    return board_command(control_command(side, CONTROL_CLEAR, 0))
+
+
+def pulse_rstgen(board_command, side, which=CONTROL_RX_RESET):
+    """Hold the side's reset generator(s) in reset, release, clear sticky bits."""
+    return board_command(control_command(side, which, 0, CONTROL_CLEAR, 0))
+
+
+def dead_sides(capture_errors):
+    """Sides (``"A"``/``"B"``) that delivered no samples, from capture errors."""
+    return sorted({name[0] for name in capture_errors})
+
+
+def capture_status(bench):
+    """Capture every RX port once. Returns ``(delivering ports, errors)``."""
+    errors = {}
+    captured = bench.capture(bench.rx_ports, errors=errors)
+    return sorted(captured), errors
+
+
+def boot_check(bench, board_command, debug_hdl, knob=True):
+    """Which RX sides deliver samples, the probes, and the reset generator knob.
+
+    With the debug bitstream, every dead side gets its RX reset generator
+    pulsed and is captured again: if that revives it, the side was held in
+    reset by the generator. One healthy side also gets the pulse, to show the
+    knob does not break a working side.
+    """
+    result = {"time": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    if debug_hdl and board_command is not None:
+        result["probes_before_capture"] = read_probes(board_command)
+    delivering, errors = capture_status(bench)
+    dead = dead_sides(errors)
+    result.update(
+        {"rx_delivering": delivering, "rx_capture_errors": errors, "dead_sides": dead}
+    )
+    if not (debug_hdl and board_command is not None):
+        return result
+    result["probes_after_capture"] = read_probes(board_command)
+    if not knob:
+        return result
+    healthy = [s for s in SIDES if s not in dead]
+    pulsed = dead + healthy[:1]
+    knob_results = {}
+    for side in pulsed:
+        entry = {"dead_before": side in dead}
+        entry["pulse_output"] = pulse_rstgen(board_command, side)
+        entry["probe_after_pulse"] = read_probe(board_command, side)
+        _, errors_after = capture_status(bench)
+        entry["dead_after"] = side in dead_sides(errors_after)
+        entry["probe_after_capture"] = read_probe(board_command, side, samples=1)
+        knob_results[side] = entry
+    result["knob"] = knob_results
+    result["revived_by_knob"] = sorted(
+        s for s, e in knob_results.items() if e["dead_before"] and not e["dead_after"]
+    )
+    result["broken_by_knob"] = sorted(
+        s for s, e in knob_results.items() if not e["dead_before"] and e["dead_after"]
+    )
+    return result
+
+
+def summarize(result):
+    """Short text summary of one :func:`boot_check` result."""
+    parts = ["dead: {}".format(",".join(result["dead_sides"]) or "none")]
+    for key in ("probes_before_capture", "probes_after_capture"):
+        for side, probe in (result.get(key) or {}).items():
+            if side in result["dead_sides"]:
+                text = probe.get("explanation")
+                if text == "reset path released and transport layer data valid":
+                    text += " (side dead: the stall is after the transport layer)"
+                parts.append("{} {}: {}".format(side, key, text))
+    if "knob" in result:
+        parts.append(
+            "knob revived: {}; knob broke: {}".format(
+                ",".join(result["revived_by_knob"]) or "none",
+                ",".join(result["broken_by_knob"]) or "none",
+            )
+        )
+    return "; ".join(parts)
+
+
+LINK_STATUS_COMMAND = 'for f in /sys/bus/platform/devices/*jesd204*/status; do echo "== $f"; cat "$f"; done'
+BOARD_IP_COMMAND = (
+    "ip -4 -o addr show eth0 2>/dev/null | awk '{print $4}' | cut -d/ -f1"
+)
+
+
+def parse_link_status(text):
+    """``{link device: {"enabled": bool, "status": str}}`` from the JESD status files."""
+    links = {}
+    current = None
+    for line in (text or "").splitlines():
+        line = line.strip()
+        if line.startswith("== "):
+            path = line[3:].strip()
+            current = path.rstrip("/").split("/")[-2] if "/" in path else path
+            links[current] = {"enabled": None, "status": None}
+        elif current is None:
+            continue
+        elif line.startswith("Link is "):
+            links[current]["enabled"] = line == "Link is enabled"
+        elif line.startswith("Link status:"):
+            links[current]["status"] = line.split(":", 1)[1].strip()
+    return links
+
+
+def rx_links(links):
+    return {name: state for name, state in links.items() if "jesd204-rx" in name}
+
+
+def link_up(state):
+    return bool(state.get("enabled")) and state.get("status") == "DATA"
+
+
+def board_uri(board_command):
+    """``ip:<address>`` of the board's eth0, or None."""
+    output = board_command(BOARD_IP_COMMAND) or ""
+    for token in output.split():
+        if token.count(".") == 3:
+            return "ip:" + token
+    return None
+
+
+def wait_for_iiod(uri, timeout_s=60.0):
+    """Wait until iiod at ``uri`` accepts a context. Returns the last error or None."""
+    import iio
+
+    deadline = time.time() + timeout_s
+    error = None
+    while time.time() < deadline:
+        try:
+            ctx = iio.Context(uri)
+            _ = ctx.name
+            del ctx
+            return None
+        except Exception as exc:
+            error = exc
+            time.sleep(1.0)
+    return "{}: {}".format(type(error).__name__, error)

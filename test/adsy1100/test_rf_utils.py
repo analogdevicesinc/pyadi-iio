@@ -245,3 +245,30 @@ def test_matrix_figure_is_a_basic_plotly_figure(tmp_path):
     assert figure["layout"]["xaxis"]["categoryarray"] == ["A0", "A1"]
     assert figure["layout"]["yaxis"]["categoryarray"] == ["A0", "A1"]
     assert figure["layout"]["title"]["text"] == "levels"
+
+
+def test_tone_residual_clean_tone():
+    n = np.arange(2 ** 14)
+    rng = np.random.default_rng(1)
+    x = 1e4 * np.exp(2j * np.pi * 0.0731 * n + 0.4j) + rng.normal(0, 3, n.size)
+    result = rf_utils.tone_residual(x)
+    assert result["residual_dbc"] < -60
+    assert result["worst_block_dbc"] < -55
+    assert abs(result["frequency_cycles_per_sample"] - 0.0731) < 1e-6
+
+
+def test_tone_residual_dropped_sample():
+    n = np.arange(2 ** 14 + 1)
+    x = 1e4 * np.exp(2j * np.pi * 0.0731 * n)
+    x = np.delete(x, 9000)  # one sample lost by the data path
+    result = rf_utils.tone_residual(x)
+    assert result["residual_dbc"] > -20
+    assert result["worst_block_dbc"] > -20
+
+
+def test_tone_residual_repeated_block():
+    n = np.arange(2 ** 14)
+    x = 1e4 * np.exp(2j * np.pi * 0.0731 * n)
+    x[5000:5256] = x[4744:5000]  # a stale burst of 256 samples
+    result = rf_utils.tone_residual(x)
+    assert result["worst_block_dbc"] > -10

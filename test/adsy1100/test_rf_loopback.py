@@ -39,6 +39,7 @@ import time
 
 import numpy as np
 import pytest
+import rf_debug
 import rf_utils
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -615,8 +616,24 @@ def _diagnose_dead_rx(run, board_command):
         _try_adc_core_reset(run, board_command, entry["rx_capture_errors"])
 
 
+def _rx_links_down(board_command):
+    """RX JESD links not enabled or not in DATA, ``{name: state}`` ({} without a shell)."""
+    if board_command is None:
+        return {}, {}
+    links = rf_debug.rx_links(
+        rf_debug.parse_link_status(_board_run(board_command, rf_debug.LINK_STATUS_COMMAND))
+    )
+    down = {name: state for name, state in links.items() if not rf_debug.link_up(state)}
+    return links, down
+
+
 @pytest.fixture(scope="module")
 def rf_run(bench, rf_config, rf_limits, board_command):
+    links, down = _rx_links_down(board_command)
+    if links and len(down) == len(links):
+        pytest.skip(
+            "no RX JESD link is in DATA ({}); see test_rf_link_state".format(down)
+        )
     run = Run(bench, rf_config, rf_limits)
     # The board as the boot left it, before the first capture is requested.
     run.report["board_at_start"] = _board_state(board_command)
@@ -777,6 +794,21 @@ def _tone_test(kind, tx_name, request, rf_run, record_property, with_sfdr=False)
         expected,
         sfdr_limit_key="sfdr_min_dbc" if with_sfdr else None,
     )
+
+
+def test_rf_link_state(board_command, record_property):
+    """Every RX JESD link is enabled and in DATA.
+
+    Runs first in the module, without capturing. A link that never came up
+    (e.g. its transceiver PLL did not lock) otherwise shows up only as capture
+    timeouts in every RF test.
+    """
+    if board_command is None:
+        pytest.skip("JESD link state needs the labgrid board shell")
+    links, down = _rx_links_down(board_command)
+    record_property("rx_links", str(links))
+    assert links, "no RX JESD link status found on the board"
+    assert not down, "RX JESD link(s) not in DATA: {}".format(down)
 
 
 def test_rf_loopback_matrix(request, rf_run, record_property):

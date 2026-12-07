@@ -58,6 +58,30 @@ def pytest_addoption(parser):
         help="CI configuration name used to look up RF loopback limits in rf_limits.py "
         "(e.g. uc47_revB). Unknown or empty: RF tests run report-only",
     )
+    _add_safe(
+        "--rf-debug-hdl",
+        action="store_true",
+        help="The booted bitstream is the reset debug build (DEBUG_RESET_PROBES=1): "
+        "read its probes and run the reset generator experiment",
+    )
+    _add_safe(
+        "--rf-stress",
+        action="store_true",
+        help="Run the RX/TX buffer stress tests (test_rf_buffer_stress.py)",
+    )
+    _add_safe(
+        "--rf-stress-budget-s",
+        type=float,
+        default=600.0,
+        help="Time budget of the buffer stress tests, in seconds (default 600)",
+    )
+    _add_safe(
+        "--boot-repeats",
+        type=int,
+        default=0,
+        help="Boot the board this many times in test_boot_repeat.py and record "
+        "which RX sides deliver samples after each boot (0: skip)",
+    )
 
 
 def pytest_configure(config):
@@ -66,20 +90,34 @@ def pytest_configure(config):
         "run_last: run after every other collected test "
         "(tests that can leave the device in a state other tests cannot use)",
     )
+    config.addinivalue_line(
+        "markers",
+        "stage(n): order of the test in the session, lower first (default "
+        f"{DEFAULT_STAGE}; run_last tests come after every stage)",
+    )
+
+
+DEFAULT_STAGE = 50
+
+
+def _stage(item):
+    if item.get_closest_marker("run_last"):
+        return float("inf")
+    marker = item.get_closest_marker("stage")
+    return marker.args[0] if marker else DEFAULT_STAGE
 
 
 @pytest.hookimpl(trylast=True)
 def pytest_collection_modifyitems(config, items):
-    """Move ``run_last`` tests to the end of the session, keeping their order.
+    """Order the session by ``stage`` marker, ``run_last`` tests at the end.
 
     The board is booted once per session, so a test that can upset the device
     (the IIO attribute sweep reads every attribute, debug ones included) must
-    not run ahead of the tests that need a working datapath.
+    not run ahead of the tests that need a working datapath, and the reset
+    experiment must see the board as the boot left it. The sort is stable:
+    tests of one stage keep their collection order.
     """
-    last = [item for item in items if item.get_closest_marker("run_last")]
-    if last:
-        rest = [item for item in items if not item.get_closest_marker("run_last")]
-        items[:] = rest + last
+    items[:] = sorted(items, key=_stage)
 
 
 def _wait_for_iiod_ready(uri: str, timeout: float = 30.0) -> None:

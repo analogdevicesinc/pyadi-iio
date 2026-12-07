@@ -1,0 +1,103 @@
+"""Boot the board repeatedly and record which RX sides deliver samples.
+
+The dead RX side fault happens at boot, on roughly half of the boots, on a
+side that changes from boot to boot, so a single CI run proves nothing either
+way. ``--boot-repeats N`` boots the board N times in one session (the first
+boot is the session's own) and records, after each boot, the JESD RX link
+states and which RX sides deliver samples. With ``--rf-debug-hdl`` every boot
+also gets the reset generator experiment of ``test_rx_reset_debug.py``.
+
+The test fails if any boot left an RX side without samples (after the knob,
+on the debug bitstream, a revived side still counts as dead at boot: the
+statistic is what a fix has to change).
+"""
+
+import os
+
+import pytest
+
+import rf_debug
+import rf_utils
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPORT_PATH = os.path.join(HERE, "boot_logs", "boot_repeat.json")
+
+pytestmark = pytest.mark.stage(20)
+
+
+def _one_boot(index, board_command, fallback_uri, debug_hdl):
+    from test_rf_loopback import Bench
+
+    entry = {"boot": index}
+    entry["links"] = rf_debug.parse_link_status(
+        board_command(rf_debug.LINK_STATUS_COMMAND)
+    )
+    uri = rf_debug.board_uri(board_command) or fallback_uri
+    entry["uri"] = uri
+    error = rf_debug.wait_for_iiod(uri)
+    if error:
+        entry["error"] = "iiod not ready: {}".format(error)
+        return entry
+    bench = Bench(uri)
+    try:
+        entry.update(rf_debug.boot_check(bench, board_command, debug_hdl))
+    finally:
+        bench.restore()
+    return entry
+
+
+def test_boot_repeat(request, board_command, rf_uri, record_property):
+    repeats = request.config.getoption("--boot-repeats")
+    if repeats <= 0:
+        pytest.skip("boot repeat test needs --boot-repeats N")
+    if board_command is None:
+        pytest.skip("boot repeat test needs the labgrid board shell")
+    debug_hdl = request.config.getoption("--rf-debug-hdl")
+    strategy = request.getfixturevalue("strategy")
+    report = {"repeats": repeats, "debug_hdl": debug_hdl, "boots": []}
+    for index in range(1, repeats + 1):
+        if index > 1:
+            strategy.transition("soft_off")
+            strategy.transition("shell")
+        try:
+            entry = _one_boot(index, board_command, rf_uri, debug_hdl)
+        except Exception as exc:  # one bad boot must not lose the others
+            entry = {"boot": index, "error": "{}: {}".format(type(exc).__name__, exc)}
+        report["boots"].append(entry)
+        rf_utils.write_report(report, REPORT_PATH)
+        rx_down = sorted(
+            name
+            for name, state in rf_debug.rx_links(entry.get("links", {})).items()
+            if not rf_debug.link_up(state)
+        )
+        print(
+            "[boot {}/{}] RX links not in DATA: {}; {}".format(
+                index,
+                repeats,
+                ",".join(rx_down) or "none",
+                entry.get("error") or rf_debug.summarize(entry),
+            )
+        )
+
+    boots = report["boots"]
+    failed = [b["boot"] for b in boots if b.get("error")]
+    dead = {b["boot"]: b["dead_sides"] for b in boots if b.get("dead_sides")}
+    report["summary"] = {
+        "boots": len(boots),
+        "boots_with_errors": failed,
+        "boots_with_dead_side": sorted(dead),
+        "dead_side_count": {
+            s: sum(s in d for d in dead.values()) for s in rf_debug.SIDES
+        },
+        "revived_by_knob": sum(len(b.get("revived_by_knob", [])) for b in boots),
+    }
+    rf_utils.write_report(report, REPORT_PATH)
+    print("[boot repeat] {}".format(report["summary"]))
+    for key, value in report["summary"].items():
+        record_property(key, str(value))
+    assert not failed, "boot(s) {} could not be checked: {}".format(
+        failed, {b["boot"]: b["error"] for b in boots if b.get("error")}
+    )
+    assert not dead, "{} of {} boots left an RX side without samples: {}".format(
+        len(dead), len(boots), dead
+    )

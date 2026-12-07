@@ -1,0 +1,554 @@
+"""RX/TX buffer stress tests for the ADSY1100 data path.
+
+The RF loopback runs saw captures time out on RX sides that worked earlier in
+the same boot, and JESD loopback / DMA tone results that did not repeat. These
+tests drive the data path (transport layer, packer, data offload, DMA, IIO
+buffer, iiod) much harder than a measurement run does, within a time budget,
+and record every buffer operation:
+
+* ``churn``: create / refill / destroy with random sizes and channel masks;
+* ``back_to_back``: many refills of one buffer;
+* ``kernel_buffers``: kernel buffer counts 1, 2 and 4;
+* ``concurrent``: both RX sides at once, one context per side;
+* ``tx_churn``: TX cyclic buffers created and destroyed while RX captures;
+* ``integrity``: a DMA tone through the chip's JESD loopback, checked for
+  dropped or repeated samples (``rf_utils.tone_residual``), so "no timeout"
+  also means "correct data".
+
+Sides that deliver no samples before the stress starts are recorded and left
+out (the dead-at-boot fault is the subject of test_rx_reset_debug.py). A side
+that stops delivering during a case is recorded with its first failure,
+board state and, on the reset debug bitstream, probe readings, and is left out
+of the rest of the run. The libiio timeout is cut to ``TIMEOUT_MS`` so the
+budget holds.
+
+Enabled with ``--rf-stress``; budget ``--rf-stress-budget-s`` (split equally
+between the cases). Results: ``boot_logs/rf_stress.json`` and latency
+histograms in ``images/``.
+"""
+
+import contextlib
+import os
+import random
+import threading
+import time
+
+import numpy as np
+import pytest
+
+import rf_debug
+import rf_utils
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPORT_PATH = os.path.join(HERE, "boot_logs", "rf_stress.json")
+IMAGE_DIR = os.path.join(HERE, "images")
+
+pytestmark = pytest.mark.stage(80)
+
+TIMEOUT_MS = 3000
+# Samples per channel. The RX data offload holds 32 k samples per converter
+# (RX_KS_PER_CHANNEL=32), so 32768 is the largest size with every channel on.
+SIZES = (1000, 1024, 4096, 12345, 16384, 32768)
+TX_SIZES = (1024, 4096, 12288, 16384, 32768)
+KERNEL_BUFFER_COUNTS = (1, 2, 4)
+DEFAULT_KERNEL_BUFFERS = 4
+CASES = (
+    "churn",
+    "back_to_back",
+    "kernel_buffers",
+    "concurrent",
+    "tx_churn",
+    "integrity",
+)
+MAX_RECORDED_FAILURES = 20
+INTEGRITY_SIZE = 16384
+INTEGRITY_MIN_SNR_DB = 30.0
+INTEGRITY_MAX_RESIDUAL_DBC = -25.0
+INTEGRITY_MIN_ROUNDS = 3
+
+
+class Stress:
+    """Bookkeeping and buffer primitives shared by the stress cases."""
+
+    def __init__(self, bench, uri, board_command, debug_hdl, budget_s, seed):
+        self.bench = bench
+        self.uri = uri
+        self.board_command = board_command
+        self.debug_hdl = debug_hdl
+        self.case_budget = budget_s / len(CASES)
+        self.rng = random.Random(seed)
+        self.lock = threading.Lock()
+        self.failed_sides = set()
+        self.report = {
+            "seed": seed,
+            "budget_s": budget_s,
+            "timeout_ms": TIMEOUT_MS,
+            "sizes": SIZES,
+            "cases": {},
+        }
+        set_timeout(bench.dev, TIMEOUT_MS)
+
+    # -- sides ---------------------------------------------------------
+
+    def side_ports(self, side):
+        return [p for p in self.bench.rx_ports if p.name[0] == side]
+
+    def side_buffer(self, side):
+        return self.side_ports(side)[0].buffer
+
+    def usable_sides(self):
+        return [
+            s for s in self.report["sides_delivering"] if s not in self.failed_sides
+        ]
+
+    # -- recording -------------------------------------------------------
+
+    def case(self, name):
+        return self.report["cases"].setdefault(
+            name,
+            {"operations": 0, "failures": 0, "latency_s": [], "failure_details": []},
+        )
+
+    def record(self, case_name, side, latency_s, error=None, **detail):
+        with self.lock:
+            entry = self.case(case_name)
+            entry["operations"] += 1
+            if error is None:
+                entry["latency_s"].append(round(latency_s, 4))
+                return
+            entry["failures"] += 1
+            detail.update(
+                {"side": side, "error": error, "operation": entry["operations"]}
+            )
+            if len(entry["failure_details"]) < MAX_RECORDED_FAILURES:
+                entry["failure_details"].append(detail)
+            first_on_side = side not in self.failed_sides
+            self.failed_sides.add(side)
+        if first_on_side:
+            self.first_failure(case_name, side, detail)
+
+    def first_failure(self, case_name, side, detail):
+        """Board state at the first failure of a side (outside the lock)."""
+        state = {"case": case_name, "side": side, "detail": detail}
+        if self.board_command is not None:
+            from test_rf_loopback import _board_state
+
+            state["board"] = _board_state(self.board_command)
+            if self.debug_hdl:
+                state["probe"] = rf_debug.read_probe(self.board_command, side)
+        print("[stress] side {} failed first in {}: {}".format(side, case_name, detail))
+        with self.lock:
+            self.report.setdefault("first_failures", {})[side] = state
+        self.save()
+
+    def save(self):
+        with self.lock:
+            rf_utils.write_report(self.report, REPORT_PATH)
+
+    # -- buffers ---------------------------------------------------------
+
+    def read(self, dev, side, channels, size, refills=1, kernel_buffers=None):
+        """Create a buffer on ``side``, refill it ``refills`` times, destroy it.
+
+        Returns ``(latencies, error, last data)``; latencies are per refill
+        (the first includes the buffer creation).
+        """
+        prefix = "rx" if self.side_buffer(side) == 1 else "rx2"
+        getattr(dev, prefix + "_destroy_buffer")()
+        setattr(dev, prefix + "_enabled_channels", list(channels))
+        setattr(dev, prefix + "_buffer_size", int(size))
+        read = dev.rx if prefix == "rx" else dev.rx2
+        latencies = []
+        error = None
+        data = None
+        if kernel_buffers is not None:
+            error = set_kernel_buffers(dev, prefix, kernel_buffers)
+            if error:
+                return latencies, error, None
+        try:
+            for _ in range(refills):
+                start = time.monotonic()
+                data = read()
+                latencies.append(time.monotonic() - start)
+        except OSError as exc:
+            error = "{}: {}".format(type(exc).__name__, exc)
+        finally:
+            getattr(dev, prefix + "_destroy_buffer")()
+        # Raised errors keep the traceback (and with it the libiio buffer)
+        # alive; return the text only, like Bench.capture.
+        return latencies, error, data
+
+    def random_channels(self, side):
+        indices = [p.index for p in self.side_ports(side)]
+        count = self.rng.randint(1, len(indices))
+        return sorted(self.rng.sample(indices, count))
+
+    def churn_once(self, dev, case_name, side, rng=None):
+        rng = rng or self.rng
+        size = rng.choice(SIZES)
+        indices = [p.index for p in self.side_ports(side)]
+        channels = sorted(rng.sample(indices, rng.randint(1, len(indices))))
+        latencies, error, _ = self.read(dev, side, channels, size)
+        self.record(
+            case_name,
+            side,
+            latencies[0] if latencies else 0.0,
+            error,
+            size=size,
+            channels=channels,
+        )
+        return error is None
+
+
+def set_timeout(dev, timeout_ms):
+    with contextlib.suppress(Exception):
+        dev.ctx.set_timeout(timeout_ms)
+
+
+def set_kernel_buffers(dev, prefix, count):
+    device = dev._rxadc if prefix == "rx" else dev._rx2._rxadc
+    try:
+        device.set_kernel_buffers_count(count)
+    except Exception as exc:
+        return "set_kernel_buffers_count({}) failed: {}: {}".format(
+            count, type(exc).__name__, exc
+        )
+    return None
+
+
+def _deadline(stress):
+    return time.monotonic() + stress.case_budget
+
+
+def _latency_png(request, stress, case_name):
+    latencies = stress.case(case_name)["latency_s"]
+    if not latencies:
+        return
+    plt = rf_utils._pyplot()
+    figure, axis = plt.subplots(figsize=(7, 4))
+    axis.hist(np.asarray(latencies) * 1e3, bins=50)
+    axis.set_xlabel("refill latency (ms)")
+    axis.set_ylabel("operations")
+    axis.set_title(
+        "{}: {} operations, {} failures".format(
+            case_name,
+            stress.case(case_name)["operations"],
+            stress.case(case_name)["failures"],
+        )
+    )
+    try:
+        suite = request.config.getini("junit_suite_name")
+    except (ValueError, KeyError):
+        suite = "pytest"
+    name = rf_utils.prism_artifact_name(suite, request.node.name, "latency", ".png")
+    os.makedirs(IMAGE_DIR, exist_ok=True)
+    figure.tight_layout()
+    figure.savefig(os.path.join(IMAGE_DIR, name))
+    plt.close(figure)
+
+
+def _finish(request, stress, case_name, record_property):
+    entry = stress.case(case_name)
+    latencies = entry["latency_s"]
+    summary = {
+        "operations": entry["operations"],
+        "failures": entry["failures"],
+        "latency_ms_median": round(float(np.median(latencies)) * 1e3, 2)
+        if latencies
+        else None,
+        "latency_ms_max": round(max(latencies) * 1e3, 2) if latencies else None,
+    }
+    entry["summary"] = summary
+    stress.save()
+    _latency_png(request, stress, case_name)
+    for key, value in summary.items():
+        record_property(key, value)
+    print("[stress] {}: {}".format(case_name, summary))
+    assert entry["operations"] > 0, "no {} operations ran".format(case_name)
+    assert entry["failures"] == 0, "{} of {} {} operations failed; first: {}".format(
+        entry["failures"], entry["operations"], case_name, entry["failure_details"][:3]
+    )
+
+
+@pytest.fixture(scope="module")
+def stress(request, rf_uri, board_command):
+    if not request.config.getoption("--rf-stress"):
+        pytest.skip("buffer stress tests need --rf-stress")
+    from test_rf_loopback import Bench
+
+    bench = Bench(rf_uri)
+    instance = Stress(
+        bench,
+        rf_uri,
+        board_command,
+        request.config.getoption("--rf-debug-hdl"),
+        request.config.getoption("--rf-stress-budget-s"),
+        seed=int(time.time()),
+    )
+    delivering, errors = rf_debug.capture_status(bench)
+    sides = sorted({name[0] for name in delivering})
+    instance.report.update(
+        {
+            "sides_delivering": sides,
+            "preflight_capture_errors": errors,
+            "rx_ports": [p.name for p in bench.rx_ports],
+        }
+    )
+    instance.save()
+    print(
+        "[stress] RX sides delivering samples: {}; dead before stress: {}".format(
+            sides or "none", rf_debug.dead_sides(errors) or "none"
+        )
+    )
+    if not sides:
+        bench.restore()
+        pytest.skip("no RX side delivers samples; nothing to stress")
+    yield instance
+    instance.report["failed_sides"] = sorted(instance.failed_sides)
+    instance.save()
+    bench.restore()
+
+
+def test_stress_churn(request, stress, record_property):
+    deadline = _deadline(stress)
+    dev = stress.bench.dev
+    while time.monotonic() < deadline and stress.usable_sides():
+        stress.churn_once(dev, "churn", stress.rng.choice(stress.usable_sides()))
+    _finish(request, stress, "churn", record_property)
+
+
+def test_stress_back_to_back(request, stress, record_property):
+    deadline = _deadline(stress)
+    dev = stress.bench.dev
+    sides = stress.usable_sides()
+    per_side = stress.case_budget / max(len(sides), 1)
+    for side in sides:
+        side_deadline = min(deadline, time.monotonic() + per_side)
+        channels = [p.index for p in stress.side_ports(side)]
+        prefix = "rx" if stress.side_buffer(side) == 1 else "rx2"
+        getattr(dev, prefix + "_destroy_buffer")()
+        setattr(dev, prefix + "_enabled_channels", channels)
+        setattr(dev, prefix + "_buffer_size", 16384)
+        read = dev.rx if prefix == "rx" else dev.rx2
+        error = None
+        try:
+            while time.monotonic() < side_deadline:
+                start = time.monotonic()
+                read()
+                stress.record("back_to_back", side, time.monotonic() - start)
+        except OSError as exc:
+            error = "{}: {}".format(type(exc).__name__, exc)
+        finally:
+            getattr(dev, prefix + "_destroy_buffer")()
+        if error is not None:
+            stress.record(
+                "back_to_back", side, 0.0, error, size=16384, channels=channels
+            )
+    _finish(request, stress, "back_to_back", record_property)
+
+
+def test_stress_kernel_buffers(request, stress, record_property):
+    deadline = _deadline(stress)
+    dev = stress.bench.dev
+    try:
+        while time.monotonic() < deadline and stress.usable_sides():
+            for count in KERNEL_BUFFER_COUNTS:
+                for side in stress.usable_sides():
+                    size = stress.rng.choice(SIZES)
+                    channels = stress.random_channels(side)
+                    latencies, error, _ = stress.read(
+                        dev, side, channels, size, refills=3, kernel_buffers=count
+                    )
+                    for latency in latencies:
+                        stress.record("kernel_buffers", side, latency)
+                    if error is not None:
+                        stress.record(
+                            "kernel_buffers",
+                            side,
+                            0.0,
+                            error,
+                            size=size,
+                            channels=channels,
+                            kernel_buffers=count,
+                        )
+    finally:
+        for prefix in ("rx", "rx2"):
+            set_kernel_buffers(dev, prefix, DEFAULT_KERNEL_BUFFERS)
+    _finish(request, stress, "kernel_buffers", record_property)
+
+
+def test_stress_concurrent(request, stress, record_property):
+    sides = stress.usable_sides()
+    if len(sides) < 2:
+        pytest.skip(
+            "concurrent stress needs both RX sides delivering (have {})".format(sides)
+        )
+    import adi
+
+    deadline = _deadline(stress)
+    second = adi.ad9084(uri=stress.uri)
+    set_timeout(second, TIMEOUT_MS)
+    devices = {sides[0]: stress.bench.dev, sides[1]: second}
+
+    def worker(side, seed):
+        rng = random.Random(seed)
+        while time.monotonic() < deadline and side not in stress.failed_sides:
+            stress.churn_once(devices[side], "concurrent", side, rng=rng)
+
+    threads = [
+        threading.Thread(target=worker, args=(side, stress.rng.random()), daemon=True)
+        for side in sides
+    ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(stress.case_budget + 60)
+    del second
+    _finish(request, stress, "concurrent", record_property)
+
+
+def test_stress_tx_churn(request, stress, record_property):
+    bench = stress.bench
+    dev = bench.dev
+    tx_ports = [p for p in bench.tx_ports if p.ctrl is not None]
+    if not tx_ports:
+        pytest.skip("this build has no TX ports")
+    deadline = _deadline(stress)
+    tx_operations = 0
+    tx_errors = []
+    while time.monotonic() < deadline and stress.usable_sides():
+        tx = stress.rng.choice(tx_ports)
+        prefix = "tx" if tx.buffer == 1 else "tx2"
+        size = stress.rng.choice(TX_SIZES)
+        n = np.arange(size)
+        iq = (
+            0.25
+            * rf_utils.FULL_SCALE
+            * np.exp(2j * np.pi * (stress.rng.randint(1, 64) / size) * n)
+        )
+        try:
+            getattr(dev, prefix + "_destroy_buffer")()
+            setattr(dev, prefix + "_cyclic_buffer", True)
+            setattr(dev, prefix + "_enabled_channels", [tx.index])
+            (dev.tx if tx.buffer == 1 else dev.tx2)(iq)
+            tx_operations += 1
+        except Exception as exc:
+            tx_errors.append(
+                {
+                    "tx": tx.name,
+                    "size": size,
+                    "error": "{}: {}".format(type(exc).__name__, exc),
+                }
+            )
+        for _ in range(2):
+            if not stress.usable_sides():
+                break
+            stress.churn_once(dev, "tx_churn", stress.rng.choice(stress.usable_sides()))
+        with contextlib.suppress(Exception):
+            getattr(dev, prefix + "_destroy_buffer")()
+    entry = stress.case("tx_churn")
+    entry["tx_operations"] = tx_operations
+    entry["tx_errors"] = tx_errors[:MAX_RECORDED_FAILURES]
+    if stress.board_command is not None:
+        from test_rf_loopback import RX_OFFLOAD_STATE_COMMAND, _board_run
+
+        tx_state = RX_OFFLOAD_STATE_COMMAND.replace('" = 0 ]', '" = 1 ]')
+        entry["tx_offload_state_after"] = _board_run(stress.board_command, tx_state)
+    record_property("tx_operations", tx_operations)
+    assert not tx_errors, "{} TX buffer operations failed: {}".format(
+        len(tx_errors), tx_errors[:3]
+    )
+    _finish(request, stress, "tx_churn", record_property)
+
+
+def test_stress_integrity(request, stress, record_property):
+    from test_rf_loopback import JESD_LOOPBACK, TONE_FRACTION
+
+    bench = stress.bench
+    entry = stress.case("integrity")
+    entry.setdefault("captures", [])
+    tested = []
+    tone_seen = {}
+    sides = stress.usable_sides()
+    per_side = stress.case_budget / max(len(sides), 1)
+    for side in sides:
+        tx = next((p for p in bench.tx_ports if p.name[0] == side and p.ctrl), None)
+        control = next(
+            (p for p in bench.rx_ports if p.name[0] == side and p.ctrl), None
+        )
+        if (
+            tx is None
+            or control is None
+            or JESD_LOOPBACK not in bench.loopback_modes(control)
+        ):
+            entry["captures"].append(
+                {"side": side, "skipped": "no TX port or no JESD loopback"}
+            )
+            continue
+        tested.append(side)
+        baseband = rf_utils.coherent_bin(
+            min(bench.rx_fs, bench.tx_fs) * TONE_FRACTION, bench.tx_fs, INTEGRITY_SIZE
+        )
+        worst = None
+        with bench.jesd_loopback(control), bench.dma_tone(tx, baseband):
+            # The clock starts after the loopback and tone have settled.
+            side_deadline = time.monotonic() + per_side
+            rounds = 0
+            while (
+                rounds < INTEGRITY_MIN_ROUNDS or time.monotonic() < side_deadline
+            ) and side not in stress.failed_sides:
+                rounds += 1
+                for port in stress.side_ports(side):
+                    latencies, error, data = stress.read(
+                        bench.dev, side, [port.index], INTEGRITY_SIZE
+                    )
+                    if error is not None:
+                        stress.record("integrity", side, 0.0, error, port=port.name)
+                        break
+                    fit = rf_utils.tone_residual(np.asarray(data))
+                    capture = {"port": port.name, "latency_s": round(latencies[0], 4)}
+                    capture.update(
+                        {k: round(v, 2) for k, v in fit.items() if isinstance(v, float)}
+                    )
+                    capture["worst_block"] = fit["worst_block"]
+                    if fit["snr_db"] < INTEGRITY_MIN_SNR_DB:
+                        capture["no_tone"] = True  # the tone lands on another port
+                        stress.record("integrity", side, latencies[0])
+                    elif fit["worst_block_dbc"] > INTEGRITY_MAX_RESIDUAL_DBC:
+                        tone_seen[side] = True
+                        stress.record(
+                            "integrity", side, latencies[0], "data glitch", **capture
+                        )
+                    else:
+                        tone_seen[side] = True
+                        stress.record("integrity", side, latencies[0])
+                    if len(entry["captures"]) < 200:
+                        entry["captures"].append(capture)
+                    if worst is None or fit["worst_block_dbc"] > worst[0]:
+                        worst = (fit["worst_block_dbc"], port.name, data)
+        if worst is not None:
+            name = rf_utils.prism_artifact_name(
+                "pytest", request.node.name, "worst_{}".format(worst[1]), ".png"
+            )
+            rf_utils.save_spectrum_png(
+                worst[2],
+                bench.rx_fs,
+                "JESD loopback side {} worst capture ({:.1f} dBc residual block)".format(
+                    side, worst[0]
+                ),
+                os.path.join(IMAGE_DIR, name),
+            )
+    if not tested:
+        pytest.skip("no side with a TX port and JESD loopback to check integrity on")
+    no_tone = sum(1 for c in entry["captures"] if c.get("no_tone"))
+    record_property("captures_without_tone", no_tone)
+    entry["tone_seen"] = {side: tone_seen.get(side, False) for side in tested}
+    _finish(request, stress, "integrity", record_property)
+    silent = [
+        s for s in tested if not tone_seen.get(s) and s not in stress.failed_sides
+    ]
+    assert (
+        not silent
+    ), "JESD loopback delivered no tone on any RX port of side(s) {}".format(
+        ",".join(silent)
+    )
