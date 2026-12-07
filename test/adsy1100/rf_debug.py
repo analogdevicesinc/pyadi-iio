@@ -233,6 +233,19 @@ def summarize(result):
 
 
 LINK_STATUS_COMMAND = 'for f in /sys/bus/platform/devices/*jesd204*/status; do echo "== $f"; cat "$f"; done'
+# Kernel messages of the transceiver / JESD bring-up (dev_dbg included: the debug
+# kernel enables it in these drivers), short enough for the 30 s shell timeout.
+LINK_DEBUG_LOG_COMMAND = (
+    "dmesg | grep -iE 'adxcvr|jesd204|qpll|cpll|xcvr|ad9088' "
+    "| grep -v transition | cut -c1-160 | tail -n 80"
+)
+# ftrace buffer (trace_printk points of the debug kernel in axi_dmac and the
+# IIO DMA buffer). Empty / missing on the production kernel.
+_TRACE = "/sys/kernel/debug/tracing/trace"
+TRACE_CLEAR_COMMAND = "[ -w {0} ] && echo > {0}; echo trace cleared".format(_TRACE)
+TRACE_TAIL_COMMAND = "[ -r {0} ] && grep -v '^#' {0} | tail -n 120 | cut -c1-150".format(
+    _TRACE
+)
 BOARD_IP_COMMAND = (
     "ip -4 -o addr show eth0 2>/dev/null | awk '{print $4}' | cut -d/ -f1"
 )

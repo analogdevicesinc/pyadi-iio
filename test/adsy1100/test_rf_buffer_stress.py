@@ -134,6 +134,9 @@ class Stress:
             from test_rf_loopback import _board_state
 
             state["board"] = _board_state(self.board_command)
+            state["trace_tail"] = _board_run_safe(
+                self.board_command, rf_debug.TRACE_TAIL_COMMAND
+            )
             if self.debug_hdl:
                 state["probe"] = rf_debug.read_probe(self.board_command, side)
         print("[stress] side {} failed first in {}: {}".format(side, case_name, detail))
@@ -198,6 +201,12 @@ class Stress:
             channels=channels,
         )
         return error is None
+
+
+def _board_run_safe(board_command, command):
+    from test_rf_loopback import _board_run
+
+    return _board_run(board_command, command)
 
 
 def set_timeout(dev, timeout_ms):
@@ -285,6 +294,8 @@ def stress(request, rf_uri, board_command):
         request.config.getoption("--rf-stress-budget-s"),
         seed=int(time.time()),
     )
+    if board_command is not None:
+        _board_run_safe(board_command, rf_debug.TRACE_CLEAR_COMMAND)
     delivering, errors = rf_debug.capture_status(bench)
     sides = sorted({name[0] for name in delivering})
     instance.report.update(
