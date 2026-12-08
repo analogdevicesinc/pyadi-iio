@@ -327,6 +327,90 @@ LINK_DEBUG_LOG_COMMAND = (
     "dmesg | grep -iE 'adxcvr|jesd204|qpll|cpll|xcvr|ad9088' "
     "| grep -v transition | cut -c1-160 | tail -n 80"
 )
+# Board state for an RX link that is not in DATA (the revB1 WAIT_BS drop): is
+# it the AD9084 transmitter (JTX status), the FPGA receive side (lane info,
+# transceiver status) or SYSREF (link status SYSREF flags, ADF4030)? Each
+# entry is one short shell command (the labgrid shell times out after 30 s).
+_IIO_DEBUGFS = (
+    "for d in /sys/kernel/debug/iio/iio:device*; do "
+    'n=$(cat "/sys/bus/iio/devices/${{d##*/}}/name" 2>/dev/null); '
+    'case $n in {pattern}) echo "== $n"; {body};; esac; done'
+)
+ADXCVR_REGISTERS = (0x10, 0x14, 0x18, 0x20, 0x24)
+ADF4030_REGISTER_COUNT = 0xA0
+LINK_DROP_COMMANDS = {
+    "jesd_status": (
+        'for f in /sys/bus/platform/devices/*axi-jesd204*/status; do echo "== $f"; '
+        'cat "$f"; done'
+    ),
+    "jesd_rx_lanes": (
+        "for f in /sys/bus/platform/devices/*axi-jesd204-rx*/lane*_info; do "
+        'echo "== $f"; cat "$f" 2>&1; done'
+    ),
+    "xcvr_rx": (
+        "for d in /sys/bus/platform/devices/*adxcvr-rx*; do for r in {regs}; do "
+        'echo "axi $r" > "$d/reg_access"; echo "${{d##*/}} $r=$(cat "$d/reg_access")"; '
+        "done; done"
+    ).format(regs=" ".join("0x%02x" % r for r in ADXCVR_REGISTERS)),
+    "ad9084_jesd_status": _IIO_DEBUGFS.format(
+        pattern="axi-ad9084-rx-hpc", body='cat "$d/status" 2>&1'
+    ),
+    "adf4030_status": _IIO_DEBUGFS.format(
+        pattern="adf4030", body='cat "$d/status" 2>&1'
+    ),
+    "adf4030_registers": _IIO_DEBUGFS.format(
+        pattern="adf4030",
+        body=(
+            'r="$d/direct_reg_access"; i=0; while [ $i -lt {count} ]; do '
+            'echo $i > "$r"; printf "%02x=%s " $i "$(cat "$r")"; i=$((i+1)); '
+            "done; echo"
+        ).format(count=ADF4030_REGISTER_COUNT),
+    ),
+    "sysref_kernel_log": (
+        "dmesg | grep -iE 'ad9088|adf4030|bsync|sysref|mcs|jesd204-rx|adxcvr-rx' "
+        "| grep -v transition | cut -c1-200 | tail -n 150"
+    ),
+}
+
+
+def link_drop_state(board_command):
+    """Output of every :data:`LINK_DROP_COMMANDS` entry; errors become text."""
+    state = {}
+    for name, command in LINK_DROP_COMMANDS.items():
+        try:
+            state[name] = board_command(command)
+        except Exception as exc:  # one failed read must not lose the others
+            state[name] = "{}: {}".format(type(exc).__name__, exc)
+    return state
+
+
+# Dynamic debug for the SYSREF (BSYNC) measurement and alignment code,
+# switched on before the FPGA is programmed (BootSelMap ``pre_load_commands``
+# run over ssh just before ``selmap_dtbo.sh``). Needs CONFIG_DYNAMIC_DEBUG
+# (the debug kernel). Always exits 0: a failed pre-load command fails the boot.
+DYNDBG_CONTROL_FILES = (
+    "/proc/dynamic_debug/control",
+    "/sys/kernel/debug/dynamic_debug/control",
+)
+
+
+def dyndbg_command(files):
+    """Shell command that turns on ``+pfl`` dynamic debug for ``files``."""
+    writes = "; ".join("echo 'file {} +pfl' > \"$c\"".format(name) for name in files)
+    return (
+        'for c in {controls}; do if [ -w "$c" ]; then {writes}; '
+        'echo "dynamic debug on via $c: {names}"; break; fi; done; true'
+    ).format(
+        controls=" ".join(DYNDBG_CONTROL_FILES), writes=writes, names=" ".join(files)
+    )
+
+
+DYNDBG_CHECK_COMMAND = (
+    "grep -E 'ad9088_mcs|ad9088_jesd204_fsm|adf4030' /proc/dynamic_debug/control "
+    "2>/dev/null | grep -c '=pfl'"
+)
+
+
 # ftrace buffer (trace_printk points of the debug kernel in axi_dmac and the
 # IIO DMA buffer). Empty / missing on the production kernel.
 _TRACE = "/sys/kernel/debug/tracing/trace"

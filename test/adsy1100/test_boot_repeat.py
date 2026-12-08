@@ -28,13 +28,24 @@ REPORT_PATH = os.path.join(HERE, "boot_logs", "boot_repeat.json")
 pytestmark = pytest.mark.stage(20)
 
 
-def _one_boot(index, board_command, fallback_uri, debug_hdl):
+def _one_boot(index, board_command, fallback_uri, debug_hdl, baseline=False):
     from test_rf_loopback import Bench
 
     entry = {"boot": index}
     entry["links"] = rf_debug.parse_link_status(
         board_command(rf_debug.LINK_STATUS_COMMAND)
     )
+    rx_down = [
+        name
+        for name, state in rf_debug.rx_links(entry["links"]).items()
+        if not rf_debug.link_up(state)
+    ]
+    if rx_down:
+        entry["link_drop_state"] = rf_debug.link_drop_state(board_command)
+    elif baseline:
+        # the same reads on healthy links, to compare a drop against
+        entry["baseline_state"] = rf_debug.link_drop_state(board_command)
+    entry["dyndbg"] = board_command(rf_debug.DYNDBG_CHECK_COMMAND)
     uri = rf_debug.board_uri(board_command) or fallback_uri
     entry["uri"] = uri
     error = rf_debug.wait_for_iiod(uri)
@@ -66,6 +77,7 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
     strategy = request.getfixturevalue("strategy")
     report = {"repeats": repeats, "debug_hdl": debug_hdl, "boots": []}
     failed_in_a_row = 0
+    have_baseline = False
     for index in range(1, repeats + 1):
         if failed_in_a_row >= MAX_FAILED_BOOTS_IN_A_ROW:
             report["stopped"] = "{} boots in a row failed".format(failed_in_a_row)
@@ -78,7 +90,10 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
                 boot_s = round(time.monotonic() - started, 1)
             else:
                 boot_s = None
-            entry = _one_boot(index, board_command, rf_uri, debug_hdl)
+            entry = _one_boot(
+                index, board_command, rf_uri, debug_hdl, baseline=not have_baseline
+            )
+            have_baseline = have_baseline or "baseline_state" in entry
             entry["boot_s"] = boot_s
         except Exception as exc:  # one bad boot must not lose the others
             entry = {
@@ -117,6 +132,7 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
         "revived_by_offload_reset_alone": sum(
             len(b.get("revived_by_offload_reset_alone", [])) for b in boots
         ),
+        "boots_with_rx_link_drop": [b["boot"] for b in boots if "link_drop_state" in b],
         "knob_steps_that_revived": [
             "{}{}:{}".format(b["boot"], side, knob["revived_by"])
             for b in boots

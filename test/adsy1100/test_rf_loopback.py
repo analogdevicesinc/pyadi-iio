@@ -810,13 +810,18 @@ def test_rf_link_state(board_command, record_property):
         pytest.skip("JESD link state needs the labgrid board shell")
     links, down = _rx_links_down(board_command)
     record_property("rx_links", str(links))
+    report = {"rx_links": links}
     if down:
         log = _board_run(board_command, rf_debug.LINK_DEBUG_LOG_COMMAND)
         print("[rf] RX link(s) down; transceiver/JESD kernel log:\n{}".format(log))
-        rf_utils.write_report(
-            {"rx_links": links, "kernel_log": log},
-            os.path.join(HERE, "boot_logs", "rx_link_debug.json"),
-        )
+        report["kernel_log"] = log
+        report["link_drop_state"] = rf_debug.link_drop_state(board_command)
+        _print_board_state("at RX link drop", report["link_drop_state"])
+    else:
+        # the same reads on healthy links, to compare a drop against
+        report["baseline_state"] = rf_debug.link_drop_state(board_command)
+    report["dyndbg"] = _board_run(board_command, rf_debug.DYNDBG_CHECK_COMMAND)
+    rf_utils.write_report(report, os.path.join(HERE, "boot_logs", "rx_link_debug.json"))
     assert links, "no RX JESD link status found on the board"
     assert not down, "RX JESD link(s) not in DATA: {}".format(down)
 

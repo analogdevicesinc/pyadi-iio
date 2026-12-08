@@ -76,6 +76,13 @@ def pytest_addoption(parser):
         help="Time budget of the buffer stress tests, in seconds (default 600)",
     )
     _add_safe(
+        "--dyndbg-pre-selmap",
+        default="",
+        help="Comma-separated kernel source files (e.g. ad9088_mcs.c,adf4030.c) "
+        "whose dynamic debug messages are switched on before every SelectMAP "
+        "boot, through the BootSelMap pre_load_commands (needs the debug kernel)",
+    )
+    _add_safe(
         "--boot-repeats",
         type=int,
         default=0,
@@ -145,6 +152,32 @@ def _labgrid_configured(config) -> bool:
     )
 
 
+def _add_dyndbg_pre_load(config, strategy):
+    """Append the ``--dyndbg-pre-selmap`` command to the strategy's pre-load list.
+
+    The strategy runs ``pre_load_commands`` over ssh right before the SelectMAP
+    script programs the FPGA and applies the overlay, i.e. before the drivers
+    named here probe; every later boot of the session (test_boot_repeat.py)
+    runs them again. Commands the env yaml already has are kept.
+    """
+    files = [f.strip() for f in config.getoption("--dyndbg-pre-selmap").split(",")]
+    files = [f for f in files if f]
+    if not files or not hasattr(strategy, "pre_load_commands"):
+        return
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import rf_debug
+
+    command = rf_debug.dyndbg_command(files)
+    existing = strategy.pre_load_commands or []
+    if isinstance(existing, str):
+        existing = [existing]
+    if command not in existing:
+        strategy.pre_load_commands = list(existing) + [command]
+    print("[conftest] pre-load command for dynamic debug: {}".format(command))
+
+
 @pytest.fixture(scope="session")
 def board(request):
     """Boot the DUT once for the whole test session and yield the labgrid target.
@@ -158,6 +191,7 @@ def board(request):
         pytest.skip("No labgrid environment configured (--lg-env or LG_ENV)")
     target = request.getfixturevalue("target")
     strategy = request.getfixturevalue("strategy")
+    _add_dyndbg_pre_load(request.config, strategy)
     strategy.transition("shell")
 
     yield target
