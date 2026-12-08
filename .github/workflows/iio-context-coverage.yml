@@ -1,39 +1,28 @@
 name: IIO Context Coverage
 
+# Runs PR code with a read-only token. The PR comment is posted by
+# iio-context-coverage-comment.yml (workflow_run), which only reads the
+# report artifact uploaded here and never checks out or executes PR code.
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
 
 permissions:
-  pull-requests: write
   contents: read
 
 jobs:
   detect-new-classes:
     runs-on: ubuntu-22.04
-    # Fork PRs are gated by the `external-pr` GitHub environment, which
-    # requires a maintainer to manually review and approve every run before
-    # any code from the PR head is checked out or executed. Do not remove
-    # the environment gate below without re-evaluating this suppression.
-    # codeql[actions/unsafe-checkout]
-    environment:
-      name: ${{ github.event.pull_request.head.repo.fork && 'external-pr' || 'internal-pr' }}
     outputs:
       has_new_classes: ${{ steps.detect.outputs.has_new_classes }}
       hardware_names: ${{ steps.detect.outputs.hardware_names }}
       new_classes: ${{ steps.detect.outputs.new_classes }}
     steps:
-      # allow-unsafe-pr-checkout relies on the `external-pr` required-reviewers rule
-      # codeql[actions/unsafe-checkout] manual review required via `external-pr` environment approval gate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
           fetch-depth: 0
           persist-credentials: false
-          allow-unsafe-pr-checkout: true
-      # origin is the PR head repo (possibly a fork), so fetch the base branch
-      # from this repository into the ref detect_new_classes.py reads
+      # Make sure the base branch ref that detect_new_classes.py diffs against exists
       - name: Fetch base branch
         run: git fetch --no-tags https://github.com/${{ github.repository }}.git +refs/heads/${{ github.event.pull_request.base.ref }}:refs/remotes/origin/${{ github.event.pull_request.base.ref }}
       - name: Set up Python 3.11
@@ -50,22 +39,10 @@ jobs:
     runs-on: ubuntu-22.04
     needs: detect-new-classes
     if: needs.detect-new-classes.outputs.has_new_classes == 'true'
-    # Fork PRs are gated by the `external-pr` GitHub environment, which
-    # requires a maintainer to manually review and approve every run before
-    # any code from the PR head is checked out or executed. Do not remove
-    # the environment gate below without re-evaluating this suppression.
-    # codeql[actions/unsafe-checkout]
-    environment:
-      name: ${{ github.event.pull_request.head.repo.fork && 'external-pr' || 'internal-pr' }}
     steps:
-      # allow-unsafe-pr-checkout relies on the `external-pr` required-reviewers rule
-      # codeql[actions/unsafe-checkout] manual review required via `external-pr` environment approval gate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
           persist-credentials: false
-          allow-unsafe-pr-checkout: true
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
@@ -83,20 +60,29 @@ jobs:
           pytest -vs --emu --iio-coverage --cov=adi -k 'not prod' --skip-scan
       - name: Generate filtered coverage report
         id: coverage-report
+        env:
+          HARDWARE_NAMES: ${{ needs.detect-new-classes.outputs.hardware_names }}
+          NEW_CLASSES: ${{ needs.detect-new-classes.outputs.new_classes }}
         run: |
           python .github/scripts/format_coverage_report.py \
-            --hardware-names '${{ needs.detect-new-classes.outputs.hardware_names }}' \
-            --new-classes '${{ needs.detect-new-classes.outputs.new_classes }}' \
+            --hardware-names "$HARDWARE_NAMES" \
+            --new-classes "$NEW_CLASSES" \
             --coverage-folder iio_coverage_results \
             --fail-under 75 \
             --output coverage_pr_comment.md
-      - name: Post coverage report as PR comment
-        # Always post the report, even when the coverage threshold check fails,
-        # so reviewers can see which attributes are untested.
+      # Upload the report even when the coverage threshold check fails so the
+      # comment workflow can show reviewers which attributes are untested.
+      - name: Save PR number for the comment workflow
         if: always() && hashFiles('coverage_pr_comment.md') != ''
-        uses: mshick/add-pr-comment@v2
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: echo "$PR_NUMBER" > pr_number
+      - name: Upload coverage report
+        if: always() && hashFiles('coverage_pr_comment.md') != ''
+        uses: actions/upload-artifact@v4
         with:
-          message-id: iio-context-coverage
-          message-path: coverage_pr_comment.md
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue: ${{ github.event.pull_request.number }}
+          name: iio-coverage-report
+          path: |
+            coverage_pr_comment.md
+            pr_number
+          retention-days: 7
