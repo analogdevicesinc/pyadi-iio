@@ -14,6 +14,7 @@ statistic is what a fix has to change).
 
 import os
 import time
+import traceback
 
 import pytest
 
@@ -39,6 +40,13 @@ def _one_boot(index, board_command, fallback_uri, debug_hdl):
     error = rf_debug.wait_for_iiod(uri)
     if error:
         entry["error"] = "iiod not ready: {}".format(error)
+        return entry
+    devices = rf_debug.wait_for_iio_devices(uri, board_command)
+    entry["iio_devices"] = devices
+    if devices.get("missing"):
+        entry["error"] = "IIO device(s) {} not in the context: {}".format(
+            devices["missing"], devices
+        )
         return entry
     bench = Bench(uri)
     try:
@@ -73,7 +81,11 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             entry = _one_boot(index, board_command, rf_uri, debug_hdl)
             entry["boot_s"] = boot_s
         except Exception as exc:  # one bad boot must not lose the others
-            entry = {"boot": index, "error": "{}: {}".format(type(exc).__name__, exc)}
+            entry = {
+                "boot": index,
+                "error": "{}: {}".format(type(exc).__name__, exc),
+                "traceback": traceback.format_exc(limit=-6),
+            }
         failed_in_a_row = failed_in_a_row + 1 if "error" in entry else 0
         report["boots"].append(entry)
         rf_utils.write_report(report, REPORT_PATH)
@@ -102,6 +114,15 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             s: sum(s in d for d in dead.values()) for s in rf_debug.SIDES
         },
         "revived_by_knob": sum(len(b.get("revived_by_knob", [])) for b in boots),
+        "revived_by_offload_reset_alone": sum(
+            len(b.get("revived_by_offload_reset_alone", [])) for b in boots
+        ),
+        "knob_steps_that_revived": [
+            "{}{}:{}".format(b["boot"], side, knob["revived_by"])
+            for b in boots
+            for side, knob in sorted((b.get("knob") or {}).items())
+            if knob.get("revived_by")
+        ],
     }
     rf_utils.write_report(report, REPORT_PATH)
     print("[boot repeat] {}".format(report["summary"]))

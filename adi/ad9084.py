@@ -94,9 +94,14 @@ class ad9084(rx_tx, context_manager, sync_start, sync_start_b):
             tx1_device_name: Name of TX1 device driver. Default is 'axi-ad9084-tx-hpc'
             tx2_device_name: Name of TX2 device driver. Default is 'axi-ad9084-tx-b'
         """
-        # Reset default channel lists
+        # Reset default channel lists. Every list the code below appends to
+        # must be reset here: the class-level defaults are shared, so a list
+        # left out grows by one copy of its channels per instance.
         self._rx_channel_names = []
+        self._rx2_channel_names = []
         self._tx_channel_names = []
+        self._tx2_channel_names = []
+        self._dds2_channel_names = []
         self._tx_control_channel_names = []
         self._rx_coarse_ddc_channel_names = []
         self._tx_coarse_duc_channel_names = []

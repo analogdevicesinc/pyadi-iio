@@ -16,17 +16,27 @@ and record every buffer operation:
   also means "correct data".
 
 Sides that deliver no samples before the stress starts are recorded and left
-out (the dead-at-boot fault is the subject of test_rx_reset_debug.py). A side
-that stops delivering during a case is recorded with its first failure,
-board state and, on the reset debug bitstream, probe readings, and is left out
-of the rest of the run. The libiio timeout is cut to ``TIMEOUT_MS`` so the
-budget holds.
+out (the dead-at-boot fault is the subject of test_rx_reset_debug.py). The
+first failure of a side is recorded with board state and, on the reset debug
+bitstream, probe readings. After every failure the side is re-checked with a
+plain capture (``RECHECK_SIZE``, every channel): if that works the side stays
+in the run, so one bad operation does not hide the rest; if it does not, or
+the side reaches ``MAX_FAILURES_PER_SIDE``, the side is left out. A size that
+keeps failing on a side whose re-checks pass (``MAX_FAILURES_PER_SIZE``) is
+set aside for that side instead. The libiio
+timeout is cut to ``TIMEOUT_MS`` so the budget holds.
+
+Every capture except the integrity ones is also checked for stale data: all
+samples zero, or the first samples identical to an earlier capture on the same
+side. The kernel completes a block it cannot hand to the DMA without moving
+any data, so such a capture "works" and returns old memory.
 
 Enabled with ``--rf-stress``; budget ``--rf-stress-budget-s`` (split equally
 between the cases). Results: ``boot_logs/rf_stress.json`` and latency
 histograms in ``images/``.
 """
 
+import collections
 import contextlib
 import os
 import random
@@ -48,7 +58,14 @@ pytestmark = pytest.mark.stage(80)
 TIMEOUT_MS = 3000
 # Samples per channel. The RX data offload holds 32 k samples per converter
 # (RX_KS_PER_CHANNEL=32), so 32768 is the largest size with every channel on.
-SIZES = (1000, 1024, 4096, 12345, 16384, 32768)
+# Every size is a multiple of SIZE_MULTIPLE samples, i.e. of 128 bytes per
+# enabled channel (4 bytes per I/Q sample): run 47935555290 showed RX blocks
+# whose byte length is not a multiple of the DMA bus width never start (1000
+# samples on one channel, 4000 bytes: timeout) or complete without data (12345
+# samples). Those are a kernel DMA alignment issue, not the data path under test.
+SIZE_MULTIPLE = 32
+SIZES = (1024, 1056, 4096, 12352, 16384, 32768)
+assert all(size % SIZE_MULTIPLE == 0 for size in SIZES)
 TX_SIZES = (1024, 4096, 12288, 16384, 32768)
 KERNEL_BUFFER_COUNTS = (1, 2, 4)
 DEFAULT_KERNEL_BUFFERS = 4
@@ -61,6 +78,14 @@ CASES = (
     "integrity",
 )
 MAX_RECORDED_FAILURES = 20
+# A size that fails this often on a side whose re-checks pass is set aside
+# for that side (recorded in "set_aside_sizes"); the side carries on.
+MAX_FAILURES_PER_SIZE = 5
+# Safety net for the budget: a side is left out after this many failures.
+MAX_FAILURES_PER_SIDE = 100
+RECHECK_SIZE = 16384
+STALE_PREFIX_SAMPLES = 64
+STALE_HISTORY = 64
 MAX_LOGGED_OPERATIONS = 20000
 INTEGRITY_SIZE = 16384
 INTEGRITY_MIN_SNR_DB = 30.0
@@ -80,12 +105,17 @@ class Stress:
         self.rng = random.Random(seed)
         self.lock = threading.Lock()
         self.failed_sides = set()
+        self.failures_per_side = {}
+        self.failures_per_size = {}  # (side, size) -> count
+        self.set_aside = {}  # side -> sizes no longer used on it
+        self.recent = {}  # side -> deque of capture fingerprints (stale check)
         self.report = {
             "seed": seed,
             "budget_s": budget_s,
             "timeout_ms": TIMEOUT_MS,
             "sizes": SIZES,
             "cases": {},
+            "rechecks": [],
         }
         set_timeout(bench.dev, TIMEOUT_MS)
 
@@ -110,7 +140,8 @@ class Stress:
             {"operations": 0, "failures": 0, "latency_s": [], "failure_details": []},
         )
 
-    def record(self, case_name, side, latency_s, error=None, **detail):
+    def record(self, case_name, side, latency_s, error=None, dev=None, **detail):
+        """Log one operation. After a failure, re-check the side (see module doc)."""
         with self.lock:
             entry = self.case(case_name)
             entry["operations"] += 1
@@ -118,14 +149,12 @@ class Stress:
             # against the sizes and channel masks that worked.
             log = entry.setdefault("log", [])
             if len(log) < MAX_LOGGED_OPERATIONS:
-                log.append(
-                    dict(
-                        detail,
-                        side=side,
-                        ms=round(latency_s * 1e3, 2),
-                        ok=error is None,
-                    )
+                operation = dict(
+                    detail, side=side, ms=round(latency_s * 1e3, 2), ok=error is None
                 )
+                if error is not None:
+                    operation["error"] = error[:120]
+                log.append(operation)
             if error is None:
                 entry["latency_s"].append(round(latency_s, 4))
                 return
@@ -135,10 +164,74 @@ class Stress:
             )
             if len(entry["failure_details"]) < MAX_RECORDED_FAILURES:
                 entry["failure_details"].append(detail)
-            first_on_side = side not in self.failed_sides
-            self.failed_sides.add(side)
+            count = self.failures_per_side.get(side, 0) + 1
+            self.failures_per_side[side] = count
+            first_on_side = count == 1
         if first_on_side:
             self.first_failure(case_name, side, detail)
+        if count >= MAX_FAILURES_PER_SIDE:
+            self.drop_side(side, "{} failures".format(count))
+        elif self.recheck(dev or self.bench.dev, case_name, side):
+            self.count_size_failure(side, detail.get("size"))
+
+    def count_size_failure(self, side, size):
+        if size is None:
+            return
+        with self.lock:
+            key = (side, size)
+            self.failures_per_size[key] = self.failures_per_size.get(key, 0) + 1
+            if self.failures_per_size[key] < MAX_FAILURES_PER_SIZE:
+                return
+            sizes = self.set_aside.setdefault(side, [])
+            if size in sizes:
+                return
+            sizes.append(size)
+            self.report["set_aside_sizes"] = {
+                k: sorted(v) for k, v in self.set_aside.items()
+            }
+        print(
+            "[stress] side {}: size {} set aside after {} failures".format(
+                side, size, MAX_FAILURES_PER_SIZE
+            )
+        )
+        if not self.sizes(side):
+            self.drop_side(side, "every size set aside")
+
+    def sizes(self, side):
+        """The stress sizes still in use on ``side``."""
+        return [s for s in SIZES if s not in self.set_aside.get(side, ())]
+
+    def recheck(self, dev, case_name, side):
+        """Plain capture after a failure: keep the side if it still delivers."""
+        channels = [p.index for p in self.side_ports(side)]
+        latencies, error, _ = self.read(
+            dev, side, channels, RECHECK_SIZE, kernel_buffers=DEFAULT_KERNEL_BUFFERS
+        )
+        with self.lock:
+            self.report["rechecks"].append(
+                {
+                    "case": case_name,
+                    "side": side,
+                    "ok": error is None,
+                    "error": error,
+                    "ms": round(latencies[0] * 1e3, 2) if latencies else None,
+                }
+            )
+        if error is not None:
+            self.drop_side(
+                side, "re-check after a {} failure: {}".format(case_name, error)
+            )
+        return error is None
+
+    def drop_side(self, side, reason):
+        with self.lock:
+            if side in self.failed_sides:
+                return
+            self.failed_sides.add(side)
+            self.report.setdefault("dropped_sides", {})[side] = reason
+        print(
+            "[stress] side {} left out of the rest of the run: {}".format(side, reason)
+        )
 
     def first_failure(self, case_name, side, detail):
         """Board state at the first failure of a side (outside the lock)."""
@@ -163,11 +256,39 @@ class Stress:
 
     # -- buffers ---------------------------------------------------------
 
-    def read(self, dev, side, channels, size, refills=1, kernel_buffers=None):
+    def stale_reason(self, side, data):
+        """Why ``data`` looks like no new samples arrived, or None."""
+        arrays = [np.asarray(a) for a in (data if isinstance(data, list) else [data])]
+        if any(a.size == 0 for a in arrays):
+            return "stale data: empty capture"
+        if not any(np.any(a) for a in arrays):
+            return "stale data: every sample zero"
+        prints = [a[:STALE_PREFIX_SAMPLES].tobytes() for a in arrays]
+        with self.lock:
+            seen = self.recent.setdefault(side, collections.deque(maxlen=STALE_HISTORY))
+            repeated = any(p in seen for p in prints)
+            seen.extend(prints)
+        if repeated:
+            return "stale data: first {} samples identical to an earlier capture".format(
+                STALE_PREFIX_SAMPLES
+            )
+        return None
+
+    def read(
+        self,
+        dev,
+        side,
+        channels,
+        size,
+        refills=1,
+        kernel_buffers=None,
+        check_stale=True,
+    ):
         """Create a buffer on ``side``, refill it ``refills`` times, destroy it.
 
         Returns ``(latencies, error, last data)``; latencies are per refill
-        (the first includes the buffer creation).
+        (the first includes the buffer creation). With ``check_stale`` a
+        refill that returns stale data (:meth:`stale_reason`) is an error.
         """
         prefix = "rx" if self.side_buffer(side) == 1 else "rx2"
         getattr(dev, prefix + "_destroy_buffer")()
@@ -186,6 +307,10 @@ class Stress:
                 start = time.monotonic()
                 data = read()
                 latencies.append(time.monotonic() - start)
+                if check_stale:
+                    error = self.stale_reason(side, data)
+                    if error:
+                        break
         except OSError as exc:
             error = "{}: {}".format(type(exc).__name__, exc)
         finally:
@@ -201,7 +326,10 @@ class Stress:
 
     def churn_once(self, dev, case_name, side, rng=None):
         rng = rng or self.rng
-        size = rng.choice(SIZES)
+        sizes = self.sizes(side)
+        if not sizes:
+            return False
+        size = rng.choice(sizes)
         indices = [p.index for p in self.side_ports(side)]
         channels = sorted(rng.sample(indices, rng.randint(1, len(indices))))
         latencies, error, _ = self.read(dev, side, channels, size)
@@ -210,6 +338,7 @@ class Stress:
             side,
             latencies[0] if latencies else 0.0,
             error,
+            dev=dev,
             size=size,
             channels=channels,
         )
@@ -291,6 +420,9 @@ def _finish(request, stress, case_name, record_property):
         else None,
         "latency_ms_max": round(max(latencies) * 1e3, 2) if latencies else None,
         "by_size": by_size(entry.get("log", [])),
+        "stale": sum(
+            1 for op in entry.get("log", []) if op.get("error", "").startswith("stale")
+        ),
     }
     entry["summary"] = summary
     stress.save()
@@ -370,19 +502,21 @@ def test_stress_back_to_back(request, stress, record_property):
         try:
             while time.monotonic() < side_deadline:
                 start = time.monotonic()
-                read()
+                data = read()
+                latency = time.monotonic() - start
+                stale = stress.stale_reason(side, data)
+                if stale:
+                    error = stale
+                    break
                 stress.record(
-                    "back_to_back",
-                    side,
-                    time.monotonic() - start,
-                    size=16384,
-                    channels=channels,
+                    "back_to_back", side, latency, size=16384, channels=channels
                 )
         except OSError as exc:
             error = "{}: {}".format(type(exc).__name__, exc)
         finally:
             getattr(dev, prefix + "_destroy_buffer")()
         if error is not None:
+            # after the buffer is destroyed, so the re-check gets a fresh one
             stress.record(
                 "back_to_back", side, 0.0, error, size=16384, channels=channels
             )
@@ -396,7 +530,10 @@ def test_stress_kernel_buffers(request, stress, record_property):
         while time.monotonic() < deadline and stress.usable_sides():
             for count in KERNEL_BUFFER_COUNTS:
                 for side in stress.usable_sides():
-                    size = stress.rng.choice(SIZES)
+                    sizes = stress.sizes(side)
+                    if not sizes:
+                        continue
+                    size = stress.rng.choice(sizes)
                     channels = stress.random_channels(side)
                     latencies, error, _ = stress.read(
                         dev, side, channels, size, refills=3, kernel_buffers=count
@@ -548,8 +685,10 @@ def test_stress_integrity(request, stress, record_property):
             ) and side not in stress.failed_sides:
                 rounds += 1
                 for port in stress.side_ports(side):
+                    # No stale check: a looped-back coherent tone can repeat
+                    # sample for sample; the tone fit checks these captures.
                     latencies, error, data = stress.read(
-                        bench.dev, side, [port.index], INTEGRITY_SIZE
+                        bench.dev, side, [port.index], INTEGRITY_SIZE, check_stale=False
                     )
                     if error is not None:
                         stress.record("integrity", side, 0.0, error, port=port.name)

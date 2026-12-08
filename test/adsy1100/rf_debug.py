@@ -165,6 +165,46 @@ def pulse_rstgen(board_command, side, which=CONTROL_RX_RESET):
     return board_command(control_command(side, which, 0, CONTROL_CLEAR, 0))
 
 
+# RX data offload of each side (debugfs directory of the data offload driver).
+OFFLOAD_DIR = {
+    "A": "/sys/kernel/debug/adi_axi_data_offload/data_offload_rx",
+    "B": "/sys/kernel/debug/adi_axi_data_offload/data_offload_rx_b",
+}
+_OFFLOAD_STATE = (
+    'echo "resetn=$(cat {d}/resetn) write=$(cat {d}/fsm_debug_state_write) '
+    'read=$(cat {d}/fsm_debug_state_read)"'
+)
+
+
+def offload_state_command(side):
+    return _OFFLOAD_STATE.format(d=OFFLOAD_DIR[side])
+
+
+def offload_reset_command(side):
+    """Soft reset of one side's RX data offload, then its state."""
+    d = OFFLOAD_DIR[side]
+    return "echo 0 > {d}/resetn; sleep 0.1; echo 1 > {d}/resetn; {state}".format(
+        d=d, state=offload_state_command(side)
+    )
+
+
+def reset_offload(board_command, side):
+    return board_command(offload_reset_command(side))
+
+
+# The knob experiment, in order. A side held by its reset generator should
+# not come back from the offload reset alone (the packer stays in reset), nor
+# from the generator pulse alone (the run 47935555290 result: the offload
+# write side stays stuck after the packer reset is released), but should come
+# back when the offload is reset after the pulse.
+KNOB_STEPS = (
+    "offload_reset",
+    "rstgen_pulse",
+    "rstgen_pulse_then_offload_reset",
+)
+KNOB_REVIVAL_STEPS = ("rstgen_pulse", "rstgen_pulse_then_offload_reset")
+
+
 def dead_sides(capture_errors):
     """Sides (``"A"``/``"B"``) that delivered no samples, from capture errors."""
     return sorted({name[0] for name in capture_errors})
@@ -180,10 +220,13 @@ def capture_status(bench):
 def boot_check(bench, board_command, debug_hdl, knob=True):
     """Which RX sides deliver samples, the probes, and the reset generator knob.
 
-    With the debug bitstream, every dead side gets its RX reset generator
-    pulsed and is captured again: if that revives it, the side was held in
-    reset by the generator. One healthy side also gets the pulse, to show the
-    knob does not break a working side.
+    With the debug bitstream, every dead side goes through :data:`KNOB_STEPS`
+    with a capture after each step, stopping at the first step that revives
+    it: the offload reset alone (control), the RX reset generator pulse alone,
+    and the offload reset after the pulse. A side revived by a step that
+    includes the pulse, and not by the offload reset alone, was held in reset
+    by its generator. One healthy side also gets every step, to show they do
+    not break a working side.
     """
     result = {"time": time.strftime("%Y-%m-%dT%H:%M:%S")}
     if debug_hdl and board_command is not None:
@@ -202,21 +245,54 @@ def boot_check(bench, board_command, debug_hdl, knob=True):
     pulsed = dead + healthy[:1]
     knob_results = {}
     for side in pulsed:
-        entry = {"dead_before": side in dead}
-        entry["pulse_output"] = pulse_rstgen(board_command, side)
-        entry["probe_after_pulse"] = read_probe(board_command, side)
-        _, errors_after = capture_status(bench)
-        entry["dead_after"] = side in dead_sides(errors_after)
-        entry["probe_after_capture"] = read_probe(board_command, side, samples=1)
-        knob_results[side] = entry
+        knob_results[side] = knob_steps(bench, board_command, side, side in dead)
     result["knob"] = knob_results
     result["revived_by_knob"] = sorted(
-        s for s, e in knob_results.items() if e["dead_before"] and not e["dead_after"]
+        s for s, e in knob_results.items() if e["revived_by"] in KNOB_REVIVAL_STEPS
+    )
+    result["revived_by_offload_reset_alone"] = sorted(
+        s for s, e in knob_results.items() if e["revived_by"] == "offload_reset"
     )
     result["broken_by_knob"] = sorted(
-        s for s, e in knob_results.items() if not e["dead_before"] and e["dead_after"]
+        s for s, e in knob_results.items() if e["broke_at"] is not None
     )
     return result
+
+
+def knob_steps(bench, board_command, side, dead_before):
+    """Run :data:`KNOB_STEPS` on one side, capturing every RX port after each."""
+    entry = {
+        "dead_before": dead_before,
+        "offload_state_before": board_command(offload_state_command(side)),
+        "steps": [],
+        "revived_by": None,
+        "broke_at": None,
+    }
+    dead = dead_before
+    for step in KNOB_STEPS:
+        record = {"step": step}
+        if step == "offload_reset":
+            record["output"] = reset_offload(board_command, side)
+        elif step == "rstgen_pulse":
+            record["output"] = pulse_rstgen(board_command, side)
+            record["probe_after_pulse"] = read_probe(board_command, side)
+            record["offload_state"] = board_command(offload_state_command(side))
+        else:
+            record["output"] = pulse_rstgen(board_command, side)
+            record["offload_reset"] = reset_offload(board_command, side)
+        _, errors = capture_status(bench)
+        record["dead_after"] = side in dead_sides(errors)
+        record["probe_after_capture"] = read_probe(board_command, side, samples=1)
+        entry["steps"].append(record)
+        if dead and not record["dead_after"]:
+            entry["revived_by"] = step
+            dead = False
+            break  # revived: the later steps would only muddy which one did it
+        if not dead_before and record["dead_after"] and entry["broke_at"] is None:
+            entry["broke_at"] = step
+        dead = record["dead_after"]
+    entry["dead_after"] = dead
+    return entry
 
 
 def summarize(result):
@@ -231,8 +307,13 @@ def summarize(result):
                 parts.append("{} {}: {}".format(side, key, text))
     if "knob" in result:
         parts.append(
-            "knob revived: {}; knob broke: {}".format(
-                ",".join(result["revived_by_knob"]) or "none",
+            "knob revived: {}; offload reset alone revived: {}; knob broke: {}".format(
+                ",".join(
+                    "{} ({})".format(s, result["knob"][s]["revived_by"])
+                    for s in result["revived_by_knob"]
+                )
+                or "none",
+                ",".join(result.get("revived_by_offload_reset_alone", [])) or "none",
                 ",".join(result["broken_by_knob"]) or "none",
             )
         )
@@ -292,6 +373,69 @@ def board_uri(board_command):
         if token.count(".") == 3:
             return "ip:" + token
     return None
+
+
+# Buffer devices adi.ad9084 needs for both sides. Without the side B ones it
+# falls back to a single link and has no ``_rx2``/``_tx2`` (runs 47878944902
+# and 47935555290 lost boots to "'ad9084' object has no attribute '_rx2'").
+REQUIRED_IIO_DEVICES = (
+    "axi-ad9084-rx-hpc",
+    "axi-ad9084-tx-hpc",
+    "axi-ad9084b-rx-b",
+    "axi-ad9084-tx-b",
+)
+IIO_DEVICE_LIST_COMMAND = "cat /sys/bus/iio/devices/iio:device*/name 2>/dev/null"
+IIOD_RESTART_COMMAND = "systemctl restart iiod.service; sleep 3; echo iiod restarted"
+
+
+def context_devices(uri):
+    """Names of the IIO devices a fresh context at ``uri`` lists."""
+    import iio
+
+    ctx = iio.Context(uri)
+    try:
+        return sorted(d.name or d.id for d in ctx.devices)
+    finally:
+        del ctx
+
+
+def wait_for_iio_devices(uri, board_command=None, timeout_s=30.0):
+    """Wait until a context at ``uri`` has every :data:`REQUIRED_IIO_DEVICES`.
+
+    If they are still missing after ``timeout_s``, records what the kernel
+    has (sysfs), restarts iiod once and checks again. Returns a dict with the
+    context's devices, what is ``missing`` (empty when all are there) and what
+    was done.
+    """
+    result = {"attempts": 0}
+    for restart in (False, True):
+        if restart:
+            if board_command is None:
+                break
+            result["sysfs_devices"] = board_command(IIO_DEVICE_LIST_COMMAND)
+            result["iiod_restart"] = board_command(IIOD_RESTART_COMMAND)
+            error = wait_for_iiod(uri)
+            if error:
+                result["missing"] = list(REQUIRED_IIO_DEVICES)
+                result["error"] = "iiod not ready after restart: {}".format(error)
+                return result
+        deadline = time.time() + timeout_s
+        while True:
+            result["attempts"] += 1
+            try:
+                names = context_devices(uri)
+            except Exception as exc:
+                names = []
+                result["error"] = "{}: {}".format(type(exc).__name__, exc)
+            missing = [n for n in REQUIRED_IIO_DEVICES if n not in names]
+            result.update({"devices": names, "missing": missing})
+            if not missing or time.time() >= deadline:
+                break
+            time.sleep(2.0)
+        if not missing:
+            result.pop("error", None)
+            return result
+    return result
 
 
 def wait_for_iiod(uri, timeout_s=60.0):

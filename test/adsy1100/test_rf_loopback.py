@@ -103,10 +103,13 @@ class Bench:
 
     def _discover_ports(self, output):
         dev = self.dev
+        # Without the side B devices adi.ad9084 has no _rx2/_tx2; its side B
+        # name lists then must not be used (they are not this context's).
+        has_b = hasattr(dev, "_tx2" if output else "_rx2")
         if output:
-            buffers = [dev._tx_channel_names, dev._tx2_channel_names]
+            buffers = [dev._tx_channel_names, dev._tx2_channel_names if has_b else []]
         else:
-            buffers = [dev._rx_channel_names, dev._rx2_channel_names]
+            buffers = [dev._rx_channel_names, dev._rx2_channel_names if has_b else []]
         counts = [len(names) // 2 for names in buffers]
         ports = []
         per_side = collections.Counter()
