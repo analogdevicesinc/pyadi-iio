@@ -5,7 +5,7 @@ Supported Devices
 
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    adi.QuadMxFE_multi
    adi.ad2s1210
