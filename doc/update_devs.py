@@ -133,7 +133,7 @@ def update_devs():
         "",
         "",
         ".. toctree::",
-        "   :maxdepth: 2",
+        "   :maxdepth: 1",
         "",
     ]
     for dev_name in device_names:

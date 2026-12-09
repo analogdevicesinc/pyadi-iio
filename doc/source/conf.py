@@ -62,6 +62,9 @@ templates_path = ["_templates"]
 # This pattern also affects html_static_path and html_extra_path.
 exclude_patterns: List[str] = []
 
+# Keep autodoc classes/properties out of page TOCs so only section headings appear
+toc_object_entries = False
+
 # Configuration of sphinx.ext.coverage
 coverage_show_missing_items = True
 coverage_ignore_classes = ["phy"]
