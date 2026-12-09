@@ -10,7 +10,7 @@ from adi.sync_start import sync_start
 
 
 class ad9371(rx_tx, context_manager, sync_start):
-    """ AD9371 Transceiver """
+    """AD9371 Transceiver."""
 
     _complex_data = True
     _rx_channel_names = ["voltage0_i", "voltage0_q", "voltage1_i", "voltage1_q"]
@@ -22,11 +22,12 @@ class ad9371(rx_tx, context_manager, sync_start):
         self, uri="", username="root", password="analog", disable_jesd_control=False
     ):
         """Initialize AD9371 interface class.
+
         Args:
             uri (str): URI of target platform with AD9371
             username (str): SSH username for target board. Required for JESD monitoring
             password (str): SSH password for target board. Required for JESD monitoring
-            disable_jesd_control (bool): Disable JESD status monitoring over SSH
+            disable_jesd_control (bool): Disable JESD status monitoring over SSH.
         """
         context_manager.__init__(self, uri, self._device_name)
 
@@ -46,7 +47,8 @@ class ad9371(rx_tx, context_manager, sync_start):
     @property
     def ensm_mode(self):
         """ensm_mode: Enable State Machine State Allows real time control over
-        the current state of the device. Options are: radio_on, radio_off"""
+        the current state of the device. Options are: radio_on, radio_off.
+        """
         return self._get_iio_dev_attr_str("ensm_mode")
 
     @ensm_mode.setter
@@ -55,8 +57,10 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def gain_control_mode(self):
-        """gain_control_mode: Mode of receive path AGC. Options are:
-        automatic, hybrid, manual"""
+        """gain_control_mode: Mode of receive path AGC.
+
+        Options are: automatic, hybrid, manual.
+        """
         return self._get_iio_attr_str("voltage0", "gain_control_mode", False)
 
     @gain_control_mode.setter
@@ -65,7 +69,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_quadrature_tracking_en_chan0(self):
-        """Enable Quadrature tracking calibration for RX1"""
+        """Enable Quadrature tracking calibration for RX1."""
         return self._get_iio_attr("voltage0", "quadrature_tracking_en", False)
 
     @rx_quadrature_tracking_en_chan0.setter
@@ -74,7 +78,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_quadrature_tracking_en_chan1(self):
-        """Enable Quadrature tracking calibration for RX2"""
+        """Enable Quadrature tracking calibration for RX2."""
         return self._get_iio_attr("voltage1", "quadrature_tracking_en", False)
 
     @rx_quadrature_tracking_en_chan1.setter
@@ -83,8 +87,10 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_hardwaregain_chan0(self):
-        """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        """rx_hardwaregain: Gain applied to RX path channel 0.
+
+        Only applicable when gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage0", "hardwaregain", False)
 
     @rx_hardwaregain_chan0.setter
@@ -94,8 +100,10 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_hardwaregain_chan1(self):
-        """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        """rx_hardwaregain: Gain applied to RX path channel 1.
+
+        Only applicable when gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage1", "hardwaregain", False)
 
     @rx_hardwaregain_chan1.setter
@@ -105,7 +113,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_temp_comp_gain_chan0(self):
-        """rx_temp_comp_gain_chan0: """
+        """rx_temp_comp_gain_chan0."""
         return self._get_iio_attr("voltage0", "temp_comp_gain", False)
 
     @rx_temp_comp_gain_chan0.setter
@@ -114,7 +122,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_temp_comp_gain_chan1(self):
-        """rx_temp_comp_gain_chan1: """
+        """rx_temp_comp_gain_chan1."""
         return self._get_iio_attr("voltage1", "temp_comp_gain", False)
 
     @rx_temp_comp_gain_chan1.setter
@@ -123,7 +131,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def tx_quadrature_tracking_en_chan0(self):
-        """Enable Quadrature tracking calibration for TX1"""
+        """Enable Quadrature tracking calibration for TX1."""
         return self._get_iio_attr("voltage0", "quadrature_tracking_en", True)
 
     @tx_quadrature_tracking_en_chan0.setter
@@ -132,7 +140,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def tx_quadrature_tracking_en_chan1(self):
-        """Enable Quadrature tracking calibration for TX2"""
+        """Enable Quadrature tracking calibration for TX2."""
         return self._get_iio_attr("voltage1", "quadrature_tracking_en", True)
 
     @tx_quadrature_tracking_en_chan1.setter
@@ -141,7 +149,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def tx_hardwaregain_chan0(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 0"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 0."""
         return self._get_iio_attr("voltage0", "hardwaregain", True)
 
     @tx_hardwaregain_chan0.setter
@@ -150,7 +158,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def tx_hardwaregain_chan1(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 1"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 1."""
         return self._get_iio_attr("voltage1", "hardwaregain", True)
 
     @tx_hardwaregain_chan1.setter
@@ -159,17 +167,17 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_rf_bandwidth(self):
-        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path"""
+        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", False)
 
     @property
     def tx_rf_bandwidth(self):
-        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path"""
+        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", True)
 
     @property
     def rx_enable_dec8(self):
-        """rx_enable_dec8: Enable x8 decimation filter in RX path"""
+        """rx_enable_dec8: Enable x8 decimation filter in RX path."""
         try:
             avail = self._get_iio_attr_str(
                 "voltage0_i", "sampling_frequency_available", False, self._rxadc
@@ -203,7 +211,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def tx_enable_int8(self):
-        """tx_enable_int8: Enable x8 interpolation filter in TX path"""
+        """tx_enable_int8: Enable x8 interpolation filter in TX path."""
         try:
             avail = self._get_iio_attr_str(
                 "voltage0", "sampling_frequency_available", True, self._txdac
@@ -235,31 +243,34 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def rx_sample_rate(self):
-        """rx_sample_rate: Sample rate RX path in samples per second
-            This value will reflect the correct value when 8x decimator is enabled
+        """rx_sample_rate: Sample rate RX path in samples per second.
+
+        This value will reflect the correct value when 8x decimator is enabled.
         """
         dec = 8 if self.rx_enable_dec8 else 1
         return self._get_iio_attr("voltage0", "sampling_frequency", False) / dec
 
     @property
     def orx_sample_rate(self):
-        """orx_sample_rate: Sample rate ORX path in samples per second
-            This value will reflect the correct value when 8x decimator is enabled
+        """orx_sample_rate: Sample rate ORX path in samples per second.
+
+        This value will reflect the correct value when 8x decimator is enabled.
         """
         dec = 8 if self.rx_enable_dec8 else 1
         return self._get_iio_attr("voltage2", "sampling_frequency", False) / dec
 
     @property
     def tx_sample_rate(self):
-        """tx_sample_rate: Sample rate TX path in samples per second
-            This value will reflect the correct value when 8x interpolator is enabled
+        """tx_sample_rate: Sample rate TX path in samples per second.
+
+        This value will reflect the correct value when 8x interpolator is enabled.
         """
         dec = 8 if self.tx_enable_int8 else 1
         return self._get_iio_attr("voltage0", "sampling_frequency", True) / dec
 
     @property
     def rx_lo(self):
-        """rx_lo: Carrier frequency of RX path"""
+        """rx_lo: Carrier frequency of RX path."""
         return self._get_iio_attr("altvoltage0", "frequency", True)
 
     @rx_lo.setter
@@ -268,7 +279,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def tx_lo(self):
-        """tx_lo: Carrier frequency of TX path"""
+        """tx_lo: Carrier frequency of TX path."""
         return self._get_iio_attr("altvoltage1", "frequency", True)
 
     @tx_lo.setter
@@ -277,7 +288,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def sn_lo(self):
-        """sn_lo: Carrier frequency of Sniffer/ORx path"""
+        """sn_lo: Carrier frequency of Sniffer/ORx path."""
         return self._get_iio_attr("altvoltage2", "frequency", True)
 
     @sn_lo.setter
@@ -286,8 +297,10 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def obs_gain_control_mode(self):
-        """obs_gain_control_mode: Mode of Obs/Sniffer receive path AGC. Options are:
-        automatic, hybrid, manual"""
+        """obs_gain_control_mode: Mode of Obs/Sniffer receive path AGC.
+
+        Options are: automatic, hybrid, manual.
+        """
         return self._get_iio_attr_str("voltage2", "gain_control_mode", False)
 
     @obs_gain_control_mode.setter
@@ -296,8 +309,10 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def obs_hardwaregain(self):
-        """obs_hardwaregain: Gain applied to Obs/Sniffer receive path chan0. Only applicable when
-        obs_gain_control_mode is set to 'manual'"""
+        """obs_hardwaregain: Gain applied to Obs/Sniffer receive path chan0.
+
+        Only applicable when obs_gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage2", "hardwaregain", False)
 
     @obs_hardwaregain.setter
@@ -307,7 +322,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def obs_temp_comp_gain(self):
-        """obs_temp_comp_gain: """
+        """obs_temp_comp_gain."""
         return self._get_iio_attr("voltage2", "temp_comp_gain", False)
 
     @obs_temp_comp_gain.setter
@@ -316,7 +331,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def obs_quadrature_tracking_en(self):
-        """Enable Quadrature tracking calibration for OBS chan0"""
+        """Enable Quadrature tracking calibration for OBS chan0."""
         return self._get_iio_attr("voltage2", "quadrature_tracking_en", False)
 
     @obs_quadrature_tracking_en.setter
@@ -325,8 +340,9 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def obs_rf_port_select(self):
-        """obs_rf_port_select: Observation path source. Options are:
+        """obs_rf_port_select: Observation path source.
 
+        Options are:
         - OFF - SnRx path is disabled
         - ORX1_TX_LO – SnRx operates in observation mode on ORx1 with Tx LO synthesizer
         - ORX2_TX_LO – SnRx operates in observation mode on ORx2 with Tx LO synthesizer
@@ -351,7 +367,7 @@ class ad9371(rx_tx, context_manager, sync_start):
 
     @property
     def profile(self):
-        """Load profile file. Provide path to profile file to attribute"""
+        """Load profile file. Provide path to profile file to attribute."""
         return self._get_iio_dev_attr("profile_config")
 
     @profile.setter
@@ -362,11 +378,11 @@ class ad9371(rx_tx, context_manager, sync_start):
 
 
 class ad9375(ad9371):
-    """ AD9375 Transceiver """
+    """AD9375 Transceiver."""
 
     @property
     def tx_clgc_tracking_en_chan0(self):
-        """Enable CLGC tracking for channel 0"""
+        """Enable CLGC tracking for channel 0."""
         return self._get_iio_attr("voltage0", "clgc_tracking_en", True)
 
     @tx_clgc_tracking_en_chan0.setter
@@ -375,7 +391,7 @@ class ad9375(ad9371):
 
     @property
     def tx_clgc_tracking_en_chan1(self):
-        """Enable CLGC tracking for channel 1"""
+        """Enable CLGC tracking for channel 1."""
         return self._get_iio_attr("voltage1", "clgc_tracking_en", True)
 
     @tx_clgc_tracking_en_chan1.setter
@@ -393,7 +409,9 @@ class ad9375(ad9371):
     @property
     def tx_clgc_current_gain_chan1(self):
         """tx_clgc_current_gain: Current measured gain in 1/100ths dB scale in channel 1.
-        Current GaindB = currentGain/100"""
+
+        Current GaindB = currentGain/100.
+        """
         if self.tx_clgc_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "clgc_current_gain", True)
         return
@@ -401,7 +419,9 @@ class ad9375(ad9371):
     @property
     def tx_clgc_desired_gain_chan0(self):
         """tx_clgc_desired_gain: Desired gain from channel 0 output to orx input.
-        Desired_gain (dB) = Desired_gain/100"""
+
+        Desired_gain (dB) = Desired_gain/100.
+        """
         if self.tx_clgc_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "clgc_desired_gain", True) / 100
         return
@@ -414,7 +434,9 @@ class ad9375(ad9371):
     @property
     def tx_clgc_desired_gain_chan1(self):
         """tx_clgc_desired_gain: Desired gain from channel 1 output to orx input.
-        Desired_gain (dB) = Desired_gain/100"""
+
+        Desired_gain (dB) = Desired_gain/100.
+        """
         if self.tx_clgc_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "clgc_desired_gain", True) / 100
         return
@@ -427,23 +449,28 @@ class ad9375(ad9371):
     @property
     def tx_clgc_orx_rms_chan0(self):
         """tx_clgc_orx_rms: RMS orx digital sample power measured in the DPD block on the orx side is returned
-        with measurement resolution of 0.01 dB for channel 0. Prms dBFs = orxRMS/100"""
+        with measurement resolution of 0.01 dB for channel 0. Prms dBFs = orxRMS/100.
+        """
         if self.tx_clgc_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "clgc_orx_rms", True) / 100
         return
 
     @property
     def tx_clgc_track_count_chan0(self):
-        """tx_clgc_track_count: The control reads back the number of times the CLGC has successfully run since
-        CLGC initialization calibration for channel 0"""
+        """tx_clgc_track_count: The control reads back the number of times the CLGC has successfully run since.
+
+        CLGC initialization calibration for channel 0.
+        """
         if self.tx_clgc_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "clgc_track_count", True)
         return
 
     @property
     def tx_clgc_track_count_chan1(self):
-        """tx_clgc_track_count: The control reads back the number of times the CLGC has successfully run since
-        CLGC initialization calibration for channel 1"""
+        """tx_clgc_track_count: The control reads back the number of times the CLGC has successfully run since.
+
+        CLGC initialization calibration for channel 1.
+        """
         if self.tx_clgc_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "clgc_track_count", True)
         return
@@ -451,14 +478,16 @@ class ad9375(ad9371):
     @property
     def tx_clgc_tx_gain_chan0(self):
         """tx_clgc_tx_gain: It controls the current channel 0 attenuation for a channel in 0.05 dB resolution.
-        Tx_Attenuation(dB) = Tx_gain/200"""
+
+        Tx_Attenuation(dB) = Tx_gain/200.
+        """
         if self.tx_clgc_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "clgc_tx_gain", True) * 0.05
         return
 
     @property
     def tx_clgc_tx_gain_chan1(self):
-        """tx_clgc_tx_gain: It controls the current channel 1 attenuation for a channel in 0.05 dB resolution. Tx_Attenuation(dB) = Tx_gain/200"""
+        """tx_clgc_tx_gain: It controls the current channel 1 attenuation for a channel in 0.05 dB resolution. Tx_Attenuation(dB) = Tx_gain/200."""
         if self.tx_clgc_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "clgc_tx_gain", True) * 0.05
         return
@@ -466,7 +495,8 @@ class ad9375(ad9371):
     @property
     def tx_clgc_tx_rms_chan0(self):
         """tx_clgc_tx_rms: The controls returns the RMS channel 0 digital sample power measured at DPD actuator output
-        with measurement resolution of 0.01 dB. Prms dBFs = txRMS/100"""
+        with measurement resolution of 0.01 dB. Prms dBFs = txRMS/100.
+        """
         if self.tx_clgc_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "clgc_tx_rms", True) / 100
         return
@@ -474,14 +504,15 @@ class ad9375(ad9371):
     @property
     def tx_clgc_tx_rms_chan1(self):
         """tx_clgc_tx_rms: The controls returns the RMS channel 1 digital sample power measured at DPD actuator output
-        with measurement resolution of 0.01 dB. Prms dBFs = txRMS/100"""
+        with measurement resolution of 0.01 dB. Prms dBFs = txRMS/100.
+        """
         if self.tx_clgc_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "clgc_tx_rms", True) / 100
         return
 
     @property
     def tx_dpd_actuator_en_chan0(self):
-        """Enable DPD actuator for channel 0"""
+        """Enable DPD actuator for channel 0."""
         return self._get_iio_attr("voltage0", "dpd_actuator_en", True)
 
     @tx_dpd_actuator_en_chan0.setter
@@ -490,7 +521,7 @@ class ad9375(ad9371):
 
     @property
     def tx_dpd_actuator_en_chan1(self):
-        """Enable DPD actuator for channel 1"""
+        """Enable DPD actuator for channel 1."""
         return self._get_iio_attr("voltage1", "dpd_actuator_en", True)
 
     @tx_dpd_actuator_en_chan1.setter
@@ -499,7 +530,7 @@ class ad9375(ad9371):
 
     @property
     def tx_dpd_tracking_en_chan0(self):
-        """Enable DPD tracking for channel 0"""
+        """Enable DPD tracking for channel 0."""
         return self._get_iio_attr("voltage0", "dpd_tracking_en", True)
 
     @tx_dpd_tracking_en_chan0.setter
@@ -508,7 +539,7 @@ class ad9375(ad9371):
 
     @property
     def tx_dpd_tracking_en_chan1(self):
-        """Enable DPD tracking for channel 1"""
+        """Enable DPD tracking for channel 1."""
         return self._get_iio_attr("voltage1", "dpd_tracking_en", True)
 
     @tx_dpd_tracking_en_chan1.setter
@@ -518,7 +549,8 @@ class ad9375(ad9371):
     @property
     def tx_dpd_external_path_delay_chan0(self):
         """tx_dpd_external_path_delay: The control reads back the external path delay
-        from channel 0 output to orx input at 1/16 sample resolution of the ORx sample rate"""
+        from channel 0 output to orx input at 1/16 sample resolution of the ORx sample rate.
+        """
         if self.tx_dpd_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "dpd_external_path_delay", True) / 16
         return
@@ -526,38 +558,39 @@ class ad9375(ad9371):
     @property
     def tx_dpd_external_path_delay_chan1(self):
         """tx_dpd_external_path_delay: The control reads back the external path delay
-        from channel 1 output to orx input at 1/16 sample resolution of the ORx sample rate"""
+        from channel 1 output to orx input at 1/16 sample resolution of the ORx sample rate.
+        """
         if self.tx_dpd_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "dpd_external_path_delay", True) / 16
         return
 
     @property
     def tx_dpd_model_error_chan0(self):
-        """tx_dpd_model_error: The control reads back the percent error of the PA model ×10 to include 1 decimal place for channel 0"""
+        """tx_dpd_model_error: The control reads back the percent error of the PA model ×10 to include 1 decimal place for channel 0."""
         if self.tx_dpd_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "dpd_model_error", True) / 10
         return
 
     @property
     def tx_dpd_model_error_chan1(self):
-        """tx_dpd_model_error: The control reads back the percent error of the PA model ×10 to include 1 decimal place for channel 1"""
+        """tx_dpd_model_error: The control reads back the percent error of the PA model ×10 to include 1 decimal place for channel 1."""
         if self.tx_dpd_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "dpd_model_error", True) / 10
         return
 
     def tx_dpd_reset_en_chan0(self, value):
-        """Enable DPD reset for channel 0"""
+        """Enable DPD reset for channel 0."""
         if value == 1:
             self._set_iio_attr("voltage0", "dpd_reset_en", True, value)
 
     def tx_dpd_reset_en_chan1(self, value):
-        """Enable DPD reset for channel 1"""
+        """Enable DPD reset for channel 1."""
         if value == 1:
             self._set_iio_attr("voltage1", "dpd_reset_en", True, value)
 
     @property
     def tx_dpd_status_chan0(self):
-        """tx_dpd_status: It reads back the DPD calibration status from the ARM processor for channel 0"""
+        """tx_dpd_status: It reads back the DPD calibration status from the ARM processor for channel 0."""
         # DPD status lookup
         dpdstat_lookup = {
             0: "No Error",
@@ -582,7 +615,7 @@ class ad9375(ad9371):
 
     @property
     def tx_dpd_status_chan1(self):
-        """tx_dpd_status: It reads back the DPD calibration status from the ARM processor for channel 1"""
+        """tx_dpd_status: It reads back the DPD calibration status from the ARM processor for channel 1."""
         # DPD status lookup
         dpdstat_lookup = {
             0: "No Error",
@@ -607,23 +640,27 @@ class ad9375(ad9371):
 
     @property
     def tx_dpd_track_count_chan0(self):
-        """tx_dpd_track_count: It reads back the number of times the DPD has successfully run since
-        DPD initialization calibration for channel 0"""
+        """tx_dpd_track_count: It reads back the number of times the DPD has successfully run since.
+
+        DPD initialization calibration for channel 0.
+        """
         if self.tx_dpd_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "dpd_track_count", True)
         return
 
     @property
     def tx_dpd_track_count_chan1(self):
-        """tx_dpd_track_count: It reads back the number of times the DPD has successfully run since
-        DPD initialization calibration for channel 1"""
+        """tx_dpd_track_count: It reads back the number of times the DPD has successfully run since.
+
+        DPD initialization calibration for channel 1.
+        """
         if self.tx_dpd_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "dpd_track_count", True)
         return
 
     @property
     def tx_vswr_tracking_en_chan0(self):
-        """Enable VSWR tracking for channel 0"""
+        """Enable VSWR tracking for channel 0."""
         return self._get_iio_attr("voltage0", "vswr_tracking_en", True)
 
     @tx_vswr_tracking_en_chan0.setter
@@ -632,7 +669,7 @@ class ad9375(ad9371):
 
     @property
     def tx_vswr_tracking_en_chan1(self):
-        """Enable VSWR tracking for channel 1"""
+        """Enable VSWR tracking for channel 1."""
         return self._get_iio_attr("voltage1", "vswr_tracking_en", True)
 
     @tx_vswr_tracking_en_chan1.setter
@@ -641,21 +678,21 @@ class ad9375(ad9371):
 
     @property
     def tx_vswr_forward_gain_chan0(self):
-        """tx_vswr_forward: Forward rms gain measured from channel 0 to orx path. 0.01 dB = 1"""
+        """tx_vswr_forward: Forward rms gain measured from channel 0 to orx path. 0.01 dB = 1."""
         if self.tx_vswr_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "vswr_forward_gain", True) * 0.01
         return
 
     @property
     def tx_vswr_forward_gain_chan1(self):
-        """tx_vswr_forward: Forward rms gain measured from channel 1 to orx path. 0.01 dB = 1"""
+        """tx_vswr_forward: Forward rms gain measured from channel 1 to orx path. 0.01 dB = 1."""
         if self.tx_vswr_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "vswr_forward_gain", True) * 0.01
         return
 
     @property
     def tx_vswr_forward_gain_imag_chan0(self):
-        """tx_vswr_forward_gain_imag: Imaginary part of the forward path complex gain for channel 0 (1 = 0.01 linear gain)"""
+        """tx_vswr_forward_gain_imag: Imaginary part of the forward path complex gain for channel 0 (1 = 0.01 linear gain)."""
         if self.tx_vswr_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "vswr_forward_gain_imag", True) * 0.01
         return
@@ -669,14 +706,14 @@ class ad9375(ad9371):
 
     @property
     def tx_vswr_forward_gain_real_chan0(self):
-        """tx_vswr_forward_gain_real: Real part of the forward path complex gain for channel 0 (1 = 0.01 linear gain)"""
+        """tx_vswr_forward_gain_real: Real part of the forward path complex gain for channel 0 (1 = 0.01 linear gain)."""
         if self.tx_vswr_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "vswr_forward_gain_real", True) * 0.01
         return
 
     @property
     def tx_vswr_forward_gain_real_chan1(self):
-        """tx_vswr_forward_gain_real: Real part of the forward path complex gain for channel 1 (1 = 0.01 linear gain)"""
+        """tx_vswr_forward_gain_real: Real part of the forward path complex gain for channel 1 (1 = 0.01 linear gain)."""
         if self.tx_vswr_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "vswr_forward_gain_real", True) * 0.01
         return
@@ -684,7 +721,8 @@ class ad9375(ad9371):
     @property
     def tx_vswr_forward_orx_chan0(self):
         """tx_vswr_forward_orx: RMS Orx digital sample power measured at DPD block for ORx data in the forward measurement mode
-        with measurement resolution of 0.01 dB and 21 dB offset for channel 0. Prms dBFS = txRms/100 + 21 dB"""
+        with measurement resolution of 0.01 dB and 21 dB offset for channel 0. Prms dBFS = txRms/100 + 21 dB.
+        """
         if self.tx_vswr_tracking_en_chan0 == 1:
             return (self._get_iio_attr("voltage0", "vswr_forward_orx", True) / 100) + 21
         return
@@ -692,7 +730,8 @@ class ad9375(ad9371):
     @property
     def tx_vswr_forward_tx_chan0(self):
         """tx_vswr_forward_tx: RMS Tx digital sample power measured at DPD block for ORx data in the forward measurement mode
-       with measurement resolution of 0.01 dB and 21 dB offset for channel 0. Prms dBFS = txRms/100 + 21 dB"""
+        with measurement resolution of 0.01 dB and 21 dB offset for channel 0. Prms dBFS = txRms/100 + 21 dB.
+        """
         if self.tx_vswr_tracking_en_chan0 == 1:
             return (self._get_iio_attr("voltage0", "vswr_forward_tx", True) / 100) + 21
         return
@@ -700,28 +739,29 @@ class ad9375(ad9371):
     @property
     def tx_vswr_forward_tx_chan1(self):
         """tx_vswr_forward_tx: RMS Tx digital sample power measured at DPD block for ORx data in the forward measurement mode
-       with measurement resolution of 0.01 dB and 21 dB offset for channel 1. Prms dBFS = txRms/100 + 21 dB"""
+        with measurement resolution of 0.01 dB and 21 dB offset for channel 1. Prms dBFS = txRms/100 + 21 dB.
+        """
         if self.tx_vswr_tracking_en_chan1 == 1:
             return (self._get_iio_attr("voltage1", "vswr_forward_tx", True) / 100) + 21
         return
 
     @property
     def tx_vswr_reflected_gain_chan0(self):
-        """tx_vswr_reflected_gain: Reflected path gain in RMS for channel 0. 1 = 0.01 dB gain"""
+        """tx_vswr_reflected_gain: Reflected path gain in RMS for channel 0. 1 = 0.01 dB gain."""
         if self.tx_vswr_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "vswr_reflected_gain", True) * 0.01
         return
 
     @property
     def tx_vswr_reflected_gain_chan1(self):
-        """tx_vswr_reflected_gain: Reflected path gain in RMS for channel 1. 1 = 0.01 dB gain"""
+        """tx_vswr_reflected_gain: Reflected path gain in RMS for channel 1. 1 = 0.01 dB gain."""
         if self.tx_vswr_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "vswr_reflected_gain", True) * 0.01
         return
 
     @property
     def tx_vswr_reflected_gain_imag_chan0(self):
-        """tx_vswr_reflected_gain_imag: Imaginary part of the reflected path complex gain for channel 0. 1 = 0.01 linear gain"""
+        """tx_vswr_reflected_gain_imag: Imaginary part of the reflected path complex gain for channel 0. 1 = 0.01 linear gain."""
         if self.tx_vswr_tracking_en_chan0 == 1:
             return (
                 self._get_iio_attr("voltage0", "vswr_reflected_gain_imag", True) * 0.01
@@ -730,7 +770,7 @@ class ad9375(ad9371):
 
     @property
     def tx_vswr_reflected_gain_imag_chan1(self):
-        """tx_vswr_reflected_gain_imag: Imaginary part of the reflected path complex gain for channel 1. 1 = 0.01 linear gain"""
+        """tx_vswr_reflected_gain_imag: Imaginary part of the reflected path complex gain for channel 1. 1 = 0.01 linear gain."""
         if self.tx_vswr_tracking_en_chan1 == 1:
             return (
                 self._get_iio_attr("voltage1", "vswr_reflected_gain_imag", True) * 0.01
@@ -739,7 +779,7 @@ class ad9375(ad9371):
 
     @property
     def tx_vswr_reflected_gain_real_chan0(self):
-        """tx_vswr_reflected_gain_real: Real part of the reflected path complex gain for channel 0. 1 = 0.01 linear gain"""
+        """tx_vswr_reflected_gain_real: Real part of the reflected path complex gain for channel 0. 1 = 0.01 linear gain."""
         if self.tx_vswr_tracking_en_chan0 == 1:
             return (
                 self._get_iio_attr("voltage0", "vswr_reflected_gain_real", True) * 0.01
@@ -748,7 +788,7 @@ class ad9375(ad9371):
 
     @property
     def tx_vswr_reflected_gain_real_chan1(self):
-        """tx_vswr_reflected_gain_real: Real part of the reflected path complex gain for channel 1. 1 = 0.01 linear gain"""
+        """tx_vswr_reflected_gain_real: Real part of the reflected path complex gain for channel 1. 1 = 0.01 linear gain."""
         if self.tx_vswr_tracking_en_chan1 == 1:
             return (
                 self._get_iio_attr("voltage1", "vswr_reflected_gain_real", True) * 0.01
@@ -758,7 +798,8 @@ class ad9375(ad9371):
     @property
     def tx_vswr_reflected_orx_chan0(self):
         """tx_vswr_reflected_orx: RMS ORx digital sample power measured at DPD block for the ORx data in the reverse measurement mode
-       with measurement resolution of 0.01 dB and 21 dB offset for channel 0. Prms dBFS = orxRms/100 + 21 dB"""
+        with measurement resolution of 0.01 dB and 21 dB offset for channel 0. Prms dBFS = orxRms/100 + 21 dB.
+        """
         if self.tx_vswr_tracking_en_chan0 == 1:
             return (
                 self._get_iio_attr("voltage0", "vswr_reflected_orx", True) / 100
@@ -768,7 +809,8 @@ class ad9375(ad9371):
     @property
     def tx_vswr_reflected_tx_chan0(self):
         """tx_vswr_reflected_tx: RMS Tx digital sample power measured at DPD actuator for the reverse measurement
-       with measurement resolution of 0.01 dB and 21 dB offset for channel 0. Prms dBFS = txRms/100 + 21 dB"""
+        with measurement resolution of 0.01 dB and 21 dB offset for channel 0. Prms dBFS = txRms/100 + 21 dB.
+        """
         if self.tx_vswr_tracking_en_chan0 == 1:
             return (
                 self._get_iio_attr("voltage0", "vswr_reflected_tx", True) / 100
@@ -778,7 +820,8 @@ class ad9375(ad9371):
     @property
     def tx_vswr_reflected_tx_chan1(self):
         """tx_vswr_reflected_tx: RMS Tx digital sample power measured at DPD actuator for the reverse measurement
-       with measurement resolution of 0.01 dB and 21 dB offset for channel 1. Prms dBFS = txRms/100 + 21 dB"""
+        with measurement resolution of 0.01 dB and 21 dB offset for channel 1. Prms dBFS = txRms/100 + 21 dB.
+        """
         if self.tx_vswr_tracking_en_chan1 == 1:
             return (
                 self._get_iio_attr("voltage1", "vswr_reflected_tx", True) / 100
@@ -788,15 +831,18 @@ class ad9375(ad9371):
     @property
     def tx_vswr_track_count_chan0(self):
         """tx_vswr_track_count: The control reads back the number of times the VSWR has successfully run
-        since VSWR initialization calibration for channel 0"""
+        since VSWR initialization calibration for channel 0.
+        """
         if self.tx_vswr_tracking_en_chan0 == 1:
             return self._get_iio_attr("voltage0", "vswr_track_count", True)
         return
 
     @property
     def tx_vswr_track_count_chan1(self):
-        """tx_vswr_track_count: The control reads back the number of times the VSWR has successfully run since
-        VSWR initialization calibration for channel 1"""
+        """tx_vswr_track_count: The control reads back the number of times the VSWR has successfully run since.
+
+        VSWR initialization calibration for channel 1.
+        """
         if self.tx_vswr_tracking_en_chan1 == 1:
             return self._get_iio_attr("voltage1", "vswr_track_count", True)
         return

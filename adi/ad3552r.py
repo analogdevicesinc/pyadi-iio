@@ -9,7 +9,7 @@ from adi.device_base import tx_chan_comp
 
 
 class ad3552r_channel(attribute):
-    """AD3552R channel"""
+    """AD3552R channel."""
 
     def __init__(self, ctrl, channel_name, output=None):
         self.name = channel_name
@@ -18,38 +18,40 @@ class ad3552r_channel(attribute):
 
     @property
     def raw(self):
-        """Get channel raw value
-            DAC code in the range 0-65535"""
+        """Get channel raw value.
+
+        DAC code in the range 0-65535.
+        """
         return self._get_iio_attr(self.name, "raw", True)
 
     @raw.setter
     def raw(self, value):
-        """Set channel raw value"""
+        """Set channel raw value."""
         self._set_iio_attr(self.name, "raw", True, str(int(value)))
 
     @property
     def offset(self):
-        """Get channel offset"""
+        """Get channel offset."""
         return self._get_iio_attr_str(self.name, "offset", True)
 
     @offset.setter
     def offset(self, value):
-        """Set channel offset"""
+        """Set channel offset."""
         self._set_iio_attr(self.name, "offset", True, str(Decimal(value).real))
 
     @property
     def scale(self):
-        """Get channel scale"""
+        """Get channel scale."""
         return float(self._get_iio_attr_str(self.name, "scale", True))
 
     @scale.setter
     def scale(self, value):
-        """Set channel scale"""
+        """Set channel scale."""
         self._set_iio_attr(self.name, "scale", True, str(Decimal(value).real))
 
 
 class ad3552r(tx_chan_comp):
-    """ AD3552R DAC """
+    """AD3552R DAC."""
 
     compatible_parts = ["ad3552r", "ad3542r"]
     _complex_data = False

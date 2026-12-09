@@ -9,7 +9,7 @@ from adi.device_base import rx_chan_comp
 
 
 class adxrs290_channel(attribute):
-    """ADXRS290 channel"""
+    """ADXRS290 channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize an ADXRS290 channel."""
@@ -18,17 +18,17 @@ class adxrs290_channel(attribute):
 
     @property
     def raw(self):
-        """ADXRS290 channel raw value"""
+        """ADXRS290 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """ADXRS290 channel scale(gain)"""
+        """ADXRS290 channel scale factor (gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
 
 class adxrs290(rx_chan_comp):
-    """ ADI ADXRS290 Gyroscope """
+    """ADI ADXRS290 Gyroscope."""
 
     _device_name = "ADXRS290"
     _rx_data_type = np.int16
@@ -42,14 +42,14 @@ class adxrs290(rx_chan_comp):
 
     @property
     def hpf_3db_frequency_available(self):
-        """Provides all available high pass filter 3dB frequency settings for the ADXRS290 channels"""
+        """Provides all available high pass filter 3dB frequency settings for the ADXRS290 channels."""
         return self._get_iio_attr_str(
             "anglvel_x", "filter_high_pass_3db_frequency_available", False
         )
 
     @property
     def hpf_3db_frequency(self):
-        """ADXRS290 high pass filter 3dB frequency"""
+        """ADXRS290 high pass filter 3dB frequency."""
         # Only need to consider one channel, all others follow
         return float(
             self._get_iio_attr_str("anglvel_x", "filter_high_pass_3db_frequency", False)
@@ -63,14 +63,14 @@ class adxrs290(rx_chan_comp):
 
     @property
     def lpf_3db_frequency_available(self):
-        """Provides all available low pass filter 3dB frequency settings for the ADXRS290 channels"""
+        """Provides all available low pass filter 3dB frequency settings for the ADXRS290 channels."""
         return self._get_iio_attr_str(
             "anglvel_x", "filter_low_pass_3db_frequency_available", False
         )
 
     @property
     def lpf_3db_frequency(self):
-        """ADXRS290 low pass filter 3dB frequency"""
+        """ADXRS290 low pass filter 3dB frequency."""
         # Only need to consider one channel, all others follow
         return float(
             self._get_iio_attr_str("anglvel_x", "filter_low_pass_3db_frequency", False)

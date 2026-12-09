@@ -12,9 +12,9 @@ from adi.jesd import jesd as jesd_api
 
 
 class adrv9009_zu11eg_multi(object):
-    """ADRV9009-ZU11EG Multi-SOM Manager
+    """ADRV9009-ZU11EG Multi-SOM Manager.
 
-    parameters:
+    Parameters:
         primary_uri: type=string
             URI of primary ADRV9009-ZU11EG. Parent HMC7044 is connected
             to this SOM
@@ -25,10 +25,10 @@ class adrv9009_zu11eg_multi(object):
         secondary_jesds: type=list[adi.jesd]
             JESD object(s) associated with secondary ADRV9009-ZU11EG(s)
         fmcomms8: type=boolean
-            Boolean flag to idenify is FMComms8(s) are attached to SOMs
+            Boolean flag to identify if FMComms8(s) are attached to SOMs
     """
 
-    __rx_buffer_size_multi = 2 ** 14
+    __rx_buffer_size_multi = 2**14
     secondaries: List[adrv9009_zu11eg] = []
 
     def __init__(
@@ -87,7 +87,7 @@ class adrv9009_zu11eg_multi(object):
             dev._rxadc.set_kernel_buffers_count(1)
 
     def reinitialize(self):
-        """reinitialize: reinitialize all transceivers"""
+        """reinitialize: reinitialize all transceivers."""
         for dev in self.secondaries + [self.primary]:
             property_names = [p for p in dir(dev) if "reinitialize" in p]
             for p in property_names:
@@ -95,7 +95,7 @@ class adrv9009_zu11eg_multi(object):
 
     @property
     def rx_buffer_size(self):
-        """rx_buffer_size: Size of receive buffer in samples for each device"""
+        """rx_buffer_size: Size of receive buffer in samples for each device."""
         return self.__rx_buffer_size_multi
 
     @rx_buffer_size.setter
@@ -249,9 +249,9 @@ class adrv9009_zu11eg_multi(object):
         return vals
 
     def hmc7044_set_cap_sel(self, vals):
-        """hmc7044_set_cap_sel:
+        """hmc7044_set_cap_sel.
 
-        parameters:
+        Args:
             vals: type=list
                 Forces certain Capacitor bank selections.
                 Typically the list returned form hmc7044_cap_sel
@@ -265,9 +265,11 @@ class adrv9009_zu11eg_multi(object):
         self.primary._clock_chip_ext.reg_write(0xB2, vals.pop(0) << 2 | 1)
 
     def hmc7044_ext_output_delay(self, chan, digital, analog_ps):
-        """hmc7044_ext_output_delay:
+        """hmc7044_ext_output_delay.
 
-        parameters:
+        Args:
+            chan: type=int
+                Output channel index, from 0 to 13.
             digital: type=int
                 Digital delay. Adjusts the phase of the divider signal
                 by up to 17 half cycles of the VCO.
@@ -289,9 +291,11 @@ class adrv9009_zu11eg_multi(object):
         self.primary._clock_chip_ext.reg_write(0xCC + offs, int(digital) & 0x1F)
 
     def hmc7044_car_output_delay(self, chan, digital, analog_ps):
-        """hmc7044_car_output_delay:
+        """hmc7044_car_output_delay.
 
-        parameters:
+        Args:
+            chan: type=int
+                Output channel index, from 0 to 13.
             digital: type=int
                 Digital delay. Adjusts the phase of the divider signal
                 by up to 17 half cycles of the VCO.
@@ -329,16 +333,16 @@ class adrv9009_zu11eg_multi(object):
             dev.tx_sync_start = "arm"
 
     def sysref_request(self):
-        """sysref_request: Sysref request for parent HMC7044"""
+        """sysref_request: Sysref request for parent HMC7044."""
         if self._request_sysref_carrier:
             self.primary._clock_chip_carrier.attrs["sysref_request"].value = "1"
         else:
             self.primary._clock_chip_ext.attrs["sysref_request"].value = "1"
 
     def set_trx_lo_frequency(self, freq):
-        """set_trx_lo_frequency:
+        """set_trx_lo_frequency.
 
-        parameters:
+        Args:
             freq: type=int
                 Frequency in hertz to be applied to all LOs
         """
@@ -356,8 +360,7 @@ class adrv9009_zu11eg_multi(object):
                 )
 
     def set_trx_framer_a_loopback(self, enable):
-        """set_trx_framer_a_loopback: Set bist_framer_a_loopback
-        """
+        """set_trx_framer_a_loopback: Set bist_framer_a_loopback."""
         for dev in self.secondaries + [self.primary]:
             dev._set_iio_debug_attr_str("bist_framer_a_loopback", enable, dev._ctrl)
             dev._set_iio_debug_attr_str("bist_framer_a_loopback", enable, dev._ctrl_b)

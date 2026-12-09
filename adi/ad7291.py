@@ -7,7 +7,7 @@ from adi.device_base import rx_chan_comp_no_buff
 
 
 class ad7291_channel(attribute):
-    """AD7291 channel"""
+    """AD7291 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -15,34 +15,34 @@ class ad7291_channel(attribute):
 
     @property
     def raw(self):
-        """AD7291 channel raw value"""
+        """AD7291 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """AD7291 channel scale(gain)"""
+        """AD7291 channel scale factor (gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     def __call__(self):
-        """Utility function, returns millivolts"""
+        """Utility function, returns millivolts."""
         return self.raw * self.scale
 
 
 class ad7291_temp_channel(ad7291_channel):  # attribute):
-    """AD7291 temperature channel"""
+    """AD7291 temperature channel."""
 
     @property
     def mean_raw(self):
-        """AD7291 channel mean_raw value"""
+        """AD7291 channel mean_raw value."""
         return self._get_iio_attr(self.name, "mean_raw", False)
 
     def __call__(self):
-        """Utility function, returns deg. C"""
+        """Utility function, returns deg. C."""
         return self.mean_raw * self.scale / 1000
 
 
 class ad7291(rx_chan_comp_no_buff):
-    """ AD7291 ADC """
+    """AD7291 ADC."""
 
     compatible_parts = ["ad7291"]
     _device_name = ""

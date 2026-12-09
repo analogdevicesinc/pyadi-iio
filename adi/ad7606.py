@@ -12,7 +12,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad7606_channel(attribute):
-    """AD7606 channel"""
+    """AD7606 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -20,12 +20,12 @@ class ad7606_channel(attribute):
 
     @property
     def raw(self):
-        """AD7606 channel raw value"""
+        """AD7606 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """AD7606 channel scale"""
+        """AD7606 channel scale."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     @scale.setter
@@ -34,7 +34,7 @@ class ad7606_channel(attribute):
 
     @property
     def range(self):
-        """AD7606 channel range"""
+        """AD7606 channel range."""
         return self._get_iio_attr(self.name, "range", False)
 
     @range.setter
@@ -43,7 +43,7 @@ class ad7606_channel(attribute):
 
 
 class ad7606(rx_chan_comp):
-    """AD7606 ADC"""
+    """AD7606 ADC."""
 
     channel = []  # type: ignore
     compatible_parts = [
@@ -62,17 +62,17 @@ class ad7606(rx_chan_comp):
 
     @property
     def scale_available(self):
-        """Provides all available scale settings for the AD7606 channels"""
+        """Provides all available scale settings for the AD7606 channels."""
         return self._get_iio_attr(self.channel[0].name, "scale_available", False)
 
     @property
     def range_available(self):
-        """Provides all available range settings for the AD7606 channels"""
+        """Provides all available range settings for the AD7606 channels."""
         return self._get_iio_attr(self.channel[0].name, "range_available", False)
 
     @property
     def oversampling_ratio(self):
-        """AD7606 oversampling_ratio"""
+        """AD7606 oversampling_ratio."""
         return self._get_iio_attr(self.name, "oversampling_ratio", False)
 
     @oversampling_ratio.setter
@@ -81,11 +81,11 @@ class ad7606(rx_chan_comp):
 
     @property
     def oversampling_ratio_available(self):
-        """AD7606 channel oversampling_ratio_available"""
+        """AD7606 channel oversampling_ratio_available."""
         return self._get_iio_attr(self.name, "oversampling_ratio_available", False)
 
     def to_volts(self, index, val):
-        """Converts raw value to SI"""
+        """Converts raw value to SI."""
         _scale = self.channel[index].scale
 
         ret = None

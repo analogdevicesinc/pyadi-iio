@@ -10,8 +10,7 @@ from adi.device_base import rx_chan_comp
 
 
 class adxl313(rx_chan_comp, attribute):
-
-    """ADXL313 3-axis accelerometer"""
+    """ADXL313 3-axis accelerometer."""
 
     _complex_data = False
     _device_name = ""
@@ -38,8 +37,7 @@ class adxl313(rx_chan_comp, attribute):
         super().__init__(uri=self._ctx, device_name=device_name)
 
     class _channel(attribute):
-
-        """ADXL313 acceleration channel"""
+        """ADXL313 acceleration channel."""
 
         def __init__(self, ctrl, channel_name):
             """Initialize an ADXL313-family channel wrapper."""
@@ -90,7 +88,7 @@ class adxl313(rx_chan_comp, attribute):
 
         @property
         def scale(self):
-            """ADXL313 channel scale(gain)."""
+            """ADXL313 channel scale factor (gain)."""
             return float(self._get_iio_attr_str(self.name, "scale", False))
 
         @scale.setter

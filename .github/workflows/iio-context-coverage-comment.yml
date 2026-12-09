@@ -1,0 +1,58 @@
+name: IIO Context Coverage Comment
+
+# Posts the report produced by the "IIO Context Coverage" workflow as a PR
+# comment. Runs from the default branch with a write token, so it must never
+# check out or execute PR code: the artifact is treated as untrusted data.
+on:
+  workflow_run:
+    workflows: ["IIO Context Coverage"]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-22.04
+    if: github.event.workflow_run.event == 'pull_request'
+    steps:
+      # No artifact means no new device classes were detected; nothing to post.
+      - name: Download coverage report
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: iio-coverage-report
+          path: ${{ runner.temp }}/iio-coverage-report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Validate PR number
+        id: pr
+        if: steps.download.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          REPORT_DIR: ${{ runner.temp }}/iio-coverage-report
+        run: |
+          pr=$(head -c 16 "$REPORT_DIR/pr_number" | tr -d '[:space:]')
+          if ! [[ "$pr" =~ ^[0-9]+$ ]]; then
+            echo "::error::Invalid PR number in artifact"
+            exit 1
+          fi
+          # Only comment on the PR whose head produced this run
+          pr_sha=$(gh api "repos/$REPO/pulls/$pr" --jq .head.sha)
+          if [ "$pr_sha" != "$HEAD_SHA" ]; then
+            echo "PR #$pr head $pr_sha does not match run head $HEAD_SHA; skipping"
+            exit 0
+          fi
+          echo "number=$pr" >> "$GITHUB_OUTPUT"
+      - name: Post coverage report as PR comment
+        if: steps.pr.outputs.number != ''
+        uses: mshick/add-pr-comment@v3
+        with:
+          message-id: iio-context-coverage
+          message-path: ${{ runner.temp }}/iio-coverage-report/coverage_pr_comment.md
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue: ${{ steps.pr.outputs.number }}

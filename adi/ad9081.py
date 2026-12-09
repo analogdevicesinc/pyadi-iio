@@ -26,9 +26,9 @@ def _sortconv(chans_names, noq=False, dds=False, complex=False):
     tmpI = filter(lambda k: "_i" in k, chans_names)
     tmpQ = filter(lambda k: "_q" in k, chans_names)
 
-    assert not (
-        dds and complex
-    ), "DDS channels cannot have complex names (voltageX_i, voltageX_q)"
+    assert not (dds and complex), (
+        "DDS channels cannot have complex names (voltageX_i, voltageX_q)"
+    )
 
     def ignoreadc(w):
         return int(w[len("voltage") : w.find("_")])
@@ -62,7 +62,7 @@ def _sortconv(chans_names, noq=False, dds=False, complex=False):
 
 
 class ad9081(rx_tx, context_manager, sync_start):
-    """AD9081 Mixed-Signal Front End (MxFE)"""
+    """AD9081 Mixed-Signal Front End (MxFE)."""
 
     _complex_data = True
     _rx_channel_names: List[str] = []
@@ -151,7 +151,7 @@ class ad9081(rx_tx, context_manager, sync_start):
 
         rx_tx.__init__(self)
         sync_start.__init__(self)
-        self.rx_buffer_size = 2 ** 16
+        self.rx_buffer_size = 2**16
 
     def _get_iio_attr_str_single(self, channel_name, attr, output):
         # This is overridden by subclasses
@@ -196,14 +196,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @property
     def path_map(self):
         """path_map: Map of channelizers both coarse and fine to
-        individual driver channel names
+        individual driver channel names.
         """
         return self._path_map
 
     def write_pfilt_config(self, value):
-        """Load a new PFILT configuration file
+        """Load a new PFILT configuration file.
+
         Input is path to PFILT configuration file. Please see
-        driver documentation about PFILT generation and limitations
+        driver documentation about PFILT generation and limitations.
         """
         with open(value, "r") as file:
             data = file.read()
@@ -214,7 +215,7 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def rx_channel_nco_frequencies(self):
-        """rx_channel_nco_frequencies: Receive path fine DDC NCO frequencies"""
+        """rx_channel_nco_frequencies: Receive path fine DDC NCO frequencies."""
         return self._get_iio_attr_vec(
             self._rx_fine_ddc_channel_names, "channel_nco_frequency", False
         )
@@ -227,7 +228,7 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def rx_channel_nco_phases(self):
-        """rx_channel_nco_phases: Receive path fine DDC NCO phases"""
+        """rx_channel_nco_phases: Receive path fine DDC NCO phases."""
         return self._get_iio_attr_vec(
             self._rx_fine_ddc_channel_names, "channel_nco_phase", False
         )
@@ -235,12 +236,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_channel_nco_phases.setter
     def rx_channel_nco_phases(self, value):
         self._set_iio_attr_int_vec(
-            self._rx_fine_ddc_channel_names, "channel_nco_phase", False, value,
+            self._rx_fine_ddc_channel_names,
+            "channel_nco_phase",
+            False,
+            value,
         )
 
     @property
     def rx_main_nco_frequencies(self):
-        """rx_main_nco_frequencies: Receive path coarse DDC NCO frequencies"""
+        """rx_main_nco_frequencies: Receive path coarse DDC NCO frequencies."""
         return self._get_iio_attr_vec(
             self._rx_coarse_ddc_channel_names, "main_nco_frequency", False
         )
@@ -248,12 +252,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_main_nco_frequencies.setter
     def rx_main_nco_frequencies(self, value):
         self._set_iio_attr_int_vec(
-            self._rx_coarse_ddc_channel_names, "main_nco_frequency", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "main_nco_frequency",
+            False,
+            value,
         )
 
     @property
     def rx_main_nco_phases(self):
-        """rx_main_nco_phases: Receive path coarse DDC NCO phases"""
+        """rx_main_nco_phases: Receive path coarse DDC NCO phases."""
         return self._get_iio_attr_vec(
             self._rx_coarse_ddc_channel_names, "main_nco_phase", False
         )
@@ -261,12 +268,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_main_nco_phases.setter
     def rx_main_nco_phases(self, value):
         self._set_iio_attr_int_vec(
-            self._rx_coarse_ddc_channel_names, "main_nco_phase", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "main_nco_phase",
+            False,
+            value,
         )
 
     @property
     def rx_test_mode(self):
-        """rx_test_mode: NCO Test Mode"""
+        """rx_test_mode: NCO Test Mode."""
         return self._get_iio_attr_str_single(
             self._rx_coarse_ddc_channel_names, "test_mode", False
         )
@@ -274,12 +284,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_test_mode.setter
     def rx_test_mode(self, value):
         self._set_iio_attr_single(
-            self._rx_coarse_ddc_channel_names, "test_mode", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "test_mode",
+            False,
+            value,
         )
 
     @property
     def rx_nyquist_zone(self):
-        """rx_nyquist_zone: ADC nyquist zone. Options are: odd, even"""
+        """rx_nyquist_zone: ADC nyquist zone. Options are: odd, even."""
         return self._get_iio_attr_str_vec(
             self._rx_coarse_ddc_channel_names, "nyquist_zone", False
         )
@@ -287,12 +300,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_nyquist_zone.setter
     def rx_nyquist_zone(self, value):
         self._set_iio_attr_str_vec(
-            self._rx_coarse_ddc_channel_names, "nyquist_zone", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "nyquist_zone",
+            False,
+            value,
         )
 
     @property
     def rx_main_6dB_digital_gains(self):
-        """rx_main_6dB_digital_gains: Enable 6dB of gain per CDDC"""
+        """rx_main_6dB_digital_gains: Enable 6dB of gain per CDDC."""
         return self._get_iio_attr_vec(
             self._rx_coarse_ddc_channel_names, "main_6db_digital_gain_en", False
         )
@@ -300,12 +316,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_main_6dB_digital_gains.setter
     def rx_main_6dB_digital_gains(self, value):
         self._set_iio_attr_int_vec(
-            self._rx_coarse_ddc_channel_names, "main_6db_digital_gain_en", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "main_6db_digital_gain_en",
+            False,
+            value,
         )
 
     @property
     def rx_channel_6dB_digital_gains(self):
-        """rx_channel_6dB_digital_gains: Enable 6dB of gain per FDDC"""
+        """rx_channel_6dB_digital_gains: Enable 6dB of gain per FDDC."""
         return self._get_iio_attr_vec(
             self._rx_fine_ddc_channel_names, "channel_6db_digital_gain_en", False
         )
@@ -321,7 +340,7 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def rx_main_nco_ffh_index(self):
-        """rx_main_nco_ffh_index: Receive path coarse DDC NCO index in range [0,15]"""
+        """rx_main_nco_ffh_index: Receive path coarse DDC NCO index in range [0,15]."""
         return self._get_iio_attr_vec(
             self._rx_coarse_ddc_channel_names, "main_nco_ffh_index", False
         )
@@ -329,12 +348,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_main_nco_ffh_index.setter
     def rx_main_nco_ffh_index(self, value):
         self._set_iio_attr_int_vec(
-            self._rx_coarse_ddc_channel_names, "main_nco_ffh_index", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "main_nco_ffh_index",
+            False,
+            value,
         )
 
     @property
     def rx_main_nco_ffh_select(self):
-        """rx_main_nco_ffh_select: Receive path coarse DDC NCO select in range [0,15]"""
+        """rx_main_nco_ffh_select: Receive path coarse DDC NCO select in range [0,15]."""
         return self._get_iio_attr_vec(
             self._rx_coarse_ddc_channel_names, "main_nco_ffh_select", False
         )
@@ -342,14 +364,19 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_main_nco_ffh_select.setter
     def rx_main_nco_ffh_select(self, value):
         self._set_iio_attr_int_vec(
-            self._rx_coarse_ddc_channel_names, "main_nco_ffh_select", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "main_nco_ffh_select",
+            False,
+            value,
         )
 
     @property
     def rx_main_ffh_mode(self):
-        """rx_main_ffh_mode: ADC FFH mode. Options are:
+        """rx_main_ffh_mode: ADC FFH mode.
+
+        Options are:
         instantaneous_update, synchronous_update_by_transfer_bit,
-        synchronous_update_by_gpio
+        synchronous_update_by_gpio.
         """
         return self._get_iio_attr_str_vec(
             self._rx_coarse_ddc_channel_names, "main_ffh_mode", False
@@ -358,12 +385,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_main_ffh_mode.setter
     def rx_main_ffh_mode(self, value):
         self._set_iio_attr_str_vec(
-            self._rx_coarse_ddc_channel_names, "main_ffh_mode", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "main_ffh_mode",
+            False,
+            value,
         )
 
     @property
     def rx_main_ffh_trig_hop_en(self):
-        """rx_main_ffh_trig_hop_en: Enable triggered hopping for CDDC NCO"""
+        """rx_main_ffh_trig_hop_en: Enable triggered hopping for CDDC NCO."""
         return self._get_iio_attr_vec(
             self._rx_coarse_ddc_channel_names, "main_ffh_trig_hop_en", False
         )
@@ -371,12 +401,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_main_ffh_trig_hop_en.setter
     def rx_main_ffh_trig_hop_en(self, value):
         self._set_iio_attr_int_vec(
-            self._rx_coarse_ddc_channel_names, "main_ffh_trig_hop_en", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "main_ffh_trig_hop_en",
+            False,
+            value,
         )
 
     @property
     def rx_main_ffh_gpio_mode_enable(self):
-        """rx_main_ffh_gpio_mode_enable: Enablles GPIO controlled frequency hopping"""
+        """rx_main_ffh_gpio_mode_enable: Enablles GPIO controlled frequency hopping."""
         return self._get_iio_attr_vec(
             self._rx_coarse_ddc_channel_names, "main_ffh_gpio_mode_en", False
         )
@@ -384,12 +417,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @rx_main_ffh_gpio_mode_enable.setter
     def rx_main_ffh_gpio_mode_enable(self, value):
         self._set_iio_attr_int_vec(
-            self._rx_coarse_ddc_channel_names, "main_ffh_gpio_mode_en", False, value,
+            self._rx_coarse_ddc_channel_names,
+            "main_ffh_gpio_mode_en",
+            False,
+            value,
         )
 
     @property
     def tx_channel_nco_frequencies(self):
-        """tx_channel_nco_frequencies: Transmit path fine DUC NCO frequencies"""
+        """tx_channel_nco_frequencies: Transmit path fine DUC NCO frequencies."""
         return self._get_iio_attr_vec(
             self._tx_fine_duc_channel_names, "channel_nco_frequency", True
         )
@@ -402,7 +438,7 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def tx_channel_nco_phases(self):
-        """tx_channel_nco_phases: Transmit path fine DUC NCO phases"""
+        """tx_channel_nco_phases: Transmit path fine DUC NCO phases."""
         return self._get_iio_attr_vec(
             self._tx_fine_duc_channel_names, "channel_nco_phase", True
         )
@@ -410,12 +446,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_channel_nco_phases.setter
     def tx_channel_nco_phases(self, value):
         self._set_iio_attr_int_vec(
-            self._tx_fine_duc_channel_names, "channel_nco_phase", True, value,
+            self._tx_fine_duc_channel_names,
+            "channel_nco_phase",
+            True,
+            value,
         )
 
     @property
     def tx_channel_nco_test_tone_en(self):
-        """tx_channel_nco_test_tone_en: Transmit path fine DUC NCO test tone enable"""
+        """tx_channel_nco_test_tone_en: Transmit path fine DUC NCO test tone enable."""
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "channel_nco_test_tone_en", True
         )
@@ -423,12 +462,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_channel_nco_test_tone_en.setter
     def tx_channel_nco_test_tone_en(self, value):
         self._set_iio_attr_int_vec(
-            self._tx_coarse_duc_channel_names, "channel_nco_test_tone_en", True, value,
+            self._tx_coarse_duc_channel_names,
+            "channel_nco_test_tone_en",
+            True,
+            value,
         )
 
     @property
     def tx_channel_nco_test_tone_scales(self):
-        """tx_channel_nco_test_tone_scales: Transmit path fine DUC NCO test tone scale"""
+        """tx_channel_nco_test_tone_scales: Transmit path fine DUC NCO test tone scale."""
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "channel_nco_test_tone_scale", True
         )
@@ -444,7 +486,7 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def tx_channel_nco_gain_scales(self):
-        """tx_channel_nco_gain_scales Transmit path fine DUC NCO gain scale"""
+        """tx_channel_nco_gain_scales Transmit path fine DUC NCO gain scale."""
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "channel_nco_gain_scale", True
         )
@@ -452,12 +494,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_channel_nco_gain_scales.setter
     def tx_channel_nco_gain_scales(self, value):
         self._set_iio_attr_float_vec(
-            self._tx_coarse_duc_channel_names, "channel_nco_gain_scale", True, value,
+            self._tx_coarse_duc_channel_names,
+            "channel_nco_gain_scale",
+            True,
+            value,
         )
 
     @property
     def tx_main_nco_frequencies(self):
-        """tx_main_nco_frequencies: Transmit path coarse DUC NCO frequencies"""
+        """tx_main_nco_frequencies: Transmit path coarse DUC NCO frequencies."""
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "main_nco_frequency", True
         )
@@ -465,12 +510,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_main_nco_frequencies.setter
     def tx_main_nco_frequencies(self, value):
         self._set_iio_attr_int_vec(
-            self._tx_coarse_duc_channel_names, "main_nco_frequency", True, value,
+            self._tx_coarse_duc_channel_names,
+            "main_nco_frequency",
+            True,
+            value,
         )
 
     @property
     def tx_main_nco_phases(self):
-        """tx_main_nco_phases: Transmit path coarse DUC NCO phases"""
+        """tx_main_nco_phases: Transmit path coarse DUC NCO phases."""
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "main_nco_phase", True
         )
@@ -478,12 +526,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_main_nco_phases.setter
     def tx_main_nco_phases(self, value):
         self._set_iio_attr_int_vec(
-            self._tx_coarse_duc_channel_names, "main_nco_phase", True, value,
+            self._tx_coarse_duc_channel_names,
+            "main_nco_phase",
+            True,
+            value,
         )
 
     @property
     def tx_main_nco_test_tone_en(self):
-        """tx_main_nco_test_tone_en: Transmit path coarse DUC NCO test tone enable"""
+        """tx_main_nco_test_tone_en: Transmit path coarse DUC NCO test tone enable."""
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "main_nco_test_tone_en", True
         )
@@ -491,12 +542,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_main_nco_test_tone_en.setter
     def tx_main_nco_test_tone_en(self, value):
         self._set_iio_attr_int_vec(
-            self._tx_coarse_duc_channel_names, "main_nco_test_tone_en", True, value,
+            self._tx_coarse_duc_channel_names,
+            "main_nco_test_tone_en",
+            True,
+            value,
         )
 
     @property
     def tx_main_nco_test_tone_scales(self):
-        """tx_main_nco_test_tone_scales: Transmit path coarse DUC NCO test tone scale"""
+        """tx_main_nco_test_tone_scales: Transmit path coarse DUC NCO test tone scale."""
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "main_nco_test_tone_scale", True
         )
@@ -504,13 +558,18 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_main_nco_test_tone_scales.setter
     def tx_main_nco_test_tone_scales(self, value):
         self._set_iio_attr_float_vec(
-            self._tx_coarse_duc_channel_names, "main_nco_test_tone_scale", True, value,
+            self._tx_coarse_duc_channel_names,
+            "main_nco_test_tone_scale",
+            True,
+            value,
         )
 
     @property
     def tx_main_ffh_frequency(self):
-        """tx_main_ffh_frequency: Transmitter fast frequency hop frequency. This will set
-        The NCO frequency of the NCO selected from the bank defined by tx_main_ffh_index
+        """tx_main_ffh_frequency: Transmitter fast frequency hop frequency.
+
+        This will set
+        The NCO frequency of the NCO selected from the bank defined by tx_main_ffh_index.
         """
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "main_nco_ffh_frequency", True
@@ -519,12 +578,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_main_ffh_frequency.setter
     def tx_main_ffh_frequency(self, value):
         self._set_iio_attr_int_vec(
-            self._tx_coarse_duc_channel_names, "main_nco_ffh_frequency", True, value,
+            self._tx_coarse_duc_channel_names,
+            "main_nco_ffh_frequency",
+            True,
+            value,
         )
 
     @property
     def tx_main_ffh_index(self):
-        """tx_main_ffh_index: Transmitter fast frequency hop NCO bank index  in range [0,30]"""
+        """tx_main_ffh_index: Transmitter fast frequency hop NCO bank index  in range [0,30]."""
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "main_nco_ffh_index", True
         )
@@ -532,12 +594,15 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_main_ffh_index.setter
     def tx_main_ffh_index(self, value):
         self._set_iio_attr_int_vec(
-            self._tx_coarse_duc_channel_names, "main_nco_ffh_index", True, value,
+            self._tx_coarse_duc_channel_names,
+            "main_nco_ffh_index",
+            True,
+            value,
         )
 
     @property
     def tx_main_nco_ffh_select(self):
-        """tx_main_nco_ffh_select: Transmit path coarse DDC NCO select in range [0,30]"""
+        """tx_main_nco_ffh_select: Transmit path coarse DDC NCO select in range [0,30]."""
         return self._get_iio_attr_vec(
             self._tx_coarse_duc_channel_names, "main_nco_ffh_select", True
         )
@@ -545,13 +610,16 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_main_nco_ffh_select.setter
     def tx_main_nco_ffh_select(self, value):
         self._set_iio_attr_int_vec(
-            self._tx_coarse_duc_channel_names, "main_nco_ffh_select", True, value,
+            self._tx_coarse_duc_channel_names,
+            "main_nco_ffh_select",
+            True,
+            value,
         )
 
     @property
     def tx_main_ffh_mode(self):
         """tx_main_ffh_mode: Set hop transition mode of NCOs Options are:
-        phase_continuous, phase_incontinuous, and phase_coherent
+        phase_continuous, phase_incontinuous, and phase_coherent.
         """
         return self._get_iio_attr_str_vec(
             self._tx_coarse_duc_channel_names, "main_ffh_mode", True
@@ -560,33 +628,44 @@ class ad9081(rx_tx, context_manager, sync_start):
     @tx_main_ffh_mode.setter
     def tx_main_ffh_mode(self, value):
         self._set_iio_attr_str_vec(
-            self._tx_coarse_duc_channel_names, "main_ffh_mode", True, value,
+            self._tx_coarse_duc_channel_names,
+            "main_ffh_mode",
+            True,
+            value,
         )
 
     @property
     def tx_main_ffh_gpio_mode_enable(self):
-        """tx_main_ffh_gpio_mode_enable: Enablles GPIO controlled frequency hopping"""
+        """tx_main_ffh_gpio_mode_enable: Enablles GPIO controlled frequency hopping."""
         return self._get_iio_attr_single("voltage0_i", "main_ffh_gpio_mode_en", True)
 
     @tx_main_ffh_gpio_mode_enable.setter
     def tx_main_ffh_gpio_mode_enable(self, value):
         self._set_iio_attr_single(
-            "voltage0_i", "main_ffh_gpio_mode_en", True, value,
+            "voltage0_i",
+            "main_ffh_gpio_mode_en",
+            True,
+            value,
         )
 
     @property
     def tx_dac_en(self):
-        """tx_dac_en: Enable DACs"""
+        """tx_dac_en: Enable DACs."""
         return self._get_iio_attr_vec(self._tx_coarse_duc_channel_names, "en", True)
 
     @tx_dac_en.setter
     def tx_dac_en(self, value):
         self._set_iio_attr_int_vec(
-            self._tx_coarse_duc_channel_names, "en", True, value,
+            self._tx_coarse_duc_channel_names,
+            "en",
+            True,
+            value,
         )
 
     def set_tx_dac_full_scale_current(self, value):
-        """tx_dac_full_scale_current: Set full scale current of DACs. This value
+        """tx_dac_full_scale_current: Set full scale current of DACs.
+
+        This value
         is in microamps.
         """
         self._set_iio_debug_attr_str(
@@ -598,7 +677,7 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def powerdown(self):
-        """powerdown: Powerdown and reset the chip
+        """powerdown: Powerdown and reset the chip.
 
         Support for dynamic powerdown. Writing device attribute
         powerdown with 'Yy1Nn0', or [oO][NnFf] for "on" and "off", will either
@@ -610,12 +689,13 @@ class ad9081(rx_tx, context_manager, sync_start):
     @powerdown.setter
     def powerdown(self, value):
         self._set_iio_dev_attr_single(
-            "powerdown", value,
+            "powerdown",
+            value,
         )
 
     @property
     def loopback_mode(self):
-        """loopback_mode: Enable loopback mode RX->TX
+        """loopback_mode: Enable loopback mode RX->TX.
 
         When enabled JESD RX FIFO is connected to JESD TX FIFO,
         making the entire datasource for the TX path the RX path. No
@@ -629,12 +709,13 @@ class ad9081(rx_tx, context_manager, sync_start):
     @loopback_mode.setter
     def loopback_mode(self, value):
         self._set_iio_dev_attr_single(
-            "loopback_mode", value,
+            "loopback_mode",
+            value,
         )
 
     @property
     def tx_ddr_offload(self):
-        """tx_ddr_offload: Enable DDR offload
+        """tx_ddr_offload: Enable DDR offload.
 
         When true the DMA will pass buffers into the BRAM FIFO for data repeating.
         This is necessary when operating at high DAC sample rates. This can reduce
@@ -649,35 +730,37 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def rx_sample_rate(self):
-        """rx_sampling_frequency: Sample rate after decimation"""
+        """rx_sampling_frequency: Sample rate after decimation."""
         return self._get_iio_attr_single(
             self._rx_coarse_ddc_channel_names, "sampling_frequency", False
         )
 
     @property
     def adc_frequency(self):
-        """adc_frequency: ADC frequency in Hz"""
+        """adc_frequency: ADC frequency in Hz."""
         return self._get_iio_attr_single(
             self._rx_coarse_ddc_channel_names, "adc_frequency", False
         )
 
     @property
     def tx_sample_rate(self):
-        """tx_sampling_frequency: Sample rate before interpolation"""
+        """tx_sampling_frequency: Sample rate before interpolation."""
         return self._get_iio_attr_single(
-            self._tx_coarse_duc_channel_names, "sampling_frequency", True,
+            self._tx_coarse_duc_channel_names,
+            "sampling_frequency",
+            True,
         )
 
     @property
     def dac_frequency(self):
-        """dac_frequency: DAC frequency in Hz"""
+        """dac_frequency: DAC frequency in Hz."""
         return self._get_iio_attr_single(
             self._tx_coarse_duc_channel_names, "dac_frequency", True
         )
 
     @property
     def jesd204_fsm_ctrl(self):
-        """jesd204_fsm_ctrl: jesd204-fsm control"""
+        """jesd204_fsm_ctrl: jesd204-fsm control."""
         return self._get_iio_dev_attr("jesd204_fsm_ctrl", self._rxadc)
 
     @jesd204_fsm_ctrl.setter
@@ -686,7 +769,7 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def jesd204_fsm_resume(self):
-        """jesd204_fsm_resume: jesd204-fsm resume"""
+        """jesd204_fsm_resume: jesd204-fsm resume."""
         return self._get_iio_dev_attr("jesd204_fsm_resume", self._rxadc)
 
     @jesd204_fsm_resume.setter
@@ -695,27 +778,27 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def jesd204_fsm_state(self):
-        """jesd204_fsm_state: jesd204-fsm state"""
+        """jesd204_fsm_state: jesd204-fsm state."""
         return self._get_iio_dev_attr_str("jesd204_fsm_state", self._rxadc)
 
     @property
     def jesd204_fsm_paused(self):
-        """jesd204_fsm_paused: jesd204-fsm paused"""
+        """jesd204_fsm_paused: jesd204-fsm paused."""
         return self._get_iio_dev_attr("jesd204_fsm_paused", self._rxadc)
 
     @property
     def jesd204_fsm_error(self):
-        """jesd204_fsm_error: jesd204-fsm error"""
+        """jesd204_fsm_error: jesd204-fsm error."""
         return self._get_iio_dev_attr("jesd204_fsm_error", self._rxadc)
 
     @property
     def jesd204_device_status(self):
-        """jesd204_device_status: Device jesd204 link status information"""
+        """jesd204_device_status: Device jesd204 link status information."""
         return self._get_iio_debug_attr_str("status", self._rxadc)
 
     @property
     def jesd204_device_status_check(self):
-        """jesd204_device_status_check: Device jesd204 link status check
+        """jesd204_device_status_check: Device jesd204 link status check.
 
         Returns 'True' in case error conditions are detected, 'False' otherwise
         """
@@ -739,10 +822,10 @@ class ad9081(rx_tx, context_manager, sync_start):
 
     @property
     def chip_version(self):
-        """chip_version: Chip version information"""
+        """chip_version: Chip version information."""
         return self._get_iio_debug_attr_str("chip_version", self._rxadc)
 
     @property
     def api_version(self):
-        """api_version: API version"""
+        """api_version: API version."""
         return self._get_iio_debug_attr_str("api_version", self._rxadc)

@@ -12,27 +12,27 @@ from adi.rx_tx import rx_tx
 
 
 def rx1(self):
-    """rx1: Receive data on channel 0 (Same as rx() method) """
+    """rx1: Receive data on channel 0 (Same as rx() method)."""
     return self.rx()
 
 
 def rx2(self):
-    """rx2: Receive data on channel 1 """
+    """rx2: Receive data on channel 1."""
     return self._rx2.rx()
 
 
 def tx1(self, data):
-    """tx1: Transmit data on channel 0 (Same as tx() method) """
+    """tx1: Transmit data on channel 0 (Same as tx() method)."""
     self.tx(data)
 
 
 def tx2(self, data):
-    """tx2: Transmit data on channel 1 """
+    """tx2: Transmit data on channel 1."""
     self._tx2.tx(data)
 
 
 class adrv9002(rx_tx, context_manager):
-    """ ADRV9002 Transceiver """
+    """ADRV9002 Transceiver."""
 
     _complex_data = True
     _rx_channel_names = ["voltage0_i", "voltage0_q"]
@@ -90,7 +90,7 @@ class adrv9002(rx_tx, context_manager):
         rx_tx.__init__(self)
 
     def write_stream_profile(self, stream, profile):
-        """Load a new profile and stream on the device"""
+        """Load a new profile and stream on the device."""
         with open(stream, "rb") as file:
             data = file.read()
             data = c_char_p(data)
@@ -101,18 +101,20 @@ class adrv9002(rx_tx, context_manager):
         self._set_iio_dev_attr_str("profile_config", data)
 
     def write_profile(self, value):
-        """Load a new profile on the device
-            Stream related to profile should be loaded first.
-            Please see driver documentation about profile generation.
+        """Load a new profile on the device.
+
+        Stream related to profile should be loaded first.
+        Please see driver documentation about profile generation.
         """
         with open(value, "r") as file:
             data = file.read()
         self._set_iio_dev_attr_str("profile_config", data)
 
     def write_stream(self, value):
-        """Load a new stream on the device
-            Stream becomes active once accompanying profile is loaded
-            Please see driver documentation about stream generation.
+        """Load a new stream on the device.
+
+        Stream becomes active once accompanying profile is loaded
+        Please see driver documentation about stream generation.
         """
         with open(value, "rb") as file:
             data = file.read()
@@ -130,28 +132,35 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx_dma_mode(self):
-        """rx_dma_mode: DMA configuration for RX path. Options are:
-            combined: RX1 and RX2 share the same rx method
-            split: RX1 and RX2 have separate rx methods rx1 and rx2. Typically
-            used when they are at different rates. In this case the standard rx
-            method has the same effect as the rx1 method.
+        """rx_dma_mode: DMA configuration for RX path.
+
+        Options are:
+        combined: RX1 and RX2 share the same rx method
+        split: RX1 and RX2 have separate rx methods rx1 and rx2. Typically
+        used when they are at different rates. In this case the standard rx
+        method has the same effect as the rx1 method.
         """
         return self._rx_dma_mode
 
     @property
     def tx_dma_mode(self):
-        """tx_dma_mode: DMA configuration for TX path. Options are:
-                combined: TX1 and TX2 share the same tx method
-                split: TX1 and TX2 have separate tx methods tx1 and tx2.
-                Typically used when they are at different rates. In this case
-                the standard tx method has the same effect as the tx1 method.
+        """tx_dma_mode: DMA configuration for TX path.
+
+        Options are:
+        combined: TX1 and TX2 share the same tx method
+        split: TX1 and TX2 have separate tx methods tx1 and tx2.
+        Typically used when they are at different rates. In this case
+        the standard tx method has the same effect as the tx1 method.
         """
         return self._tx_dma_mode
 
     @property
     def rx_ensm_mode_chan0(self):
-        """rx_ensm_mode_chan0: RX Enable State Machine State Channel 0. Options are:
-        calibrated, primed, rf_enabled"""
+        """rx_ensm_mode_chan0: RX Enable State Machine State Channel 0.
+
+        Options are:
+        calibrated, primed, rf_enabled.
+        """
         return self._get_iio_attr_str("voltage0", "ensm_mode", False)
 
     @rx_ensm_mode_chan0.setter
@@ -160,8 +169,11 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx_ensm_mode_chan1(self):
-        """rx_ensm_mode_chan1: RX Enable State Machine State Channel 1. Options are:
-        calibrated, primed, rf_enabled"""
+        """rx_ensm_mode_chan1: RX Enable State Machine State Channel 1.
+
+        Options are:
+        calibrated, primed, rf_enabled.
+        """
         return self._get_iio_attr_str("voltage1", "ensm_mode", False)
 
     @rx_ensm_mode_chan1.setter
@@ -170,8 +182,11 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx_ensm_mode_chan0(self):
-        """tx_ensm_mode_chan0: TX Enable State Machine State Channel 0. Options are:
-        calibrated, primed, rf_enabled"""
+        """tx_ensm_mode_chan0: TX Enable State Machine State Channel 0.
+
+        Options are:
+        calibrated, primed, rf_enabled.
+        """
         return self._get_iio_attr_str("voltage0", "ensm_mode", True)
 
     @tx_ensm_mode_chan0.setter
@@ -180,8 +195,11 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx_ensm_mode_chan1(self):
-        """tx_ensm_mode_chan1: TX Enable State Machine State Channel 1. Options are:
-        calibrated, primed, rf_enabled"""
+        """tx_ensm_mode_chan1: TX Enable State Machine State Channel 1.
+
+        Options are:
+        calibrated, primed, rf_enabled.
+        """
         return self._get_iio_attr_str("voltage1", "ensm_mode", True)
 
     @tx_ensm_mode_chan1.setter
@@ -190,8 +208,11 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def gain_control_mode_chan0(self):
-        """gain_control_mode_chan0: Mode of receive path AGC. Options are:
-        spi, pin, automatic"""
+        """gain_control_mode_chan0: Mode of receive path AGC.
+
+        Options are:
+        spi, pin, automatic.
+        """
         return self._get_iio_attr_str("voltage0", "gain_control_mode", False)
 
     @gain_control_mode_chan0.setter
@@ -200,8 +221,11 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def gain_control_mode_chan1(self):
-        """gain_control_mode_chan1: Mode of receive path AGC. Options are:
-        spi, pin, automatic"""
+        """gain_control_mode_chan1: Mode of receive path AGC.
+
+        Options are:
+        spi, pin, automatic.
+        """
         return self._get_iio_attr_str("voltage1", "gain_control_mode", False)
 
     @gain_control_mode_chan1.setter
@@ -210,8 +234,11 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx_hardwaregain_chan0(self):
-        """rx_hardwaregain: Gain applied to RX path channel 0. Only applicable when
-        gain_control_mode is set to 'spi'"""
+        """rx_hardwaregain: Gain applied to RX path channel 0.
+
+        Only applicable when
+        gain_control_mode is set to 'spi'.
+        """
         return self._get_iio_attr("voltage0", "hardwaregain", False)
 
     @rx_hardwaregain_chan0.setter
@@ -223,8 +250,11 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx_hardwaregain_chan1(self):
-        """rx_hardwaregain: Gain applied to RX path channel 1. Only applicable when
-        gain_control_mode is set to 'spi'"""
+        """rx_hardwaregain: Gain applied to RX path channel 1.
+
+        Only applicable when
+        gain_control_mode is set to 'spi'.
+        """
         return self._get_iio_attr("voltage1", "hardwaregain", False)
 
     @rx_hardwaregain_chan1.setter
@@ -236,7 +266,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx_hardwaregain_chan0(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 0"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 0."""
         return self._get_iio_attr("voltage0", "hardwaregain", True)
 
     @tx_hardwaregain_chan0.setter
@@ -248,7 +278,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx_hardwaregain_chan1(self):
-        """tx_hardwaregain: Attenuation applied to TX path channel 1"""
+        """tx_hardwaregain: Attenuation applied to TX path channel 1."""
         return self._get_iio_attr("voltage1", "hardwaregain", True)
 
     @tx_hardwaregain_chan1.setter
@@ -261,7 +291,9 @@ class adrv9002(rx_tx, context_manager):
     @property
     def interface_gain_chan0(self):
         """interface_gain_chan0: Fixed input gain stage for channel 0.
-        Options are: 18dB 12dB 6dB 0dB -6dB -12dB -18dB -24dB -30dB -36dB """
+
+        Options are: 18dB 12dB 6dB 0dB -6dB -12dB -18dB -24dB -30dB -36dB.
+        """
         return self._get_iio_attr_str("voltage0", "interface_gain", False)
 
     @interface_gain_chan0.setter
@@ -274,7 +306,9 @@ class adrv9002(rx_tx, context_manager):
     @property
     def interface_gain_chan1(self):
         """interface_gain_chan0: Fixed input gain stage for channel 0.
-        Options are: 18dB 12dB 6dB 0dB -6dB -12dB -18dB -24dB -30dB -36dB """
+
+        Options are: 18dB 12dB 6dB 0dB -6dB -12dB -18dB -24dB -30dB -36dB.
+        """
         return self._get_iio_attr_str("voltage1", "interface_gain", False)
 
     @interface_gain_chan1.setter
@@ -286,7 +320,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def agc_tracking_en_chan0(self):
-        """Enable AGC on the fly tracking calibration for RX1"""
+        """Enable AGC on the fly tracking calibration for RX1."""
         return self._get_iio_attr("voltage0", "agc_tracking_en", False)
 
     @agc_tracking_en_chan0.setter
@@ -295,7 +329,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def bbdc_rejection_tracking_en_chan0(self):
-        """"Enable Baseband DC rejection on the fly tracking calibration for RX1"""
+        """Enable Baseband DC rejection on the fly tracking calibration for RX1."""
         return self._get_iio_attr("voltage0", "bbdc_rejection_tracking_en", False)
 
     @bbdc_rejection_tracking_en_chan0.setter
@@ -304,7 +338,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def hd_tracking_en_chan0(self):
-        """"Enable Harmonic Distortion on the fly tracking calibration for RX1"""
+        """Enable Harmonic Distortion on the fly tracking calibration for RX1."""
         return self._get_iio_attr("voltage0", "hd_tracking_en", False)
 
     @hd_tracking_en_chan0.setter
@@ -314,7 +348,8 @@ class adrv9002(rx_tx, context_manager):
     @property
     def quadrature_fic_tracking_en_chan0(self):
         """Enable Quadrature Error Correction Narrowband FIC on the fly tracking
-        calibration for RX1"""
+        calibration for RX1.
+        """
         return self._get_iio_attr("voltage0", "quadrature_fic_tracking_en", False)
 
     @quadrature_fic_tracking_en_chan0.setter
@@ -324,7 +359,8 @@ class adrv9002(rx_tx, context_manager):
     @property
     def quadrature_w_poly_tracking_en_chan0(self):
         """Enable Quadrature Error Correction Wideband Poly on the fly tracking
-        calibration for RX1"""
+        calibration for RX1.
+        """
         return self._get_iio_attr("voltage0", "quadrature_w_poly_tracking_en", False)
 
     @quadrature_w_poly_tracking_en_chan0.setter
@@ -333,7 +369,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rfdc_tracking_en_chan0(self):
-        """"Enable RF DC on the fly tracking calibration for RX1"""
+        """Enable RF DC on the fly tracking calibration for RX1."""
         return self._get_iio_attr("voltage0", "rfdc_tracking_en", False)
 
     @rfdc_tracking_en_chan0.setter
@@ -342,7 +378,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rssi_tracking_en_chan0(self):
-        """"Enable RSSI on the fly tracking calibration for RX1"""
+        """Enable RSSI on the fly tracking calibration for RX1."""
         return self._get_iio_attr("voltage0", "rssi_tracking_en", False)
 
     @rssi_tracking_en_chan0.setter
@@ -351,7 +387,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def agc_tracking_en_chan1(self):
-        """Enable AGC on the fly tracking calibration for RX2"""
+        """Enable AGC on the fly tracking calibration for RX2."""
         return self._get_iio_attr("voltage1", "agc_tracking_en", False)
 
     @agc_tracking_en_chan1.setter
@@ -360,7 +396,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def bbdc_rejection_tracking_en_chan1(self):
-        """"Enable Baseband DC rejection on the fly tracking calibration for RX2"""
+        """Enable Baseband DC rejection on the fly tracking calibration for RX2."""
         return self._get_iio_attr("voltage1", "bbdc_rejection_tracking_en", False)
 
     @bbdc_rejection_tracking_en_chan1.setter
@@ -369,7 +405,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def hd_tracking_en_chan1(self):
-        """"Enable Harmonic Distortion on the fly tracking calibration for RX2"""
+        """Enable Harmonic Distortion on the fly tracking calibration for RX2."""
         return self._get_iio_attr("voltage1", "hd_tracking_en", False)
 
     @hd_tracking_en_chan1.setter
@@ -379,7 +415,8 @@ class adrv9002(rx_tx, context_manager):
     @property
     def quadrature_fic_tracking_en_chan1(self):
         """Enable Quadrature Error Correction Narrowband FIC on the fly tracking
-        calibration for RX2"""
+        calibration for RX2.
+        """
         return self._get_iio_attr("voltage1", "quadrature_fic_tracking_en", False)
 
     @quadrature_fic_tracking_en_chan1.setter
@@ -389,7 +426,8 @@ class adrv9002(rx_tx, context_manager):
     @property
     def quadrature_w_poly_tracking_en_chan1(self):
         """Enable Quadrature Error Correction Wideband Poly on the fly tracking
-        calibration for RX2"""
+        calibration for RX2.
+        """
         return self._get_iio_attr("voltage1", "quadrature_w_poly_tracking_en", False)
 
     @quadrature_w_poly_tracking_en_chan1.setter
@@ -398,7 +436,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rfdc_tracking_en_chan1(self):
-        """"Enable RF DC on the fly tracking calibration for RX2"""
+        """Enable RF DC on the fly tracking calibration for RX2."""
         return self._get_iio_attr("voltage1", "rfdc_tracking_en", False)
 
     @rfdc_tracking_en_chan1.setter
@@ -407,7 +445,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rssi_tracking_en_chan1(self):
-        """"Enable RSSI on the fly tracking calibration for RX2"""
+        """Enable RSSI on the fly tracking calibration for RX2."""
         return self._get_iio_attr("voltage1", "rssi_tracking_en", False)
 
     @rssi_tracking_en_chan1.setter
@@ -416,7 +454,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def close_loop_gain_tracking_en_chan0(self):
-        """Enable Close Loop Gain tracking calibration for TX1"""
+        """Enable Close Loop Gain tracking calibration for TX1."""
         return self._get_iio_attr("voltage0", "close_loop_gain_tracking_en", True)
 
     @close_loop_gain_tracking_en_chan0.setter
@@ -425,7 +463,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def lo_leakage_tracking_en_chan0(self):
-        """Enable LO Leakage tracking calibration for TX1"""
+        """Enable LO Leakage tracking calibration for TX1."""
         return self._get_iio_attr("voltage0", "lo_leakage_tracking_en", True)
 
     @lo_leakage_tracking_en_chan0.setter
@@ -434,7 +472,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def loopback_delay_tracking_en_chan0(self):
-        """Enable Loopback delay tracking calibration for TX1"""
+        """Enable Loopback delay tracking calibration for TX1."""
         return self._get_iio_attr("voltage0", "loopback_delay_tracking_en", True)
 
     @loopback_delay_tracking_en_chan0.setter
@@ -443,7 +481,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def pa_correction_tracking_en_chan0(self):
-        """Enable PA Correction tracking calibration for TX1"""
+        """Enable PA Correction tracking calibration for TX1."""
         return self._get_iio_attr("voltage0", "pa_correction_tracking_en", True)
 
     @pa_correction_tracking_en_chan0.setter
@@ -452,7 +490,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def quadrature_tracking_en_chan0(self):
-        """Enable Quadrature tracking calibration for TX1"""
+        """Enable Quadrature tracking calibration for TX1."""
         return self._get_iio_attr("voltage0", "quadrature_tracking_en", True)
 
     @quadrature_tracking_en_chan0.setter
@@ -461,7 +499,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def close_loop_gain_tracking_en_chan1(self):
-        """Enable Close Loop Gain tracking calibration for TX2"""
+        """Enable Close Loop Gain tracking calibration for TX2."""
         return self._get_iio_attr("voltage1", "close_loop_gain_tracking_en", True)
 
     @close_loop_gain_tracking_en_chan1.setter
@@ -470,7 +508,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def lo_leakage_tracking_en_chan1(self):
-        """Enable LO Leakage tracking calibration for TX2"""
+        """Enable LO Leakage tracking calibration for TX2."""
         return self._get_iio_attr("voltage1", "lo_leakage_tracking_en", True)
 
     @lo_leakage_tracking_en_chan1.setter
@@ -479,7 +517,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def loopback_delay_tracking_en_chan1(self):
-        """Enable Loopback delay tracking calibration for TX2"""
+        """Enable Loopback delay tracking calibration for TX2."""
         return self._get_iio_attr("voltage1", "loopback_delay_tracking_en", True)
 
     @loopback_delay_tracking_en_chan1.setter
@@ -488,7 +526,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def pa_correction_tracking_en_chan1(self):
-        """Enable PA Correction tracking calibration for TX2"""
+        """Enable PA Correction tracking calibration for TX2."""
         return self._get_iio_attr("voltage1", "pa_correction_tracking_en", True)
 
     @pa_correction_tracking_en_chan1.setter
@@ -497,7 +535,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def quadrature_tracking_en_chan1(self):
-        """Enable Quadrature tracking calibration for TX2"""
+        """Enable Quadrature tracking calibration for TX2."""
         return self._get_iio_attr("voltage1", "quadrature_tracking_en", True)
 
     @quadrature_tracking_en_chan1.setter
@@ -515,7 +553,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def digital_gain_control_mode_chan1(self):
-        """ Digital gain control mode for RX2. Option are: automatic spi."""
+        """Digital gain control mode for RX2. Option are: automatic spi."""
         return self._get_iio_attr_str("voltage1", "digital_gain_control_mode", False)
 
     @digital_gain_control_mode_chan1.setter
@@ -524,7 +562,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx0_port_en(self):
-        """Control Port RF Enable mode for RX1. Options are: pin and spi"""
+        """Control Port RF Enable mode for RX1. Options are: pin and spi."""
         return self._get_iio_attr_str("voltage0", "port_en_mode", False)
 
     @rx0_port_en.setter
@@ -533,7 +571,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx0_port_en(self):
-        """Control Port RF Enable mode for TX1. Options are: pin and spi"""
+        """Control Port RF Enable mode for TX1. Options are: pin and spi."""
         return self._get_iio_attr_str("voltage0", "port_en_mode", True)
 
     @tx0_port_en.setter
@@ -542,7 +580,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx1_port_en(self):
-        """Control Port RF Enable mode for RX2. Options are: pin and spi"""
+        """Control Port RF Enable mode for RX2. Options are: pin and spi."""
         return self._get_iio_attr_str("voltage1", "port_en_mode", False)
 
     @rx1_port_en.setter
@@ -551,7 +589,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx1_port_en(self):
-        """Control Port RF Enable mode for TX2. Options are: pin and spi"""
+        """Control Port RF Enable mode for TX2. Options are: pin and spi."""
         return self._get_iio_attr_str("voltage1", "port_en_mode", True)
 
     @tx1_port_en.setter
@@ -560,7 +598,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx0_en(self):
-        """Control RX1 Power state"""
+        """Control RX1 Power state."""
         return self._get_iio_attr("voltage0", "en", False)
 
     @rx0_en.setter
@@ -569,7 +607,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx0_en(self):
-        """"Control TX1 Power state"""
+        """Control TX1 Power state."""
         return self._get_iio_attr("voltage0", "en", True)
 
     @tx0_en.setter
@@ -578,7 +616,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx1_en(self):
-        """"Control RX2 Power state"""
+        """Control RX2 Power state."""
         return self._get_iio_attr("voltage1", "en", False)
 
     @rx1_en.setter
@@ -587,7 +625,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx1_en(self):
-        """"Control TX2 Power state"""
+        """Control TX2 Power state."""
         return self._get_iio_attr("voltage1", "en", True)
 
     @tx1_en.setter
@@ -596,7 +634,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx0_nco_frequency(self):
-        """NCO correction frequency for RX1"""
+        """NCO correction frequency for RX1."""
         return self._get_iio_attr("voltage0", "nco_frequency", False)
 
     @rx0_nco_frequency.setter
@@ -605,7 +643,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx0_nco_frequency(self):
-        """NCO correction frequency for TX1"""
+        """NCO correction frequency for TX1."""
         return self._get_iio_attr("voltage0", "nco_frequency", True)
 
     @tx0_nco_frequency.setter
@@ -614,7 +652,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx1_nco_frequency(self):
-        """NCO correction frequency for RX2"""
+        """NCO correction frequency for RX2."""
         return self._get_iio_attr("voltage1", "nco_frequency", False)
 
     @rx1_nco_frequency.setter
@@ -623,7 +661,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx1_nco_frequency(self):
-        """NCO correction frequency for TX2"""
+        """NCO correction frequency for TX2."""
         return self._get_iio_attr("voltage1", "nco_frequency", True)
 
     @tx1_nco_frequency.setter
@@ -632,7 +670,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def atten_control_mode_chan0(self):
-        """Control TX1 attenuation mode. Options are: bypass, spi, pin"""
+        """Control TX1 attenuation mode. Options are: bypass, spi, pin."""
         return self._get_iio_attr_str("voltage0", "atten_control_mode", True)
 
     @atten_control_mode_chan0.setter
@@ -641,7 +679,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def atten_control_mode_chan1(self):
-        """Control TX2 attenuation mode. Options are: bypass, spi, pin"""
+        """Control TX2 attenuation mode. Options are: bypass, spi, pin."""
         return self._get_iio_attr_str("voltage1", "atten_control_mode", True)
 
     @atten_control_mode_chan1.setter
@@ -650,47 +688,47 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx0_rf_bandwidth(self):
-        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX1 path"""
+        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX1 path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", False)
 
     @property
     def tx0_rf_bandwidth(self):
-        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX1 path"""
+        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX1 path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", True)
 
     @property
     def rx0_sample_rate(self):
-        """rx_sample_rate: Sample rate RX1 path in samples per second"""
+        """rx_sample_rate: Sample rate RX1 path in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", False)
 
     @property
     def tx0_sample_rate(self):
-        """tx_sample_rate: Sample rate TX1 path in samples per second"""
+        """tx_sample_rate: Sample rate TX1 path in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", True)
 
     @property
     def rx1_rf_bandwidth(self):
-        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX2 path"""
+        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX2 path."""
         return self._get_iio_attr("voltage1", "rf_bandwidth", False)
 
     @property
     def tx1_rf_bandwidth(self):
-        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX2 path"""
+        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX2 path."""
         return self._get_iio_attr("voltage1", "rf_bandwidth", True)
 
     @property
     def rx1_sample_rate(self):
-        """rx_sample_rate: Sample rate RX2 path in samples per second"""
+        """rx_sample_rate: Sample rate RX2 path in samples per second."""
         return self._get_iio_attr("voltage1", "sampling_frequency", False)
 
     @property
     def tx1_sample_rate(self):
-        """tx_sample_rate: Sample rate TX2 path in samples per second"""
+        """tx_sample_rate: Sample rate TX2 path in samples per second."""
         return self._get_iio_attr("voltage1", "sampling_frequency", True)
 
     @property
     def rx0_lo(self):
-        """rx0_lo: Carrier frequency of RX1 path"""
+        """rx0_lo: Carrier frequency of RX1 path."""
         return self._get_iio_attr("altvoltage0", "frequency", True)
 
     @rx0_lo.setter
@@ -699,7 +737,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def rx1_lo(self):
-        """rx1_lo: Carrier frequency of RX2 path"""
+        """rx1_lo: Carrier frequency of RX2 path."""
         return self._get_iio_attr("altvoltage1", "frequency", True)
 
     @rx1_lo.setter
@@ -708,7 +746,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx0_lo(self):
-        """tx1_lo: Carrier frequency of TX1 path"""
+        """tx1_lo: Carrier frequency of TX1 path."""
         return self._get_iio_attr("altvoltage2", "frequency", True)
 
     @tx0_lo.setter
@@ -717,7 +755,7 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def tx1_lo(self):
-        """tx1_lo: Carrier frequency of TX2 path"""
+        """tx1_lo: Carrier frequency of TX2 path."""
         return self._get_iio_attr("altvoltage3", "frequency", True)
 
     @tx1_lo.setter
@@ -726,5 +764,5 @@ class adrv9002(rx_tx, context_manager):
 
     @property
     def api_version(self):
-        """api_version: Get the version of the API"""
+        """api_version: Get the version of the API."""
         return self._get_iio_debug_attr_str("api_version")

@@ -10,7 +10,7 @@ from adi.device_base import tx_chan_comp
 
 
 class ad5686_channel(attribute):
-    """AD5686 channel"""
+    """AD5686 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -19,46 +19,46 @@ class ad5686_channel(attribute):
 
     @property
     def raw(self):
-        """AD5686 channel raw value"""
+        """AD5686 channel raw value."""
         return int(self._get_iio_attr_str(self.name, "raw", True, self._ctrl))
 
     @raw.setter
     def raw(self, value):
-        value = max(0, min(int(value), (2 ** self._format.bits) - 1))
+        value = max(0, min(int(value), (2**self._format.bits) - 1))
         self._set_iio_attr(self.name, "raw", True, value)
 
     @property
     def powerdown(self):
-        """AD5686 channel powerdown value"""
+        """AD5686 channel powerdown value."""
         return self._get_iio_attr(self.name, "powerdown", True)
 
     @powerdown.setter
     def powerdown(self, val):
-        """AD5686 channel powerdown value"""
+        """AD5686 channel powerdown value."""
         self._set_iio_attr(self.name, "powerdown", True, val)
 
     @property
     def powerdown_mode(self) -> "ad5686.powerdown_mode":
-        """AD5686 channel powerdown mode value"""
+        """AD5686 channel powerdown mode value."""
         return ad5686.powerdown_mode(
             self._get_iio_attr_str(self.name, "powerdown_mode", True)
         )
 
     @powerdown_mode.setter
     def powerdown_mode(self, mode):
-        """AD5686 channel powerdown value"""
+        """AD5686 channel powerdown value."""
         value = mode.value if isinstance(mode, ad5686.powerdown_mode) else mode
         self._set_iio_attr(self.name, "powerdown_mode", True, value)
 
     @property
     def powerdown_mode_available(self):
-        """AD5686 channel available powerdown modes"""
+        """AD5686 channel available powerdown modes."""
         modes_str = self._get_iio_attr_str(self.name, "powerdown_mode_available", True)
         return [ad5686.powerdown_mode(m) for m in modes_str.split()]
 
     @property
     def scale(self) -> Decimal:
-        """AD5686 channel scale(gain)"""
+        """AD5686 channel scale factor (gain)."""
         return Decimal(self._get_iio_attr_str(self.name, "scale", True))
 
     @scale.setter
@@ -67,33 +67,33 @@ class ad5686_channel(attribute):
 
     @property
     def scale_available(self):
-        """AD5686 channel available scale values"""
+        """AD5686 channel available scale values."""
         scale_str = self._get_iio_attr_str(self.name, "scale_available", True)
         return [Decimal(s) for s in scale_str.split()]
 
     @property
     def voltage(self) -> float:
-        """AD5686 channel value in Volts"""
+        """AD5686 channel value in Volts."""
         return float(self.raw * self.scale / 1000)
 
     @voltage.setter
     def voltage(self, val: float):
-        """AD5686 channel value in Volts"""
+        """AD5686 channel value in Volts."""
         self.raw = int(1000 * Decimal(val) / self.scale)
 
 
 class ad5686(tx_chan_comp):
-    """ AD5686 DAC """
+    """AD5686 DAC."""
 
     class powerdown_mode(Enum):
-        """AD5686 Powerdown Mode Enumeration"""
+        """AD5686 Powerdown Mode Enumeration."""
 
         PULLDOWN_1K = "1kohm_to_gnd"
         PULLDOWN_100K = "100kohm_to_gnd"
         TRISTATE = "three_state"
 
     class gain(Enum):
-        """AD5686 Gain Mode Enumeration"""
+        """AD5686 Gain Mode Enumeration."""
 
         NORMAL = 1
         DOUBLE = 2

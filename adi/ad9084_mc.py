@@ -82,12 +82,12 @@ def _is_mxfe_device(name):
 
 
 class ad9084_mc(ad9084):
-    """ad9084/ad9088 Mixed-Signal Front End (MxFE) Multi-Chip Interface
+    """ad9084/ad9088 Mixed-Signal Front End (MxFE) Multi-Chip Interface.
 
         This class is a generic interface for boards that utilize multiple ad9084
         or ad9088 devices.
 
-    parameters:
+    Parameters:
         uri: type=string
             Optional parameter for the URI of IIO context with ad9084/ad9088(s).
         phy_dev_name: type=string
@@ -191,7 +191,7 @@ class ad9084_mc(ad9084):
         # Bring up DMA and DDS interfaces
         rx_tx.__init__(self)
         sync_start.__init__(self)
-        self.rx_buffer_size = 2 ** 16
+        self.rx_buffer_size = 2**16
 
     def _map_unique(self, paths):
         self._rx_fine_ddc_channel_names = {}
@@ -258,7 +258,11 @@ class ad9084_mc(ad9084):
     def _get_iio_attr_vec(self, channel_names_dict, attr, output):
         return {
             dev: ad9084._get_iio_attr_vec(
-                self, channel_names_dict[dev], attr, output, self._ctx.find_device(dev),
+                self,
+                channel_names_dict[dev],
+                attr,
+                output,
+                self._ctx.find_device(dev),
             )
             for dev in channel_names_dict
         }
@@ -341,9 +345,9 @@ class ad9084_mc(ad9084):
 
 
 class Triton(ad9084_mc):
-    """Quad ad9084 Mixed-Signal Front End (MxFE) Development System
+    """Quad ad9084 Mixed-Signal Front End (MxFE) Development System.
 
-    parameters:
+    Parameters:
         uri: type=string
             Optional parameter for the URI of IIO context with QuadMxFE.
     """
@@ -377,7 +381,7 @@ class Triton(ad9084_mc):
 
     @property
     def rx_dsa0_gain(self):
-        """rx_dsa0_gain: Receiver digital step attenuator gain"""
+        """rx_dsa0_gain: Receiver digital step attenuator gain."""
         return self._get_iio_attr("voltage0", "hardwaregain", True, self._rx_dsa0)
 
     @rx_dsa0_gain.setter
@@ -386,7 +390,7 @@ class Triton(ad9084_mc):
 
     @property
     def rx_dsa1_gain(self):
-        """rx_dsa1_gain: Receiver digital step attenuator gain"""
+        """rx_dsa1_gain: Receiver digital step attenuator gain."""
         return self._get_iio_attr("voltage0", "hardwaregain", True, self._rx_dsa1)
 
     @rx_dsa1_gain.setter
@@ -395,7 +399,7 @@ class Triton(ad9084_mc):
 
     @property
     def rx_dsa2_gain(self):
-        """rx_dsa2_gain: Receiver digital step attenuator gain"""
+        """rx_dsa2_gain: Receiver digital step attenuator gain."""
         return self._get_iio_attr("voltage0", "hardwaregain", True, self._rx_dsa2)
 
     @rx_dsa2_gain.setter
@@ -404,7 +408,7 @@ class Triton(ad9084_mc):
 
     @property
     def rx_dsa3_gain(self):
-        """rx_dsa3_gain: Receiver digital step attenuator gain"""
+        """rx_dsa3_gain: Receiver digital step attenuator gain."""
         return self._get_iio_attr("voltage0", "hardwaregain", True, self._rx_dsa3)
 
     @rx_dsa3_gain.setter
@@ -413,7 +417,7 @@ class Triton(ad9084_mc):
 
     @property
     def lpf_ctrl(self):
-        """lpf_ctrl: Low Pass Filter cutoff"""
+        """lpf_ctrl: Low Pass Filter cutoff."""
         return self._lpf_ctrl.select
 
     @lpf_ctrl.setter
@@ -422,7 +426,7 @@ class Triton(ad9084_mc):
 
     @property
     def hpf_ctrl(self):
-        """hpf_ctrl: High Pass Filter cutoff"""
+        """hpf_ctrl: High Pass Filter cutoff."""
         return self._hpf_ctrl.select
 
     @hpf_ctrl.setter

@@ -6,7 +6,7 @@ from adi.device_base import rx_chan_comp
 
 
 class maxm86161(rx_chan_comp):
-    """MAXM86161 Integrated Optical Data Acquisition System (PPG AFE)
+    """MAXM86161 Integrated Optical Data Acquisition System (PPG AFE).
 
     Args:
         uri:
@@ -287,7 +287,7 @@ class maxm86161(rx_chan_comp):
 
     @property
     def shutdown(self):
-        """Get/set device shutdown (power-down) state."""
+        """Get/set device power-down (shutdown) state."""
         return self._get_iio_debug_attr("shutdown")
 
     @shutdown.setter

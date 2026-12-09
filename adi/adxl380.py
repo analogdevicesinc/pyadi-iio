@@ -9,7 +9,7 @@ from adi.device_base import rx_chan_comp
 
 
 class adxl380_temp_channel(attribute):
-    """adxl380 temperature channel"""
+    """adxl380 temperature channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize an ADXL380 temperature channel."""
@@ -18,22 +18,22 @@ class adxl380_temp_channel(attribute):
 
     @property
     def offset(self):
-        """adxl380 temperature offset value"""
+        """adxl380 temperature offset value."""
         return self._get_iio_attr(self.name, "offset", False)
 
     @property
     def raw(self):
-        """adxl380 temperature raw value"""
+        """adxl380 temperature raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """adxl380 channel scale value"""
+        """adxl380 channel scale value."""
         return self._get_iio_attr(self.name, "scale", False)
 
 
 class adxl380_channel(attribute):
-    """adxl380 acceleration channel"""
+    """adxl380 acceleration channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize an ADXL380 acceleration channel."""
@@ -42,7 +42,7 @@ class adxl380_channel(attribute):
 
     @property
     def calibbias(self):
-        """adxl380 channel offset"""
+        """adxl380 channel offset."""
         return self._get_iio_attr(self.name, "calibbias", False)
 
     @calibbias.setter
@@ -51,7 +51,7 @@ class adxl380_channel(attribute):
 
     @property
     def filter_high_pass_3db_frequency(self):
-        """adxl380 highpass filter cutoff frequency"""
+        """adxl380 highpass filter cutoff frequency."""
         return self._get_iio_attr(self.name, "filter_high_pass_3db_frequency", False)
 
     @filter_high_pass_3db_frequency.setter
@@ -65,53 +65,59 @@ class adxl380_channel(attribute):
 
     @property
     def filter_high_pass_3db_frequency_available(self):
-        """Provides all available highpass filter cutoff frequency settings for the adxl380 channels"""
+        """Provides all available highpass filter cutoff frequency settings for the adxl380 channels."""
         return self._get_iio_attr(
             self.name, "filter_high_pass_3db_frequency_available", False
         )
 
     @property
     def filter_low_pass_3db_frequency(self):
-        """adxl380 lowpass filter cutoff frequency"""
+        """adxl380 lowpass filter cutoff frequency."""
         return self._get_iio_attr(self.name, "filter_low_pass_3db_frequency", False)
 
     @filter_low_pass_3db_frequency.setter
     def filter_low_pass_3db_frequency(self, value):
         self._set_iio_attr(
-            self.name, "filter_low_pass_3db_frequency", False, str(Decimal(value).real),
+            self.name,
+            "filter_low_pass_3db_frequency",
+            False,
+            str(Decimal(value).real),
         )
 
     @property
     def filter_low_pass_3db_frequency_available(self):
-        """Provides all available lowpass filter cutoff frequency settings for the adxl380 channels"""
+        """Provides all available lowpass filter cutoff frequency settings for the adxl380 channels."""
         return self._get_iio_attr(
             self.name, "filter_low_pass_3db_frequency_available", False
         )
 
     @property
     def raw(self):
-        """adxl380 channel raw value"""
+        """adxl380 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """adxl380 channel scale(gain)"""
+        """adxl380 channel scale factor (gain)."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     @scale.setter
     def scale(self, value):
         self._set_iio_attr(
-            self.name, "scale", False, str(Decimal(value).real),
+            self.name,
+            "scale",
+            False,
+            str(Decimal(value).real),
         )
 
     @property
     def scale_available(self):
-        """Provides all available scale settings for the adxl380 channels"""
+        """Provides all available scale settings for the adxl380 channels."""
         return self._get_iio_attr(self.name, "scale_available", False)
 
 
 class adxl380(rx_chan_comp):
-    """ adxl380 3-axis accelerometer """
+    """adxl380 3-axis accelerometer."""
 
     _device_name = "adxl380"
     _rx_unbuffered_data = True
@@ -158,7 +164,7 @@ class adxl380(rx_chan_comp):
 
     @property
     def sampling_frequency(self):
-        """Device sampling frequency"""
+        """Device sampling frequency."""
         return self._get_iio_dev_attr_str("sampling_frequency")
 
     @sampling_frequency.setter
@@ -167,14 +173,14 @@ class adxl380(rx_chan_comp):
 
     @property
     def sampling_frequency_available(self):
-        """Device available sampling frequency"""
+        """Device available sampling frequency."""
         return self._get_iio_dev_attr_str("sampling_frequency_available")
 
     @property
     def waiting_for_supplier(self):
-        """Device waiting for supplier"""
+        """Device waiting for supplier."""
         return self._get_iio_dev_attr_str("waiting_for_supplier")
 
     def to_degrees(self, raw):
-        """Convert raw to degrees Celsius"""
+        """Convert raw to degrees Celsius."""
         return (raw + self.temp.offset) * self.temp.scale / 1000.0

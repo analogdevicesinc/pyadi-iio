@@ -10,7 +10,7 @@ from adi.device_base import tx_chan_comp
 
 
 class ad579x_channel(attribute):
-    """AD579x channel"""
+    """AD579x channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -18,7 +18,7 @@ class ad579x_channel(attribute):
 
     @property
     def raw(self):
-        """AD579x channel raw value"""
+        """AD579x channel raw value."""
         return self._get_iio_attr(self.name, "raw", True)
 
     @raw.setter
@@ -27,7 +27,7 @@ class ad579x_channel(attribute):
 
     @property
     def offset(self):
-        """AD579x channel offset"""
+        """AD579x channel offset."""
         return self._get_iio_attr(self.name, "offset", True)
 
     @offset.setter
@@ -36,7 +36,7 @@ class ad579x_channel(attribute):
 
     @property
     def scale(self):
-        """AD579x channel scale"""
+        """AD579x channel scale."""
         return self._get_iio_attr(self.name, "scale", True)
 
     @scale.setter
@@ -45,7 +45,7 @@ class ad579x_channel(attribute):
 
     @property
     def powerdown(self):
-        """AD579x powerdown config"""
+        """AD579x powerdown config."""
         return self._get_iio_attr_str(self.name, "powerdown", True)
 
     @powerdown.setter
@@ -54,12 +54,12 @@ class ad579x_channel(attribute):
 
     @property
     def powerdown_available(self):
-        """AD579x powedown available"""
+        """AD579x powedown available."""
         return self._get_iio_attr_str(self.name, "powerdown_available", True)
 
 
 class ad579x(tx_chan_comp):
-    """ AD579x DAC """
+    """AD579x DAC."""
 
     channel = []  # type: ignore
     compatible_parts = [
@@ -74,14 +74,14 @@ class ad579x(tx_chan_comp):
     _channel_def = ad579x_channel
 
     def __post_init__(self):
-        """Populate output_bits list"""
+        """Populate output_bits list."""
         self.output_bits = []
         for ch in self._ctrl.channels:
             self.output_bits.append(ch.data_format.bits)
 
     @property
     def powerdown_mode(self):
-        """Ad579x powerdown_mode config"""
+        """Ad579x powerdown_mode config."""
         return self._get_iio_dev_attr_str("powerdown_mode")
 
     @powerdown_mode.setter
@@ -90,12 +90,12 @@ class ad579x(tx_chan_comp):
 
     @property
     def powerdown_mode_available(self):
-        """AD579x powedown mode available"""
+        """AD579x powedown mode available."""
         return self._get_iio_dev_attr_str("powerdown_mode_available")
 
     @property
     def sampling_frequency(self):
-        """AD579x sampling frequency config"""
+        """AD579x sampling frequency config."""
         return self._get_iio_dev_attr_str("sampling_frequency")
 
     @sampling_frequency.setter

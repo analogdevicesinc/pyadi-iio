@@ -9,9 +9,9 @@ from adi.ad9081_mc import QuadMxFE
 
 
 class QuadMxFE_multi(object):
-    """ADQUADMXFExEBZ Multi-SOM Manager
+    """ADQUADMXFExEBZ Multi-SOM Manager.
 
-    parameters:
+    Parameters:
         primary_uri: type=string
             URI of primary ADQUADMXFExEBZ. Parent HMC7044 is connected
             to this SOM
@@ -23,7 +23,7 @@ class QuadMxFE_multi(object):
             JESD object(s) associated with secondary ADQUADMXFExEBZ(s)
     """
 
-    __rx_buffer_size_multi = 2 ** 14
+    __rx_buffer_size_multi = 2**14
     secondaries: List[QuadMxFE] = []
 
     def __init__(
@@ -59,7 +59,7 @@ class QuadMxFE_multi(object):
         self.primary._clock_chip_ext = self.primary._ctx.find_device("hmc7044-ext")
 
     def reinitialize(self):
-        """ reinitialize: reinitialize all transceivers """
+        """reinitialize: reinitialize all transceivers."""
         for dev in self.secondaries + [self.primary]:
             property_names = [p for p in dir(dev) if "reinitialize" in p]
             for p in property_names:
@@ -67,7 +67,7 @@ class QuadMxFE_multi(object):
 
     @property
     def rx_buffer_size(self):
-        """rx_buffer_size: Size of receive buffer in samples for each device"""
+        """rx_buffer_size: Size of receive buffer in samples for each device."""
         return self.__rx_buffer_size_multi
 
     @rx_buffer_size.setter
@@ -185,9 +185,9 @@ class QuadMxFE_multi(object):
         return vals
 
     def hmc7044_set_cap_sel(self, vals):
-        """hmc7044_set_cap_sel:
+        """hmc7044_set_cap_sel.
 
-        parameters:
+        Args:
             vals: type=list
                 Forces certain Capacitor bank selections.
                 Typically the list returned form hmc7044_cap_sel
@@ -198,9 +198,11 @@ class QuadMxFE_multi(object):
         self.primary._clock_chip_ext.reg_write(0xB2, vals.pop(0) << 2 | 1)
 
     def hmc7044_ext_output_delay(self, chan, digital, analog_ps):
-        """hmc7044_ext_output_delay:
+        """hmc7044_ext_output_delay.
 
-        parameters:
+        Args:
+            chan: type=int
+                Output channel index, from 0 to 13.
             digital: type=int
                 Digital delay. Adjusts the phase of the divider signal
                 by up to 17 half cycles of the VCO.
@@ -222,9 +224,11 @@ class QuadMxFE_multi(object):
         self.primary._clock_chip_ext.reg_write(0xCC + offs, int(digital) & 0x1F)
 
     def hmc7044_car_output_delay(self, chan, digital, analog_ps):
-        """hmc7044_car_output_delay:
+        """hmc7044_car_output_delay.
 
-        parameters:
+        Args:
+            chan: type=int
+                Output channel index, from 0 to 13.
             digital: type=int
                 Digital delay. Adjusts the phase of the divider signal
                 by up to 17 half cycles of the VCO.
@@ -262,7 +266,7 @@ class QuadMxFE_multi(object):
             dev.tx_sync_start = "arm"
 
     def sysref_request(self):
-        """ sysref_request: Sysref request for parent HMC7044 """
+        """sysref_request: Sysref request for parent HMC7044."""
         self.primary._clock_chip_ext.attrs["sysref_request"].value = "1"
 
     def __refill_samples(self, dev, is_primary):

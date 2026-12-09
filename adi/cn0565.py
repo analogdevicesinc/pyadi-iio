@@ -11,14 +11,13 @@ from adi.context_manager import context_manager
 
 
 class cn0565(ad5940, adg2128):
-
     """The CN0565 class inherits features from both the AD5940 (providing high
     precision in impedance and electrochemical frontend) and the ADG2128
     (enabling arbitrary assignment of force and sense electrodes). '
     These combined functionalities are utilized for Electrical
     Impedance Tomography.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of the platform
     """
@@ -39,7 +38,7 @@ class cn0565(ad5940, adg2128):
 
     @property
     def electrode_count(self):
-        """electrode_count: Number of electrodes"""
+        """electrode_count: Number of electrodes."""
         return self._electrode_count
 
     @electrode_count.setter
@@ -48,7 +47,7 @@ class cn0565(ad5940, adg2128):
 
     @property
     def force_distance(self):
-        """force_distance: Number of electrodes between forcing electrodes. 1 means they are adjacent"""
+        """force_distance: Number of electrodes between forcing electrodes. 1 means they are adjacent."""
         return self._force_distance
 
     @force_distance.setter
@@ -57,7 +56,7 @@ class cn0565(ad5940, adg2128):
 
     @property
     def sense_distance(self):
-        """sense_distance: Number of electrodes between sensing electrodes. 1 means they are adjacent"""
+        """sense_distance: Number of electrodes between sensing electrodes. 1 means they are adjacent."""
         return self._sense_distance
 
     @sense_distance.setter
@@ -66,9 +65,10 @@ class cn0565(ad5940, adg2128):
 
     @property
     def switch_sequence(self):
-        """switch_sequence: type=np.array
-            Sequence of combinations of forcing electrodes and sensing electrodes in the form of
-            f+, s+, s-, s+
+        """switch_sequence: type=np.array.
+
+        Sequence of combinations of forcing electrodes and sensing electrodes in the form of
+        f+, s+, s-, s+.
         """
         seq = 0
         ret = []
@@ -89,8 +89,9 @@ class cn0565(ad5940, adg2128):
 
     @property
     def all_voltages(self):
-        """all_voltages: type=np.array
-            Voltage readings from different electrode combinations
+        """all_voltages: type=np.array.
+
+        Voltage readings from different electrode combinations.
         """
         if self._switch_sequence is None:
             self._switch_sequence = self.switch_sequence
@@ -115,7 +116,8 @@ class cn0565(ad5940, adg2128):
 
     @property
     def electrode_count_available(self):
-        """electrode_count_available: type=np.array
-            Supported Electrode Counts
+        """electrode_count_available: type=np.array.
+
+        Supported Electrode Counts.
         """
         return np.array([8, 16, 32])

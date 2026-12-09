@@ -170,7 +170,7 @@ class adis16550(rx_def):
 
     @property
     def sample_rate(self):
-        """sample_rate: Sample rate in samples per second"""
+        """sample_rate: Sample rate in samples per second."""
         return self._get_iio_dev_attr("sampling_frequency")
 
     @sample_rate.setter
@@ -179,7 +179,7 @@ class adis16550(rx_def):
 
     @property
     def current_timestamp_clock(self):
-        """current_timestamp_clock: Source clock for timestamps"""
+        """current_timestamp_clock: Source clock for timestamps."""
         return self._get_iio_dev_attr("current_timestamp_clock")
 
     @current_timestamp_clock.setter
@@ -350,27 +350,27 @@ class adis16550(rx_def):
 
     @property
     def firmware_revision(self):
-        """firmware_revision: the firmware revision for the internal firmware"""
+        """firmware_revision: the firmware revision for the internal firmware."""
         return self._get_iio_debug_attr_str("firmware_revision")
 
     @property
     def firmware_date(self):
-        """firmware_date: the factory configuration date"""
+        """firmware_date: the factory configuration date."""
         return self._get_iio_debug_attr_str("firmware_date")
 
     @property
     def product_id(self):
-        """product_id: the numerical portion of the device number"""
+        """product_id: the numerical portion of the device number."""
         return self._get_iio_debug_attr("product_id")
 
     @property
     def serial_number(self):
-        """serial_number: lot specific serial number"""
+        """serial_number: lot specific serial number."""
         return self._get_iio_debug_attr_str("serial_number")
 
     @property
     def flash_count(self):
-        """flash_counter: flash memory write count"""
+        """flash_counter: flash memory write count."""
         return self._get_iio_debug_attr("flash_count")
 
     class _temp_channel(attribute):
@@ -382,21 +382,21 @@ class adis16550(rx_def):
 
         @property
         def raw(self):
-            """ADIS16550 raw value"""
+            """ADIS16550 raw value."""
             return self._get_iio_attr(self.name, "raw", False)
 
         @property
         def scale(self):
-            """ADIS16550 scale value"""
+            """ADIS16550 scale value."""
             return self._get_iio_attr(self.name, "scale", False)
 
         @property
         def offset(self):
-            """ADIS16550 offset value"""
+            """ADIS16550 offset value."""
             return self._get_iio_attr(self.name, "offset", False)
 
     class _simple_channel(attribute):
-        """ADIS16550 basic channel, only scale an raw values"""
+        """ADIS16550 basic channel, only scale an raw values."""
 
         def __init__(self, ctrl, channel_name):
             self.name = channel_name
@@ -404,12 +404,12 @@ class adis16550(rx_def):
 
         @property
         def raw(self):
-            """ADIS16550 raw value"""
+            """ADIS16550 raw value."""
             return self._get_iio_attr(self.name, "raw", False)
 
         @property
         def scale(self):
-            """ADIS16550 scale value"""
+            """ADIS16550 scale value."""
             return self._get_iio_attr(self.name, "scale", False)
 
     class _extended_channel(_simple_channel):
@@ -421,7 +421,7 @@ class adis16550(rx_def):
 
         @property
         def calibbias(self):
-            """ADIS16550 calibration offset"""
+            """ADIS16550 calibration offset."""
             return self._get_iio_attr(self.name, "calibbias", False)
 
         @calibbias.setter
@@ -430,7 +430,7 @@ class adis16550(rx_def):
 
         @property
         def calibscale(self):
-            """ADIS16550 calibration scale"""
+            """ADIS16550 calibration scale."""
             return self._get_iio_attr(self.name, "calibscale", False)
 
         @calibscale.setter
@@ -439,7 +439,7 @@ class adis16550(rx_def):
 
         @property
         def filter_low_pass_3db_frequency(self):
-            """ADIS16550 channel bandwidth"""
+            """ADIS16550 channel bandwidth."""
             return self._get_iio_attr(self.name, "filter_low_pass_3db_frequency", False)
 
         @filter_low_pass_3db_frequency.setter

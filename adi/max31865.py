@@ -8,7 +8,7 @@ from adi.device_base import rx_chan_comp
 
 
 class max31865_channel_temp(attribute):
-    """MAX31865 temp channel"""
+    """MAX31865 temp channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize a MAX31865 temperature channel."""
@@ -17,17 +17,17 @@ class max31865_channel_temp(attribute):
 
     @property
     def raw(self):
-        """MAX31865 channel raw value"""
+        """MAX31865 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def scale(self):
-        """MAX31865 channel scale value"""
+        """MAX31865 channel scale value."""
         return self._get_iio_attr(self.name, "scale", False)
 
 
 class max31865_channel_filt(attribute):
-    """MAX31865 filter channel"""
+    """MAX31865 filter channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize a MAX31865 filter channel."""
@@ -36,17 +36,17 @@ class max31865_channel_filt(attribute):
 
     @property
     def notch(self):
-        """MAX31865 Notch center frequency"""
+        """MAX31865 Notch center frequency."""
         return self._get_iio_attr(self.name, "notch_center_frequency", False)
 
     @notch.setter
     def notch(self, value):
-        """MAX31865 Notch center frequency (50 or 60)"""
+        """MAX31865 Notch center frequency (50 or 60)."""
         return self._set_iio_attr(self.name, "notch_center_frequency", False, value)
 
 
 class max31865(rx_chan_comp):
-    """MAX31865 RTD to Digital device"""
+    """MAX31865 RTD to Digital device."""
 
     _device_name = "max31865"
     _rx_data_type = np.int16
@@ -70,10 +70,10 @@ class max31865(rx_chan_comp):
 
     @property
     def fault(self):
-        """MAX31865 Over/Under Voltage Flag"""
+        """MAX31865 Over/Under Voltage Flag."""
         return self._get_iio_dev_attr("fault_ovuv")
 
     @property
     def samp_available(self):
-        """MAX31865 Sampling frequency"""
+        """MAX31865 Sampling frequency."""
         return self._get_iio_dev_attr("sampling_frequency_available")

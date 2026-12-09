@@ -9,7 +9,7 @@ from .dsp import _dec_int_fpga_filter
 
 
 class ad9364(rx_tx_def, context_manager):
-    """AD9364 Transceiver"""
+    """AD9364 Transceiver."""
 
     _complex_data = True
     _rx_channel_names = ["voltage0", "voltage1"]
@@ -21,7 +21,7 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def filter(self):
-        """Load FIR filter file. Provide path to filter file to attribute"""
+        """Load FIR filter file. Provide path to filter file to attribute."""
         return self._get_iio_dev_attr("filter_fir_config")
 
     @filter.setter
@@ -35,8 +35,10 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def loopback(self):
-        """loopback: Set loopback mode. Options are:
-        0 (Disable), 1 (Digital), 2 (RF)"""
+        """loopback: Set loopback mode.
+
+        Options are: 0 (Disable), 1 (Digital), 2 (RF).
+        """
         return self._get_iio_debug_attr("loopback")
 
     @loopback.setter
@@ -45,8 +47,10 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def gain_control_mode_chan0(self):
-        """gain_control_mode_chan0: Mode of receive path AGC. Options are:
-        slow_attack, fast_attack, manual"""
+        """gain_control_mode_chan0: Mode of receive path AGC.
+
+        Options are: slow_attack, fast_attack, manual.
+        """
         return self._get_iio_attr_str("voltage0", "gain_control_mode", False)
 
     @gain_control_mode_chan0.setter
@@ -55,8 +59,10 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def rx_hardwaregain_chan0(self):
-        """rx_hardwaregain_chan0: Gain applied to RX path. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        """rx_hardwaregain_chan0: Gain applied to RX path.
+
+        Only applicable when gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage0", "hardwaregain", False)
 
     @rx_hardwaregain_chan0.setter
@@ -66,7 +72,7 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def tx_hardwaregain_chan0(self):
-        """tx_hardwaregain_chan0: Attenuation applied to TX path"""
+        """tx_hardwaregain_chan0: Attenuation applied to TX path."""
         return self._get_iio_attr("voltage0", "hardwaregain", True)
 
     @tx_hardwaregain_chan0.setter
@@ -75,7 +81,7 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def rx_rf_bandwidth(self):
-        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path"""
+        """rx_rf_bandwidth: Bandwidth of front-end analog filter of RX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", False)
 
     @rx_rf_bandwidth.setter
@@ -84,7 +90,7 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def tx_rf_bandwidth(self):
-        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path"""
+        """tx_rf_bandwidth: Bandwidth of front-end analog filter of TX path."""
         return self._get_iio_attr("voltage0", "rf_bandwidth", True)
 
     @tx_rf_bandwidth.setter
@@ -93,7 +99,7 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def sample_rate(self):
-        """sample_rate: Sample rate RX and TX paths in samples per second"""
+        """sample_rate: Sample rate RX and TX paths in samples per second."""
         return self._get_iio_attr("voltage0", "sampling_frequency", False)
 
     @sample_rate.setter
@@ -189,7 +195,7 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def rx_lo(self):
-        """rx_lo: Carrier frequency of RX path"""
+        """rx_lo: Carrier frequency of RX path."""
         return self._get_iio_attr("altvoltage0", "frequency", True)
 
     @rx_lo.setter
@@ -198,7 +204,7 @@ class ad9364(rx_tx_def, context_manager):
 
     @property
     def tx_lo(self):
-        """tx_lo: Carrier frequency of TX path"""
+        """tx_lo: Carrier frequency of TX path."""
         return self._get_iio_attr("altvoltage1", "frequency", True)
 
     @tx_lo.setter
@@ -207,15 +213,18 @@ class ad9364(rx_tx_def, context_manager):
 
 
 class ad9361(ad9364):
-    """AD9361 Transceiver"""
+    """AD9361 Transceiver."""
 
     _rx_channel_names = ["voltage0", "voltage1", "voltage2", "voltage3"]
     _tx_channel_names = ["voltage0", "voltage1", "voltage2", "voltage3"]
 
     @property
     def gain_control_mode_chan1(self):
-        """gain_control_mode_chan1: Mode of receive path AGC. Options are:
-        slow_attack, fast_attack, manual"""
+        """gain_control_mode_chan1: Mode of receive path AGC.
+
+        Options are:
+        slow_attack, fast_attack, manual.
+        """
         return self._get_iio_attr_str("voltage1", "gain_control_mode", False)
 
     @gain_control_mode_chan1.setter
@@ -224,8 +233,10 @@ class ad9361(ad9364):
 
     @property
     def rx_hardwaregain_chan1(self):
-        """rx_hardwaregain_chan1: Gain applied to RX path. Only applicable when
-        gain_control_mode is set to 'manual'"""
+        """rx_hardwaregain_chan1: Gain applied to RX path.
+
+        Only applicable when gain_control_mode is set to 'manual'.
+        """
         return self._get_iio_attr("voltage1", "hardwaregain", False)
 
     @rx_hardwaregain_chan1.setter
@@ -235,7 +246,7 @@ class ad9361(ad9364):
 
     @property
     def tx_hardwaregain_chan1(self):
-        """tx_hardwaregain_chan1: Attenuation applied to TX path"""
+        """tx_hardwaregain_chan1: Attenuation applied to TX path."""
         return self._get_iio_attr("voltage1", "hardwaregain", True)
 
     @tx_hardwaregain_chan1.setter
@@ -244,13 +255,13 @@ class ad9361(ad9364):
 
 
 class ad9363(ad9361):
-    """AD9363 Transceiver"""
+    """AD9363 Transceiver."""
 
     pass
 
 
 class Pluto(ad9364, _dec_int_fpga_filter):
-    """PlutoSDR Evaluation Platform"""
+    """PlutoSDR Evaluation Platform."""
 
     _device_name = "PlutoSDR"
     _uri_auto = "ip:pluto.local"

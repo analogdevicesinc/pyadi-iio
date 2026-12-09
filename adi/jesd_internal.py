@@ -6,7 +6,7 @@ from .sshfs import sshfs
 
 
 class jesd:
-    """JESD Monitoring"""
+    """JESD Monitoring."""
 
     def __init__(self, address, username="root", password="analog"):
         if "ip:" in address:

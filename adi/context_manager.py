@@ -11,7 +11,7 @@ class context_manager(object):
 
     @property
     def ctx(self) -> iio.Context:
-        """IIO Context"""
+        """IIO Context."""
         return self._ctx
 
     def __init__(self, uri="", _device_name=""):
@@ -38,7 +38,7 @@ class context_manager(object):
             raise Exception("No device found")
 
     def close(self):
-        """Close the IIO context"""
+        """Close the IIO context."""
         if self._ctx:
             del self._ctx
             self._ctx = None

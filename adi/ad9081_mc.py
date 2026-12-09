@@ -70,12 +70,12 @@ def _find_dev_with_buffers(ctx, output=False, contains=""):
 
 
 class ad9081_mc(ad9081):
-    """AD9081 Mixed-Signal Front End (MxFE) Multi-Chip Interface
+    """AD9081 Mixed-Signal Front End (MxFE) Multi-Chip Interface.
 
         This class is a generic interface for boards that utilize multiple AD9081
         devices.
 
-    parameters:
+    Parameters:
         uri: type=string
             Optional parameter for the URI of IIO context with AD9081(s).
         phy_dev_name: type=string
@@ -168,7 +168,7 @@ class ad9081_mc(ad9081):
         # Bring up DMA and DDS interfaces
         rx_tx.__init__(self)
         sync_start.__init__(self)
-        self.rx_buffer_size = 2 ** 16
+        self.rx_buffer_size = 2**16
 
     def _map_unique(self, paths):
         self._rx_fine_ddc_channel_names = {}
@@ -232,7 +232,11 @@ class ad9081_mc(ad9081):
     def _get_iio_attr_vec(self, channel_names_dict, attr, output):
         return {
             dev: ad9081._get_iio_attr_vec(
-                self, channel_names_dict[dev], attr, output, self._ctx.find_device(dev),
+                self,
+                channel_names_dict[dev],
+                attr,
+                output,
+                self._ctx.find_device(dev),
             )
             for dev in channel_names_dict
         }
@@ -336,9 +340,9 @@ class ad9081_mc(ad9081):
 
 
 class QuadMxFE(ad9081_mc):
-    """Quad AD9081 Mixed-Signal Front End (MxFE) Development System
+    """Quad AD9081 Mixed-Signal Front End (MxFE) Development System.
 
-    parameters:
+    Parameters:
         uri: type=string
             Optional parameter for the URI of IIO context with QuadMxFE.
     """
@@ -359,7 +363,7 @@ class QuadMxFE(ad9081_mc):
 
     @property
     def rx_dsa_gain(self):
-        """rx_dsa_gain: Receiver digital step attenuator gain"""
+        """rx_dsa_gain: Receiver digital step attenuator gain."""
         return self._get_iio_attr("voltage0", "hardwaregain", True, self._rx_dsa)
 
     @rx_dsa_gain.setter

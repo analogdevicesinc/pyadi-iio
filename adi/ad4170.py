@@ -11,7 +11,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad4170_channel(attribute):
-    """AD4170 channel"""
+    """AD4170 channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -19,12 +19,12 @@ class ad4170_channel(attribute):
 
     @property
     def raw(self):
-        """AD4170 channel raw value"""
+        """AD4170 channel raw value."""
         return self._get_iio_attr(self.name, "raw", False)
 
     @property
     def offset(self):
-        """AD4170 channel offset"""
+        """AD4170 channel offset."""
         return float(self._get_iio_attr_str(self.name, "offset", False))
 
     @offset.setter
@@ -33,7 +33,7 @@ class ad4170_channel(attribute):
 
     @property
     def scale(self):
-        """AD4170 channel scale"""
+        """AD4170 channel scale."""
         return float(self._get_iio_attr_str(self.name, "scale", False))
 
     @scale.setter
@@ -42,16 +42,16 @@ class ad4170_channel(attribute):
 
 
 class ad4170(rx_chan_comp):
-    """AD4170 ADC"""
+    """AD4170 ADC."""
 
     channel = []  # type: ignore
-    compatible_parts = ["ad4170", "ad4190"]
+    compatible_parts = ["ad4170", "ad4190", "ad4171-8"]
     _device_name = ""
     _complex_data = False
     _channel_def = ad4170_channel
 
     def to_volts(self, index, val):
-        """Converts raw value to SI"""
+        """Converts raw value to SI."""
         _scale = self.channel[index].scale
 
         ret = None

@@ -7,7 +7,7 @@ from adi.device_base import tx_chan_comp
 
 
 class ad5710r(tx_chan_comp):
-    """ AD5710r DAC """
+    """AD5710r DAC."""
 
     _complex_data = False
     _device_name = ""
@@ -20,14 +20,14 @@ class ad5710r(tx_chan_comp):
 
     @property
     def output_bits(self):
-        """AD5710r channel-wise number of output bits list"""
+        """AD5710r channel-wise number of output bits list."""
         return self._output_bits
 
     ### Add device attributes here ###
 
     @property
     def sampling_frequency(self):
-        """AD5710r sampling frequency config"""
+        """AD5710r sampling frequency config."""
         return self._get_iio_dev_attr_str("sampling_frequency")
 
     @sampling_frequency.setter
@@ -36,12 +36,12 @@ class ad5710r(tx_chan_comp):
 
     @property
     def all_ch_operating_mode_avail(self):
-        """AD5710r all channels operating mode available"""
+        """AD5710r all channels operating mode available."""
         return self._get_iio_dev_attr_str("all_ch_operating_mode_available")
 
     @property
     def all_ch_operating_mode(self):
-        """AD5710r all channels operating mode config"""
+        """AD5710r all channels operating mode config."""
         return self._get_iio_dev_attr_str("all_ch_operating_mode")
 
     @all_ch_operating_mode.setter
@@ -56,7 +56,7 @@ class ad5710r(tx_chan_comp):
 
     @property
     def all_ch_input_registers(self):
-        """AD5710r all input registers config"""
+        """AD5710r all input registers config."""
         return self._get_iio_dev_attr_str("all_ch_input_registers")
 
     @all_ch_input_registers.setter
@@ -65,7 +65,7 @@ class ad5710r(tx_chan_comp):
 
     @property
     def all_ch_raw(self):
-        """AD5710r all dac registers config"""
+        """AD5710r all dac registers config."""
         return self._get_iio_dev_attr_str("all_ch_raw")
 
     @all_ch_raw.setter
@@ -74,12 +74,12 @@ class ad5710r(tx_chan_comp):
 
     @property
     def reference_select_available(self):
-        """AD5710r reference voltage available"""
+        """AD5710r reference voltage available."""
         return self._get_iio_dev_attr_str("reference_select_available")
 
     @property
     def reference_select(self):
-        """AD5710r reference voltage config"""
+        """AD5710r reference voltage config."""
         return self._get_iio_dev_attr_str("reference_select")
 
     @reference_select.setter
@@ -94,12 +94,12 @@ class ad5710r(tx_chan_comp):
 
     @property
     def sw_ldac_trigger_avail(self):
-        """AD5710r sw_ldac_trigger available"""
+        """AD5710r sw_ldac_trigger available."""
         return self._get_iio_dev_attr_str("sw_ldac_trigger_available")
 
     @property
     def sw_ldac_trigger(self):
-        """AD5710r software ldac trigger config"""
+        """AD5710r software ldac trigger config."""
         return self._get_iio_dev_attr_str("sw_ldac_trigger")
 
     @sw_ldac_trigger.setter
@@ -114,12 +114,12 @@ class ad5710r(tx_chan_comp):
 
     @property
     def hw_ldac_trigger_avail(self):
-        """AD5710r hw_ldac_trigger available"""
+        """AD5710r hw_ldac_trigger available."""
         return self._get_iio_dev_attr_str("hw_ldac_trigger_available")
 
     @property
     def hw_ldac_trigger(self):
-        """AD5710r hardware ldac trigger config"""
+        """AD5710r hardware ldac trigger config."""
         return self._get_iio_dev_attr_str("hw_ldac_trigger")
 
     @hw_ldac_trigger.setter
@@ -134,12 +134,12 @@ class ad5710r(tx_chan_comp):
 
     @property
     def range_avail(self):
-        """AD5710r range available"""
+        """AD5710r range available."""
         return self._get_iio_dev_attr_str("range_available")
 
     @property
     def range(self):
-        """AD5710r range config"""
+        """AD5710r range config."""
         return self._get_iio_dev_attr_str("range")
 
     @range.setter
@@ -154,12 +154,12 @@ class ad5710r(tx_chan_comp):
 
     @property
     def mux_out_select_avail(self):
-        """AD5710r mux_out_select available"""
+        """AD5710r mux_out_select available."""
         return self._get_iio_dev_attr_str("mux_out_select_available")
 
     @property
     def mux_out_select(self):
-        """AD5710r mux out select"""
+        """AD5710r mux out select."""
         return self._get_iio_dev_attr_str("mux_out_select")
 
     @mux_out_select.setter
@@ -175,7 +175,7 @@ class ad5710r(tx_chan_comp):
     ############################################################################
 
     class _channel(attribute):
-        """AD5710r channel"""
+        """AD5710r channel."""
 
         def __init__(self, ctrl, channel_name):
             """Initialize a channel wrapper."""
@@ -185,7 +185,7 @@ class ad5710r(tx_chan_comp):
         ### Add channel attributes here ###
         @property
         def input_register(self):
-            """AD5710r channel input register value"""
+            """AD5710r channel input register value."""
             return self._get_iio_attr(self.name, "input_register", True)
 
         @input_register.setter
@@ -194,7 +194,7 @@ class ad5710r(tx_chan_comp):
 
         @property
         def raw(self):
-            """AD5710r channel raw value"""
+            """AD5710r channel raw value."""
             return self._get_iio_attr(self.name, "raw", True)
 
         @raw.setter
@@ -203,22 +203,22 @@ class ad5710r(tx_chan_comp):
 
         @property
         def offset(self):
-            """AD5710r channel offset"""
+            """AD5710r channel offset."""
             return self._get_iio_attr(self.name, "offset", True)
 
         @property
         def scale(self):
-            """AD5710r channel scale"""
+            """AD5710r channel scale."""
             return self._get_iio_attr(self.name, "scale", True)
 
         @property
         def ch_mode_avail(self):
-            """Ad5710r channel modes available"""
+            """Ad5710r channel modes available."""
             return self._get_iio_attr_str(self.name, "ch_mode_available", True)
 
         @property
         def ch_mode(self):
-            """Ad5710r channel mode config"""
+            """Ad5710r channel mode config."""
             return self._get_iio_attr_str(self.name, "ch_mode", True)
 
         @ch_mode.setter
@@ -233,12 +233,12 @@ class ad5710r(tx_chan_comp):
 
         @property
         def operating_mode_avail(self):
-            """AD5710r channel operating mode settings"""
+            """AD5710r channel operating mode settings."""
             return self._get_iio_attr_str(self.name, "operating_mode_available", True)
 
         @property
         def operating_mode(self):
-            """AD5710r channel operating mode"""
+            """AD5710r channel operating mode."""
             return self._get_iio_attr_str(self.name, "operating_mode", True)
 
         @operating_mode.setter

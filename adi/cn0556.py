@@ -5,15 +5,16 @@ import adi
 
 
 class cn0556(adi.cn0554):
+    """CN0556 Programmable High Current and Voltage Source/Sink Power Supply.
 
-    """The CN0556 class inherits features from the CN0554 (providing full
+    The CN0556 class inherits features from the CN0554 (providing full
     control and monitoring of the input and output voltages and currents)
     and the one_bit_adc_dac (sets the mode of the regulator to either Buck
     or Boost and enables and disables the LT8228). These combined
     functionalities are utilized for a Programmable High Current and
     Voltage Source/Sink Power Supply.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of the platform
     """
@@ -24,7 +25,7 @@ class cn0556(adi.cn0554):
             "offset": 11.345,
             "min": 0.07,
             "max": 10.0,
-            "unit": "A"
+            "unit": "A",
             # I1P = 11.345-1.1274*ISET1P_CTL
         },
         "buck_output_current_limit": {
@@ -32,7 +33,7 @@ class cn0556(adi.cn0554):
             "offset": 39.623,
             "min": 0.0,
             "max": 35.0,
-            "unit": "A"
+            "unit": "A",
             # I2P = 39.623-4.0108*ISET2P_CTL
         },
         "buck_input_undervoltage": {
@@ -40,7 +41,7 @@ class cn0556(adi.cn0554):
             "offset": 60.415,
             "min": 12.0,
             "max": 54.0,
-            "unit": "V"
+            "unit": "V",
             # VUV1 = 60.415-5.1281*UV1_CTL
         },
         "buck_target_output_voltage": {
@@ -48,7 +49,7 @@ class cn0556(adi.cn0554):
             "offset": 15.685,
             "min": 2.0,
             "max": 14.0,
-            "unit": "V"
+            "unit": "V",
             # V2D = 15.685-1.4666*FB2_CTL
         },
         "boost_input_current_limit": {
@@ -56,7 +57,7 @@ class cn0556(adi.cn0554):
             "offset": 39.623,
             "min": 0.0,
             "max": 35.0,
-            "unit": "A"
+            "unit": "A",
             # I2N = 39.623-4.0108*ISET2N_CTL
         },
         "boost_output_current_limit": {
@@ -64,7 +65,7 @@ class cn0556(adi.cn0554):
             "offset": 11.345,
             "min": 0.07,
             "max": 10.0,
-            "unit": "A"
+            "unit": "A",
             # I1N = 11.345-1.1274*ISET1N_CTL
         },
         "boost_input_undervoltage": {
@@ -72,7 +73,7 @@ class cn0556(adi.cn0554):
             "offset": 13.386,
             "min": 8.0,
             "max": 12.0,
-            "unit": "V"
+            "unit": "V",
             # VUV2 = 13.386-1.2195*UV2_CTL
         },
         "boost_target_output_voltage": {
@@ -80,7 +81,7 @@ class cn0556(adi.cn0554):
             "offset": 61.995,
             "min": 14.0,
             "max": 56.0,
-            "unit": "V"
+            "unit": "V",
             # V2D = 61.995-4.859*FB1_CTL
         },
         # Measurements
@@ -138,7 +139,7 @@ class cn0556(adi.cn0554):
 
     @property
     def drxn(self):
-        """drxn: operating mode of the board. Returns '1' if in Buck Mode and '0' if in Boost Mode"""
+        """drxn: operating mode of the board. Returns '1' if in Buck Mode and '0' if in Boost Mode."""
         return self.gpio.gpio_drxn
 
     @drxn.setter
@@ -153,8 +154,10 @@ class cn0556(adi.cn0554):
 
     @property
     def enable(self):
-        """enable the LT8228 device when True.
-        When set to false, device is disabled, DAC outputs set to 0, and sets the DRXN to boost mode."""
+        """Enable the LT8228 device when True.
+
+        When set to false, device is disabled, DAC outputs set to 0, and sets the DRXN to boost mode.
+        """
         return self.gpio.gpio_en
 
     @enable.setter
@@ -175,7 +178,7 @@ class cn0556(adi.cn0554):
 
     @property
     def intvcc_voltage(self):
-        """Return voltage at INTVCC pin in volts (V)"""
+        """Return voltage at INTVCC pin in volts (V)."""
         return self.read_value(
             self.adc.channel[10],
             "raw",
@@ -185,7 +188,7 @@ class cn0556(adi.cn0554):
 
     @property
     def share_voltage(self):
-        """Return voltage at SHARE pin in volts (V)"""
+        """Return voltage at SHARE pin in volts (V)."""
         return self.read_value(
             self.adc.channel[12],
             "raw",
@@ -215,9 +218,10 @@ class cn0556(adi.cn0554):
 
     @property
     def buck_target_output_voltage(self):
-        """
-        Compute for the target buck output voltage set at V2 side
-        using DAC data and scale and offset factors based on resistor divider network at FB2 node.
+        """Compute the target buck output voltage set at V2 side.
+
+        Uses DAC data and scale and offset factors based on the resistor divider
+        network at the FB2 node.
 
         returns buck target output voltage and DAC output voltage in volts (V)
         return type: (float, float)
@@ -282,15 +286,15 @@ class cn0556(adi.cn0554):
 
     @property
     def buck_input_undervoltage(self):
-        """
-        Compute for the buck input undervoltage set at V1 side
-        using DAC data and scale and offset factors based on resistor divider network at UV1 node.
+        """Compute the buck input undervoltage set at V1 side.
+
+        Uses DAC data and scale and offset factors based on the resistor divider
+        network at the UV1 node.
 
         returns buck input undervoltage and DAC output voltage in volts (V)
         return type: (float, float)
 
         """
-
         return (
             self.read_value(
                 self.dac.voltage4,
@@ -320,9 +324,10 @@ class cn0556(adi.cn0554):
 
     @property
     def buck_input_current_limit(self):
-        """
-        Compute for the target buck input current limit set
-        using DAC data and scale and offset factors based on resistor divider network at ISET1P node.
+        """Compute the target buck input current limit.
+
+        Uses DAC data and scale and offset factors based on the resistor divider
+        network at the ISET1P node.
 
         returns buck target input current limit and DAC output voltage in volts (V)
         return type: (float, float)
@@ -357,9 +362,10 @@ class cn0556(adi.cn0554):
 
     @property
     def buck_output_current_limit(self):
-        """
-        Compute for the target buck output current limit set
-        using DAC data and scale and offset factors based on resistor divider network at ISET2P node.
+        """Compute the target buck output current limit.
+
+        Uses DAC data and scale and offset factors based on the resistor divider
+        network at the ISET2P node.
 
         returns buck target output current limit and DAC output voltage in volts (V)
         return type: (float, float)
@@ -404,9 +410,10 @@ class cn0556(adi.cn0554):
 
     @property
     def boost_target_output_voltage(self):
-        """
-        Compute for the target boost output voltage set at V1 side
-        using DAC data and scale and offset factors based on resistor divider network at FB1 node.
+        """Compute the target boost output voltage set at V1 side.
+
+        Uses DAC data and scale and offset factors based on the resistor divider
+        network at the FB1 node.
 
         returns boost target output voltage and DAC output voltage in volts (V)
         return type: (float, float)
@@ -471,9 +478,10 @@ class cn0556(adi.cn0554):
 
     @property
     def boost_input_undervoltage(self):
-        """
-        Compute for the boost input undervoltage set at V2 side
-        using DAC data and scale and offset factors based on resistor divider network at UV2 node.
+        """Compute the boost input undervoltage set at V2 side.
+
+        Uses DAC data and scale and offset factors based on the resistor divider
+        network at the UV2 node.
 
         returns boost input undervoltage and DAC output voltage in volts (V)
         return type: (float, float)
@@ -508,9 +516,10 @@ class cn0556(adi.cn0554):
 
     @property
     def boost_input_current_limit(self):
-        """
-        Compute for the target boost input current limit set
-        using DAC data and scale and offset factors based on resistor divider network at ISET2N node.
+        """Compute the target boost input current limit.
+
+        Uses DAC data and scale and offset factors based on the resistor divider
+        network at the ISET2N node.
 
         returns boost target input current limit and DAC output voltage in volts (V)
         return type: (float, float)
@@ -545,9 +554,10 @@ class cn0556(adi.cn0554):
 
     @property
     def boost_output_current_limit(self):
-        """
-        Compute for the target boost output current limit set
-        using DAC data and scale and offset factors based on resistor divider network at ISET1N node.
+        """Compute the target boost output current limit.
+
+        Uses DAC data and scale and offset factors based on the resistor divider
+        network at the ISET1N node.
 
         returns boost target output current limit and DAC output voltage in volts (V)
         return type: (float, float)
@@ -581,14 +591,20 @@ class cn0556(adi.cn0554):
             raise e
 
     def read_value(self, ctrl, ctrl_name, scale, offset):
-        """Convert ADC data using the scale factor and offset based on simplified formulas derived and scaling
-        factors derived using the resistor divider networks at the feedback nodes."""
+        """Convert ADC data using the scale factor and offset.
+
+        The scale factor and offset are based on simplified formulas and scaling
+        factors derived using the resistor divider networks at the feedback nodes.
+        """
         return (getattr(ctrl, ctrl_name) * scale) + offset
 
     def set_value(self, value, ctrl, ctrl_name, scale, offset, val_min, val_max, unit):
-        """Convert user input value to equivalent DAC output voltage to control the output voltage and current limits
-        using the scale factor and offset based on simplified formulas derived using the resistor
-        divider networks at the feedback nodes."""
+        """Convert user input value to equivalent DAC output voltage.
+
+        The DAC output voltage controls the output voltage and current limits,
+        using the scale factor and offset based on simplified formulas derived
+        using the resistor divider networks at the feedback nodes.
+        """
         if value < val_min or value > val_max:
             raise Exception(
                 "Invalid value. Valid values for this property: {} to {} {}".format(

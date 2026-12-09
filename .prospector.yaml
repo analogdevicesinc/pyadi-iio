@@ -1,0 +1,24 @@
+# Prospector profile, auto-loaded by Codacy's Prospector analysis.
+#
+# With no profile, Codacy enables every pydocstyle check, including pairs
+# that contradict each other (D212/D213, D203/D211) and numpy-style section
+# rules (D407 dashed underlines) that break Google-style "Args:" sections.
+# Disable the checks that pydocstyle's Google convention excludes so
+# docstrings put the summary on the first line and use "Args:" sections
+# without dashed underlines.
+doc-warnings: true
+
+pydocstyle:
+  disable:
+    - D203  # conflicts with D211 (no blank line before class docstring)
+    - D204
+    - D213  # conflicts with D212 (summary on the first line)
+    - D215
+    - D400  # D415 covers summary punctuation
+    - D401
+    - D404
+    - D406
+    - D407  # numpy dashed underline; breaks Google "Args:" parsing (D417)
+    - D408
+    - D409
+    - D413
