@@ -468,6 +468,75 @@ TRACE_CLEAR_COMMAND = "[ -w {0} ] && echo > {0}; echo trace cleared".format(_TRA
 TRACE_TAIL_COMMAND = "[ -r {0} ] && grep -v '^#' {0} | tail -n 120 | cut -c1-150".format(
     _TRACE
 )
+# Capture stall tracing (buffer stress). The "Broken pipe" refill failures are
+# libiio v0's client timeout (wait_cancellable() returns -EPIPE when poll()
+# times out). The kernel trace of one showed the DMA completing every block
+# within 0.3 ms and nothing more until the client gave up, so these add the
+# block handoff to user space: function trace of the enqueue / dequeue /
+# poll entry points, the DMA residue of every completed block (a short or
+# empty transfer would show here) and the dequeue result. Debug kernel only
+# (CONFIG_FUNCTION_TRACER, CONFIG_KPROBE_EVENTS); each step reports its own
+# failure and the command always exits 0.
+_TRACEFS = "/sys/kernel/debug/tracing"
+STALL_TRACE_FUNCTIONS = (
+    "iio_dma_buffer_enqueue_block",
+    "iio_dma_buffer_dequeue_block",
+    "iio_dma_buffer_query_block",
+    "iio_buffer_poll_wrapper",
+    "iio_dma_buffer_disable",
+)
+STALL_TRACE_KPROBES = (
+    "p:iio_dma_done iio_dmaengine_buffer_block_done residue=+4($arg2):u32",
+    "r:iio_dequeue iio_dma_buffer_dequeue_block ret=$retval:s32",
+)
+STALL_TRACE_SETUP_COMMAND = (
+    "T={t}; if [ ! -d $T ]; then echo 'no tracefs'; exit 0; fi; "
+    "echo 4096 > $T/buffer_size_kb || echo 'buffer_size_kb failed'; "
+    "echo 0 > $T/events/kprobes/enable 2>/dev/null; echo > $T/kprobe_events; "
+    + " ".join(
+        "echo '{}' >> $T/kprobe_events || echo 'kprobe failed: {}';".format(
+            probe, probe.split()[0]
+        )
+        for probe in STALL_TRACE_KPROBES
+    )
+    + " echo 1 > $T/events/kprobes/enable || echo 'kprobe enable failed'; "
+    "echo '{funcs}' > $T/set_ftrace_filter || echo 'ftrace filter failed'; "
+    "echo function > $T/current_tracer || echo 'function tracer failed'; "
+    'echo > $T/trace; echo "tracer=$(cat $T/current_tracer) '
+    'kprobes=$(grep -c . $T/kprobe_events) filter=$(grep -c . $T/set_ftrace_filter)"; '
+    "true"
+).format(t=_TRACEFS, funcs=" ".join(STALL_TRACE_FUNCTIONS))
+STALL_TRACE_TEARDOWN_COMMAND = (
+    "T={t}; [ -d $T ] || exit 0; echo nop > $T/current_tracer; echo > "
+    "$T/set_ftrace_filter; echo 0 > $T/events/kprobes/enable; echo > "
+    "$T/kprobe_events; echo 'stall tracing off'; true"
+).format(t=_TRACEFS)
+# Taken while a capture is still waiting (STALL_SNAPSHOT_AFTER_S into it):
+# where every iiod thread is blocked, the iiod TCP queues (data sitting in
+# iiod's send queue means the board sent it and the client did not read it)
+# and the last 200 trace lines (with nothing else running, they cover the
+# whole capture).
+IIOD_PORT = 30431
+STALL_COMMANDS = {
+    "iiod_threads": (
+        'p=$(pidof iiod); for t in /proc/$p/task/*; do echo "== ${t##*/} '
+        "$(cat $t/comm) state=$(awk '{print $3}' $t/stat) wchan=$(cat $t/wchan)\"; "
+        "head -n 8 $t/stack 2>/dev/null; done"
+    ),
+    "iiod_tcp": (
+        "awk 'NR==1 || $2 ~ /:{port:04X}$/ || $3 ~ /:{port:04X}$/' /proc/net/tcp"
+    ).format(port=IIOD_PORT),
+    "trace": (
+        "[ -r {t}/trace ] && grep -v '^#' {t}/trace | tail -n 200 | cut -c1-160"
+    ).format(t=_TRACEFS),
+}
+
+
+def stall_state(board_command):
+    """Output of every :data:`STALL_COMMANDS` entry; errors become text."""
+    return _run_commands(board_command, STALL_COMMANDS)
+
+
 BOARD_IP_COMMAND = (
     "ip -4 -o addr show eth0 2>/dev/null | awk '{print $4}' | cut -d/ -f1"
 )

@@ -55,7 +55,20 @@ IMAGE_DIR = os.path.join(HERE, "images")
 
 pytestmark = pytest.mark.stage(80)
 
-TIMEOUT_MS = 3000
+# libiio v0 reports a refill that times out as "Broken pipe" (its client
+# poll() timeout returns -EPIPE). Runs up to 48340358675 used 3000 ms and saw
+# about 1 in 350 captures of 4096 samples on one channel fail that way; the
+# longer timeout tells a slow capture from a stuck one.
+TIMEOUT_MS = 15000
+# A capture still waiting after STALL_SNAPSHOT_AFTER_S gets a board snapshot
+# taken while it waits (rf_debug.stall_state: iiod threads, iiod TCP queues,
+# kernel trace); at most MAX_STALL_SNAPSHOTS per run. Captures slower than
+# SLOW_CAPTURE_S are listed in the report.
+SLOW_CAPTURE_S = 1.0
+STALL_SNAPSHOT_AFTER_S = 1.5
+STALL_POLL_S = 0.25
+MAX_STALL_SNAPSHOTS = 8
+MAX_SLOW_CAPTURES = 200
 # Samples per channel. The RX data offload holds 32 k samples per converter
 # (RX_KS_PER_CHANNEL=32), so 32768 is the largest size with every channel on.
 # Every size is a multiple of SIZE_MULTIPLE samples, i.e. of 128 bytes per
@@ -104,6 +117,12 @@ class Stress:
         self.case_budget = budget_s / len(CASES)
         self.rng = random.Random(seed)
         self.lock = threading.Lock()
+        # one board shell command at a time (stall watchdog vs. failures)
+        self.board_lock = threading.Lock()
+        self.inflight = {}  # token -> capture being waited for
+        self.next_token = 0
+        self.watchdog = None
+        self.stop_watchdog = threading.Event()
         self.failed_sides = set()
         self.failures_per_side = {}
         self.failures_per_size = {}  # (side, size) -> count
@@ -116,6 +135,8 @@ class Stress:
             "sizes": SIZES,
             "cases": {},
             "rechecks": [],
+            "slow_captures": [],
+            "stalls": [],
         }
         set_timeout(bench.dev, TIMEOUT_MS)
 
@@ -205,7 +226,12 @@ class Stress:
         """Plain capture after a failure: keep the side if it still delivers."""
         channels = [p.index for p in self.side_ports(side)]
         latencies, error, _ = self.read(
-            dev, side, channels, RECHECK_SIZE, kernel_buffers=DEFAULT_KERNEL_BUFFERS
+            dev,
+            side,
+            channels,
+            RECHECK_SIZE,
+            kernel_buffers=DEFAULT_KERNEL_BUFFERS,
+            case_name="recheck",
         )
         with self.lock:
             self.report["rechecks"].append(
@@ -239,12 +265,13 @@ class Stress:
         if self.board_command is not None:
             from test_rf_loopback import _board_state
 
-            state["board"] = _board_state(self.board_command)
-            state["trace_tail"] = _board_run_safe(
-                self.board_command, rf_debug.TRACE_TAIL_COMMAND
-            )
-            if self.debug_hdl:
-                state["probe"] = rf_debug.read_probe(self.board_command, side)
+            with self.board_lock:
+                state["board"] = _board_state(self.board_command)
+                state["trace_tail"] = _board_run_safe(
+                    self.board_command, rf_debug.TRACE_TAIL_COMMAND
+                )
+                if self.debug_hdl:
+                    state["probe"] = rf_debug.read_probe(self.board_command, side)
         print("[stress] side {} failed first in {}: {}".format(side, case_name, detail))
         with self.lock:
             self.report.setdefault("first_failures", {})[side] = state
@@ -253,6 +280,99 @@ class Stress:
     def save(self):
         with self.lock:
             rf_utils.write_report(self.report, REPORT_PATH)
+
+    # -- stall watchdog --------------------------------------------------
+
+    def start_watchdog(self):
+        if self.board_command is None:
+            return
+        self.watchdog = threading.Thread(target=self._watch_loop, daemon=True)
+        self.watchdog.start()
+
+    def end_watchdog(self):
+        self.stop_watchdog.set()
+        if self.watchdog is not None:
+            self.watchdog.join(60)
+
+    def _watch_loop(self):
+        while not self.stop_watchdog.wait(STALL_POLL_S):
+            now = time.monotonic()
+            with self.lock:
+                if len(self.report["stalls"]) >= MAX_STALL_SNAPSHOTS:
+                    continue
+                due = [
+                    c
+                    for c in self.inflight.values()
+                    if "stall" not in c and now - c["start"] >= STALL_SNAPSHOT_AFTER_S
+                ]
+                if not due:
+                    continue
+                capture = due[0]
+                stall = {
+                    k: v for k, v in capture.items() if k not in ("start", "stall")
+                }
+                stall["snapshot_after_s"] = round(now - capture["start"], 2)
+                capture["stall"] = stall
+                self.report["stalls"].append(stall)
+            # outside self.lock: the capture finishing must not wait for this
+            with self.board_lock:
+                state = rf_debug.stall_state(self.board_command)
+                state["offload"] = _board_run_safe(
+                    self.board_command, rf_debug.offload_state_command(stall["side"])
+                )
+                if self.debug_hdl:
+                    state["probe"] = rf_debug.read_probe(
+                        self.board_command, stall["side"], samples=1
+                    )
+            with self.lock:
+                stall["state"] = state
+                stall["still_waiting_after_snapshot"] = capture.get("done_s") is None
+            print(
+                "[stress] capture stalled: {}".format(
+                    {k: v for k, v in stall.items() if k != "state"}
+                )
+            )
+            self.save()
+
+    @contextlib.contextmanager
+    def watch(self, case_name, side, size, channels, **detail):
+        """Register a capture with the stall watchdog; record it if slow.
+
+        Yields a dict; its ``"error"`` key, if the caller sets it, is the
+        capture's failure. Slow and stalled captures get their duration and
+        outcome in the report.
+        """
+        capture = dict(
+            detail, case=case_name, side=side, size=size, channels=list(channels)
+        )
+        outcome = {}
+        with self.lock:
+            token = self.next_token
+            self.next_token += 1
+            capture["start"] = time.monotonic()
+            self.inflight[token] = capture
+        try:
+            yield outcome
+        except Exception as exc:
+            outcome.setdefault("error", "{}: {}".format(type(exc).__name__, exc))
+            raise
+        finally:
+            elapsed = time.monotonic() - capture["start"]
+            with self.lock:
+                del self.inflight[token]
+                capture["done_s"] = round(elapsed, 3)
+                stall = capture.get("stall")
+                if stall is not None:
+                    stall["done_s"] = round(elapsed, 3)
+                    stall["error"] = outcome.get("error")
+                slow = self.report["slow_captures"]
+                if elapsed >= SLOW_CAPTURE_S and len(slow) < MAX_SLOW_CAPTURES:
+                    entry = {
+                        k: v for k, v in capture.items() if k not in ("start", "stall")
+                    }
+                    entry["error"] = outcome.get("error")
+                    entry["stall_snapshot"] = stall is not None
+                    slow.append(entry)
 
     # -- buffers ---------------------------------------------------------
 
@@ -283,6 +403,7 @@ class Stress:
         refills=1,
         kernel_buffers=None,
         check_stale=True,
+        case_name=None,
     ):
         """Create a buffer on ``side``, refill it ``refills`` times, destroy it.
 
@@ -303,16 +424,26 @@ class Stress:
             if error:
                 return latencies, error, None
         try:
-            for _ in range(refills):
+            for refill in range(refills):
                 start = time.monotonic()
-                data = read()
+                with self.watch(
+                    case_name,
+                    side,
+                    size,
+                    channels,
+                    refill=refill,
+                    kernel_buffers=kernel_buffers,
+                ):
+                    data = read()
                 latencies.append(time.monotonic() - start)
                 if check_stale:
                     error = self.stale_reason(side, data)
                     if error:
                         break
         except OSError as exc:
-            error = "{}: {}".format(type(exc).__name__, exc)
+            error = "{}: {} (after {:.2f} s)".format(
+                type(exc).__name__, exc, time.monotonic() - start
+            )
         finally:
             getattr(dev, prefix + "_destroy_buffer")()
         # Raised errors keep the traceback (and with it the libiio buffer)
@@ -332,7 +463,7 @@ class Stress:
         size = rng.choice(sizes)
         indices = [p.index for p in self.side_ports(side)]
         channels = sorted(rng.sample(indices, rng.randint(1, len(indices))))
-        latencies, error, _ = self.read(dev, side, channels, size)
+        latencies, error, _ = self.read(dev, side, channels, size, case_name=case_name)
         self.record(
             case_name,
             side,
@@ -452,7 +583,10 @@ def stress(request, rf_uri, board_command):
         seed=int(time.time()),
     )
     if board_command is not None:
-        _board_run_safe(board_command, rf_debug.TRACE_CLEAR_COMMAND)
+        # also clears the trace
+        instance.report["stall_trace_setup"] = _board_run_safe(
+            board_command, rf_debug.STALL_TRACE_SETUP_COMMAND
+        )
     delivering, errors = rf_debug.capture_status(bench)
     sides = sorted({name[0] for name in delivering})
     instance.report.update(
@@ -469,9 +603,19 @@ def stress(request, rf_uri, board_command):
         )
     )
     if not sides:
+        if board_command is not None:
+            _board_run_safe(board_command, rf_debug.STALL_TRACE_TEARDOWN_COMMAND)
         bench.restore()
         pytest.skip("no RX side delivers samples; nothing to stress")
-    yield instance
+    instance.start_watchdog()
+    try:
+        yield instance
+    finally:
+        instance.end_watchdog()
+        if board_command is not None:
+            instance.report["stall_trace_teardown"] = _board_run_safe(
+                board_command, rf_debug.STALL_TRACE_TEARDOWN_COMMAND
+            )
     instance.report["failed_sides"] = sorted(instance.failed_sides)
     instance.save()
     bench.restore()
@@ -502,7 +646,8 @@ def test_stress_back_to_back(request, stress, record_property):
         try:
             while time.monotonic() < side_deadline:
                 start = time.monotonic()
-                data = read()
+                with stress.watch("back_to_back", side, 16384, channels):
+                    data = read()
                 latency = time.monotonic() - start
                 stale = stress.stale_reason(side, data)
                 if stale:
@@ -536,7 +681,13 @@ def test_stress_kernel_buffers(request, stress, record_property):
                     size = stress.rng.choice(sizes)
                     channels = stress.random_channels(side)
                     latencies, error, _ = stress.read(
-                        dev, side, channels, size, refills=3, kernel_buffers=count
+                        dev,
+                        side,
+                        channels,
+                        size,
+                        refills=3,
+                        kernel_buffers=count,
+                        case_name="kernel_buffers",
                     )
                     for latency in latencies:
                         stress.record(
@@ -688,7 +839,12 @@ def test_stress_integrity(request, stress, record_property):
                     # No stale check: a looped-back coherent tone can repeat
                     # sample for sample; the tone fit checks these captures.
                     latencies, error, data = stress.read(
-                        bench.dev, side, [port.index], INTEGRITY_SIZE, check_stale=False
+                        bench.dev,
+                        side,
+                        [port.index],
+                        INTEGRITY_SIZE,
+                        check_stale=False,
+                        case_name="integrity",
                     )
                     if error is not None:
                         stress.record("integrity", side, 0.0, error, port=port.name)
