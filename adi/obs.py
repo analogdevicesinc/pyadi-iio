@@ -7,19 +7,39 @@ from adi.rx_tx import rx, tx
 
 
 class _property_remap:
-    def __init__(self, attr, dev):
+    """Forward a property to the same property of another object.
+
+    The descriptor lives on the class, so it is shared by every instance.
+    With ``source_attr`` the target is looked up on the instance being read
+    (``instance.<source_attr>``), so each instance reaches its own object.
+    Without it every instance reaches ``dev``, the object of the instance
+    created last.
+    """
+
+    def __init__(self, attr, dev, source_attr=None):
         self._dev = dev
         self._attr = attr
+        self._source_attr = source_attr
+
+    def _target(self, instance):
+        if instance is not None and self._source_attr is not None:
+            return getattr(instance, self._source_attr)
+        return self._dev
 
     def __get__(self, instance, owner):
-        return getattr(self._dev, self._attr)
+        return getattr(self._target(instance), self._attr)
 
     def __set__(self, instance, value):
-        setattr(self._dev, self._attr, value)
+        setattr(self._target(instance), self._attr, value)
 
 
-def remap(object_source, old, new, classname):
-    """ Remap methods to new names to different object """
+def remap(object_source, old, new, classname, source_attr=None):
+    """Remap methods to new names to different object
+
+    ``source_attr`` names the attribute that holds ``object_source`` on each
+    instance (e.g. ``"_rx2"``). Pass it when a class can have more than one
+    instance, so each instance's remapped properties reach its own object.
+    """
 
     method_list = [
         func
@@ -31,7 +51,7 @@ def remap(object_source, old, new, classname):
             continue
         new_method = method.replace(old, new)
         setattr(
-            classname, new_method, _property_remap(method, object_source),
+            classname, new_method, _property_remap(method, object_source, source_attr),
         )
 
 

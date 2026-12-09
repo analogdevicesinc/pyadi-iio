@@ -182,13 +182,16 @@ class ad9084(rx_tx, context_manager, sync_start, sync_start_b):
             self._rx2 = obs(self._ctx, self._rxadc2, self._rx2_channel_names)
             setattr(ad9084, "rx1", rx1)
             setattr(ad9084, "rx2", rx2)
-            remap(self._rx2, "rx_", "rx2_", type(self))
+            # source_attr: the remapped properties live on the class, so
+            # without it they reach the side B objects of the instance
+            # created last.
+            remap(self._rx2, "rx_", "rx2_", type(self), source_attr="_rx2")
 
             self._tx2 = tx_two(self._ctx, self._txdac2, self._tx2_channel_names)
             setattr(ad9084, "tx1", tx1)
             setattr(ad9084, "tx2", tx2)
-            remap(self._tx2, "tx_", "tx2_", type(self))
-            remap(self._tx2, "dds_", "dds2_", type(self))
+            remap(self._tx2, "tx_", "tx2_", type(self), source_attr="_tx2")
+            remap(self._tx2, "dds_", "dds2_", type(self), source_attr="_tx2")
 
         rx_tx.__init__(self)
         sync_start.__init__(self)
