@@ -8,9 +8,9 @@
 
     <title>cn0540 &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -100,32 +100,7 @@
 <li><a class="reference internal" href="#create-a-device">Create a device</a></li>
 <li><a class="reference internal" href="#signal-and-bias-controls">Signal and bias controls</a></li>
 <li><a class="reference internal" href="#board-controls">Board controls</a></li>
-<li><a class="reference internal" href="#api-reference">API reference</a><ul>
-<li><a class="reference internal" href="#adi.cn0540.cn0540"><code class="docutils literal notranslate"><span class="pre">cn0540</span></code></a><ul>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.close"><code class="docutils literal notranslate"><span class="pre">cn0540.close()</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.ctx"><code class="docutils literal notranslate"><span class="pre">cn0540.ctx</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.fda_disable_status"><code class="docutils literal notranslate"><span class="pre">cn0540.fda_disable_status</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.fda_mode"><code class="docutils literal notranslate"><span class="pre">cn0540.fda_mode</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.input_voltage"><code class="docutils literal notranslate"><span class="pre">cn0540.input_voltage</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.monitor_powerup"><code class="docutils literal notranslate"><span class="pre">cn0540.monitor_powerup</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.red_led_enable"><code class="docutils literal notranslate"><span class="pre">cn0540.red_led_enable</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.rx"><code class="docutils literal notranslate"><span class="pre">cn0540.rx()</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.rx_annotated"><code class="docutils literal notranslate"><span class="pre">cn0540.rx_annotated</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.rx_buffer_size"><code class="docutils literal notranslate"><span class="pre">cn0540.rx_buffer_size</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.rx_channel_names"><code class="docutils literal notranslate"><span class="pre">cn0540.rx_channel_names</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.rx_destroy_buffer"><code class="docutils literal notranslate"><span class="pre">cn0540.rx_destroy_buffer()</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.rx_enabled_channels"><code class="docutils literal notranslate"><span class="pre">cn0540.rx_enabled_channels</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.rx_output_type"><code class="docutils literal notranslate"><span class="pre">cn0540.rx_output_type</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.sample_rate"><code class="docutils literal notranslate"><span class="pre">cn0540.sample_rate</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.sensor_voltage"><code class="docutils literal notranslate"><span class="pre">cn0540.sensor_voltage</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.set_rx_trigger"><code class="docutils literal notranslate"><span class="pre">cn0540.set_rx_trigger()</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.shift_voltage"><code class="docutils literal notranslate"><span class="pre">cn0540.shift_voltage</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.sw_cc"><code class="docutils literal notranslate"><span class="pre">cn0540.sw_cc</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0540.cn0540.sw_ff_status"><code class="docutils literal notranslate"><span class="pre">cn0540.sw_ff_status</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#api-reference">API reference</a></li>
 </ul>
 </li>
 </ul>
@@ -242,6 +217,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -411,13 +387,13 @@ properties are reported in millivolts.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.cn0540.cn0540.close">
 <span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adi.cn0540.cn0540.close" title="Link to this definition"></a></dt>
-<dd><p>Close the IIO context</p>
+<dd><p>Close the IIO context.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0540.cn0540.ctx">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ctx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Context</span></span><a class="headerlink" href="#adi.cn0540.cn0540.ctx" title="Link to this definition"></a></dt>
-<dd><p>IIO Context</p>
+<dd><p>IIO Context.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -466,31 +442,31 @@ Data will be complex when using a complex data device.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0540.cn0540.rx_annotated">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_annotated</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#adi.cn0540.cn0540.rx_annotated" title="Link to this definition"></a></dt>
-<dd><p>rx_annotated: Set output data from rx() to be annotated</p>
+<dd><p>rx_annotated: Set output data from rx() to be annotated.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0540.cn0540.rx_buffer_size">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_buffer_size</span></span><a class="headerlink" href="#adi.cn0540.cn0540.rx_buffer_size" title="Link to this definition"></a></dt>
-<dd><p>rx_buffer_size: Size of receive buffer in samples</p>
+<dd><p>rx_buffer_size: Size of receive buffer in samples.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0540.cn0540.rx_channel_names">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_channel_names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#adi.cn0540.cn0540.rx_channel_names" title="Link to this definition"></a></dt>
-<dd><p>rx_channel_names: List of RX channel names</p>
+<dd><p>rx_channel_names: List of RX channel names.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.cn0540.cn0540.rx_destroy_buffer">
 <span class="sig-name descname"><span class="pre">rx_destroy_buffer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adi.cn0540.cn0540.rx_destroy_buffer" title="Link to this definition"></a></dt>
-<dd><p>rx_destroy_buffer: Clears RX buffer</p>
+<dd><p>rx_destroy_buffer: Clears RX buffer.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0540.cn0540.rx_enabled_channels">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_enabled_channels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#adi.cn0540.cn0540.rx_enabled_channels" title="Link to this definition"></a></dt>
-<dd><p>rx_enabled_channels: List of enabled channels (channel 1 is 0)</p>
+<dd><p>rx_enabled_channels: List of enabled channels (channel 1 is 0).</p>
 <p>Either a list of channel numbers or channel names can be used to set
 rx_enabled_channels. When channel names are used, they will be
 translated to channel numbers.</p>
@@ -499,7 +475,7 @@ translated to channel numbers.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0540.cn0540.rx_output_type">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx_output_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#adi.cn0540.cn0540.rx_output_type" title="Link to this definition"></a></dt>
-<dd><p>rx_output_type: Set output data type from rx()</p>
+<dd><p>rx_output_type: Set output data type from rx().</p>
 </dd></dl>
 
 <dl class="py property">

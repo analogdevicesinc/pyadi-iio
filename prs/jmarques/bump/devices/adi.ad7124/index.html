@@ -8,9 +8,9 @@
 
     <title>ad7124 &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -97,31 +97,7 @@
         <nav>
           <ul>
 <li><a class="reference internal" href="#">ad7124</a><ul>
-<li><a class="reference internal" href="#adi.ad7124.ad7124"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a><ul>
-<li><a class="reference internal" href="#adi.ad7124.ad7124.enable_single_cycle"><code class="docutils literal notranslate"><span class="pre">ad7124.enable_single_cycle</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#dynamic-attributes">Dynamic Attributes</a><ul>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel</span></code></a><ul>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.filter_type"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.filter_type</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.filter_type_available"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.filter_type_available</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.offset"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.offset</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.raw"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.raw</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.sampling_frequency"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.sampling_frequency</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.scale"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.scale</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.scale_available"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.scale_available</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.sys_calibration"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.sys_calibration</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.sys_calibration_mode"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.sys_calibration_mode</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._ad7124_channel.sys_calibration_mode_available"><code class="docutils literal notranslate"><span class="pre">_ad7124_channel.sys_calibration_mode_available</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#adi.ad7124._temp_channel"><code class="docutils literal notranslate"><span class="pre">_temp_channel</span></code></a><ul>
-<li><a class="reference internal" href="#adi.ad7124._temp_channel.scale"><code class="docutils literal notranslate"><span class="pre">_temp_channel.scale</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad7124._temp_channel.scale_available"><code class="docutils literal notranslate"><span class="pre">_temp_channel.scale_available</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#dynamic-attributes">Dynamic Attributes</a></li>
 </ul>
 </li>
 </ul>
@@ -238,6 +214,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -391,7 +368,7 @@ enabled will result in invalid data.</p>
 <dt class="sig sig-object py" id="adi.ad7124._ad7124_channel">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.ad7124.</span></span><span class="sig-name descname"><span class="pre">_ad7124_channel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad7124._ad7124_channel" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>AD7124 channel</p>
+<p>AD7124 channel.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad7124._ad7124_channel.filter_type">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">filter_type</span></span><a class="headerlink" href="#adi.ad7124._ad7124_channel.filter_type" title="Link to this definition"></a></dt>
@@ -407,13 +384,13 @@ enabled will result in invalid data.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad7124._ad7124_channel.offset">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="#adi.ad7124._ad7124_channel.offset" title="Link to this definition"></a></dt>
-<dd><p>AD7124 channel offset</p>
+<dd><p>AD7124 channel offset.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad7124._ad7124_channel.raw">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw</span></span><a class="headerlink" href="#adi.ad7124._ad7124_channel.raw" title="Link to this definition"></a></dt>
-<dd><p>AD7124 channel raw value</p>
+<dd><p>AD7124 channel raw value.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -425,7 +402,7 @@ enabled will result in invalid data.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad7124._ad7124_channel.scale">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scale</span></span><a class="headerlink" href="#adi.ad7124._ad7124_channel.scale" title="Link to this definition"></a></dt>
-<dd><p>AD7124 channel scale(gain)</p>
+<dd><p>AD7124 channel scale factor (gain).</p>
 </dd></dl>
 
 <dl class="py property">

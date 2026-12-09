@@ -8,9 +8,9 @@
 
     <title>ad4858 &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -96,31 +96,7 @@
         </div>
         <nav>
           <ul>
-<li><a class="reference internal" href="#">ad4858</a><ul>
-<li><a class="reference internal" href="#adi.ad4858.ad4858"><code class="docutils literal notranslate"><span class="pre">ad4858</span></code></a><ul>
-<li><a class="reference internal" href="#adi.ad4858.ad4858.channel"><code class="docutils literal notranslate"><span class="pre">ad4858.channel</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858.compatible_parts"><code class="docutils literal notranslate"><span class="pre">ad4858.compatible_parts</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858.oversampling_ratio"><code class="docutils literal notranslate"><span class="pre">ad4858.oversampling_ratio</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858.oversampling_ratio_avail"><code class="docutils literal notranslate"><span class="pre">ad4858.oversampling_ratio_avail</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858.packet_format"><code class="docutils literal notranslate"><span class="pre">ad4858.packet_format</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858.packet_format_avail"><code class="docutils literal notranslate"><span class="pre">ad4858.packet_format_avail</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858.sampling_frequency"><code class="docutils literal notranslate"><span class="pre">ad4858.sampling_frequency</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858.to_volts"><code class="docutils literal notranslate"><span class="pre">ad4858.to_volts()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858_channel"><code class="docutils literal notranslate"><span class="pre">ad4858_channel</span></code></a><ul>
-<li><a class="reference internal" href="#adi.ad4858.ad4858_channel.calibbias"><code class="docutils literal notranslate"><span class="pre">ad4858_channel.calibbias</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858_channel.calibphase"><code class="docutils literal notranslate"><span class="pre">ad4858_channel.calibphase</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858_channel.hardwaregain"><code class="docutils literal notranslate"><span class="pre">ad4858_channel.hardwaregain</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858_channel.offset"><code class="docutils literal notranslate"><span class="pre">ad4858_channel.offset</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858_channel.raw"><code class="docutils literal notranslate"><span class="pre">ad4858_channel.raw</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858_channel.scale"><code class="docutils literal notranslate"><span class="pre">ad4858_channel.scale</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858_channel.softspan"><code class="docutils literal notranslate"><span class="pre">ad4858_channel.softspan</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad4858.ad4858_channel.softspan_avail"><code class="docutils literal notranslate"><span class="pre">ad4858_channel.softspan_avail</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#">ad4858</a></li>
 </ul>
 
         </nav>
@@ -235,6 +211,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -341,7 +318,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.ad4858.ad4858">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.ad4858.</span></span><span class="sig-name descname"><span class="pre">ad4858</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad4858.ad4858" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">rx_chan_comp</span></code></p>
-<p>AD4858 ADC</p>
+<p>AD4858 ADC.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="adi.ad4858.ad4858.channel">
 <span class="sig-name descname"><span class="pre">channel</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#adi.ad4858.ad4858.channel" title="Link to this definition"></a></dt>
@@ -394,7 +371,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.ad4858.ad4858_channel">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.ad4858.</span></span><span class="sig-name descname"><span class="pre">ad4858_channel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad4858.ad4858_channel" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>ad4858 channel</p>
+<p>ad4858 channel.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad4858.ad4858_channel.calibbias">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">calibbias</span></span><a class="headerlink" href="#adi.ad4858.ad4858_channel.calibbias" title="Link to this definition"></a></dt>

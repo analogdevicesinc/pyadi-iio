@@ -8,9 +8,9 @@
 
     <title>max9611 &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -96,38 +96,7 @@
         </div>
         <nav>
           <ul>
-<li><a class="reference internal" href="#">max9611</a><ul>
-<li><a class="reference internal" href="#adi.max9611.max9611"><code class="docutils literal notranslate"><span class="pre">max9611</span></code></a><ul>
-<li><a class="reference internal" href="#adi.max9611.max9611.compatible_parts"><code class="docutils literal notranslate"><span class="pre">max9611.compatible_parts</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_current"><code class="docutils literal notranslate"><span class="pre">max9611_channel_current</span></code></a><ul>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_current.input"><code class="docutils literal notranslate"><span class="pre">max9611_channel_current.input</span></code></a></li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_current.shunt_resistor"><code class="docutils literal notranslate"><span class="pre">max9611_channel_current.shunt_resistor</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_power"><code class="docutils literal notranslate"><span class="pre">max9611_channel_power</span></code></a><ul>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_power.input"><code class="docutils literal notranslate"><span class="pre">max9611_channel_power.input</span></code></a></li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_power.shunt_resistor"><code class="docutils literal notranslate"><span class="pre">max9611_channel_power.shunt_resistor</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_temp"><code class="docutils literal notranslate"><span class="pre">max9611_channel_temp</span></code></a><ul>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_temp.raw"><code class="docutils literal notranslate"><span class="pre">max9611_channel_temp.raw</span></code></a></li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_temp.scale"><code class="docutils literal notranslate"><span class="pre">max9611_channel_temp.scale</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_voltage_input"><code class="docutils literal notranslate"><span class="pre">max9611_channel_voltage_input</span></code></a><ul>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_voltage_input.offset"><code class="docutils literal notranslate"><span class="pre">max9611_channel_voltage_input.offset</span></code></a></li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_voltage_input.raw"><code class="docutils literal notranslate"><span class="pre">max9611_channel_voltage_input.raw</span></code></a></li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_voltage_input.scale"><code class="docutils literal notranslate"><span class="pre">max9611_channel_voltage_input.scale</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_voltage_sense"><code class="docutils literal notranslate"><span class="pre">max9611_channel_voltage_sense</span></code></a><ul>
-<li><a class="reference internal" href="#adi.max9611.max9611_channel_voltage_sense.input"><code class="docutils literal notranslate"><span class="pre">max9611_channel_voltage_sense.input</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#">max9611</a></li>
 </ul>
 
         </nav>
@@ -242,6 +211,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -348,7 +318,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.max9611.max9611">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.max9611.</span></span><span class="sig-name descname"><span class="pre">max9611</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.max9611.max9611" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">rx_chan_comp</span></code></p>
-<p>AD611 Current-sense Amplifier with ADC</p>
+<p>AD611 Current-sense Amplifier with ADC.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="adi.max9611.max9611.compatible_parts">
 <span class="sig-name descname"><span class="pre">compatible_parts</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['max9611',</span> <span class="pre">'max9612']</span></span><a class="headerlink" href="#adi.max9611.max9611.compatible_parts" title="Link to this definition"></a></dt>
@@ -360,7 +330,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_current">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.max9611.</span></span><span class="sig-name descname"><span class="pre">max9611_channel_current</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.max9611.max9611_channel_current" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>MAX9611 Current Channel</p>
+<p>MAX9611 Current Channel.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_current.input">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">input</span></span><a class="headerlink" href="#adi.max9611.max9611_channel_current.input" title="Link to this definition"></a></dt>
@@ -379,7 +349,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_power">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.max9611.</span></span><span class="sig-name descname"><span class="pre">max9611_channel_power</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.max9611.max9611_channel_power" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>MAX9611 Power Channel</p>
+<p>MAX9611 Power Channel.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_power.input">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">input</span></span><a class="headerlink" href="#adi.max9611.max9611_channel_power.input" title="Link to this definition"></a></dt>
@@ -398,7 +368,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_temp">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.max9611.</span></span><span class="sig-name descname"><span class="pre">max9611_channel_temp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.max9611.max9611_channel_temp" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>MAX9611 Temperature Channel</p>
+<p>MAX9611 Temperature Channel.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_temp.raw">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw</span></span><a class="headerlink" href="#adi.max9611.max9611_channel_temp.raw" title="Link to this definition"></a></dt>
@@ -417,7 +387,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_voltage_input">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.max9611.</span></span><span class="sig-name descname"><span class="pre">max9611_channel_voltage_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.max9611.max9611_channel_voltage_input" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>MAX9611 Voltage Input Channel</p>
+<p>MAX9611 Voltage Input Channel.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_voltage_input.offset">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="#adi.max9611.max9611_channel_voltage_input.offset" title="Link to this definition"></a></dt>
@@ -442,7 +412,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_voltage_sense">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.max9611.</span></span><span class="sig-name descname"><span class="pre">max9611_channel_voltage_sense</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.max9611.max9611_channel_voltage_sense" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>MAX9611 Voltage Sense Channel</p>
+<p>MAX9611 Voltage Sense Channel.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.max9611.max9611_channel_voltage_sense.input">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">input</span></span><a class="headerlink" href="#adi.max9611.max9611_channel_voltage_sense.input" title="Link to this definition"></a></dt>

@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Index &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../_static/app.umd.js?v=caf7608a"></script>
     <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -560,6 +560,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4371/">adf4371</a></li>
@@ -1243,6 +1244,16 @@ Content on this topic
 </li>
       <li><a href="../devices/adi.adf4030/#adi.adf4030.adf4030">adf4030 (class in adi.adf4030)</a>
 </li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf41510">adf41510 (class in adi.adf4151x)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf41513">adf41513 (class in adi.adf4151x)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x">adf4151x (class in adi.adf4151x)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout">adf4151x.muxout (class in adi.adf4151x)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg">adf4151x.reg (class in adi.adf4151x)</a>
+</li>
       <li><a href="../devices/adi.adf4159/#adi.adf4159.adf4159">adf4159 (class in adi.adf4159)</a>
 </li>
       <li><a href="../devices/adi.adf4355/#adi.adf4355.adf4355">adf4355 (class in adi.adf4355)</a>
@@ -1735,6 +1746,8 @@ Content on this topic
         <li><a href="../devices/adi.adar1000/#module-adi.adar1000">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     adi.adf4030
 
@@ -1742,8 +1755,13 @@ Content on this topic
         <li><a href="../devices/adi.adf4030/#module-adi.adf4030">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    adi.adf4151x
+
+      <ul>
+        <li><a href="../devices/adi.adf4151x/#module-adi.adf4151x">module</a>
+</li>
+      </ul></li>
       <li>
     adi.adf4159
 
@@ -3042,8 +3060,6 @@ Content on this topic
 </li>
         <li><a href="../devices/adi.adpd410x/#adi.adpd410x.adpd410x.channel">(adi.adpd410x.adpd410x attribute)</a>
 </li>
-        <li><a href="../devices/adi.adrf5720/#adi.adrf5720.adrf5720.channel">(adi.adrf5720.adrf5720 attribute)</a>
-</li>
         <li><a href="../devices/adi.ltc2499/#adi.ltc2499.ltc2499.channel">(adi.ltc2499.ltc2499 attribute)</a>
 </li>
         <li><a href="../devices/adi.ltc2983/#adi.ltc2983.ltc2983.channel">(adi.ltc2983.ltc2983 attribute)</a>
@@ -3087,6 +3103,8 @@ Content on this topic
         <li><a href="../devices/adi.adf5611/#adi.adf5611.adf5611.charge_pump_current">(adi.adf5611.adf5611 property)</a>
 </li>
       </ul></li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.charge_pump_index">charge_pump_index (adi.adf4151x.adf4151x property)</a>
+</li>
       <li><a href="../devices/adi.adar1000/#adi.adar1000.adar1000.chip_id">chip_id (adi.adar1000.adar1000 property)</a>
 </li>
       <li><a href="../devices/adi.ad9081/#adi.ad9081.ad9081.chip_version">chip_version (adi.ad9081.ad9081 property)</a>
@@ -3102,6 +3120,8 @@ Content on this topic
       <li><a href="../devices/adi.ad5754r/#adi.ad5754r.ad5754r.clear_setting">clear_setting (adi.ad5754r.ad5754r property)</a>
 </li>
       <li><a href="../devices/adi.ad5754r/#adi.ad5754r.ad5754r.clear_setting_available">clear_setting_available (adi.ad5754r.ad5754r property)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.CLK1_DIV">CLK1_DIV (adi.adf4151x.adf4151x.muxout attribute)</a>
 </li>
       <li><a href="../devices/adi.adf4159/#adi.adf4159.adf4159.clk1_div_value">clk1_div_value (adi.adf4159.adf4159 property)</a>
 </li>
@@ -3293,6 +3313,8 @@ Content on this topic
         <li><a href="../devices/adi.adpd188/#adi.adpd188.adpd188.compatible_parts">(adi.adpd188.adpd188 attribute)</a>
 </li>
         <li><a href="../devices/adi.adpd410x/#adi.adpd410x.adpd410x.compatible_parts">(adi.adpd410x.adpd410x attribute)</a>
+</li>
+        <li><a href="../devices/adi.adrf5720/#adi.adrf5720.adrf5720.compatible_parts">(adi.adrf5720.adrf5720 attribute)</a>
 </li>
         <li><a href="../devices/adi.adxl313/#adi.adxl313.adxl313.compatible_parts">(adi.adxl313.adxl313 attribute)</a>
 </li>
@@ -3611,9 +3633,13 @@ Content on this topic
 </li>
       <li><a href="../devices/adi.adar1000/#adi.adar1000.adar1000_array.devices">devices (adi.adar1000.adar1000_array property)</a>
 </li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.DGND">DGND (adi.adf4151x.adf4151x.muxout attribute)</a>
+</li>
       <li><a href="../devices/adi.maxm86161/#adi.maxm86161.maxm86161.die_temperature">die_temperature (adi.maxm86161.maxm86161 property)</a>
 </li>
       <li><a href="../devices/adi.maxm86161/#adi.maxm86161.maxm86161.dig_filter">dig_filter (adi.maxm86161.maxm86161 property)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.DIG_LD">DIG_LD (adi.adf4151x.adf4151x.muxout attribute)</a>
 </li>
       <li><a href="../devices/adi.adrv9002/#adi.adrv9002.adrv9002.digital_gain_control_mode_chan0">digital_gain_control_mode_chan0 (adi.adrv9002.adrv9002 property)</a>
 </li>
@@ -3666,6 +3692,8 @@ Content on this topic
       <li><a href="../devices/adi.ad5686/#adi.ad5686.ad5686.gain.DOUBLE">DOUBLE (adi.ad5686.ad5686.gain attribute)</a>
 </li>
       <li><a href="../devices/adi.cn0556/#adi.cn0556.cn0556.drxn">drxn (adi.cn0556.cn0556 property)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.DVDD">DVDD (adi.adf4151x.adf4151x.muxout attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -3944,6 +3972,8 @@ Content on this topic
       <ul>
         <li><a href="../devices/adi.adar1000/#adi.adar1000.adar1000_array.frequency">(adi.adar1000.adar1000_array property)</a>
 </li>
+        <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.frequency">(adi.adf4151x.adf4151x property)</a>
+</li>
         <li><a href="../devices/adi.adf4159/#adi.adf4159.adf4159.frequency">(adi.adf4159.adf4159 property)</a>
 </li>
         <li><a href="../devices/adi.adf5610/#adi.adf5610.adf5610.frequency">(adi.adf5610.adf5610 property)</a>
@@ -3974,6 +4004,8 @@ Content on this topic
       <li><a href="../devices/adi.adrv9009_zu11eg/#adi.adrv9009_zu11eg.adrv9009_zu11eg.frequency_hopping_mode_en_chip_b">frequency_hopping_mode_en_chip_b (adi.adrv9009_zu11eg.adrv9009_zu11eg property)</a>
 </li>
       <li><a href="../devices/adi.ad9162/#adi.ad9162.ad9162.frequency_nco">frequency_nco (adi.ad9162.ad9162 property)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.frequency_resolution">frequency_resolution (adi.adf4151x.adf4151x property)</a>
 </li>
       <li><a href="../devices/adi.fmc_vna/#adi.fmc_vna.fmcvna.frontend">frontend (adi.fmc_vna.fmcvna attribute)</a>
 </li>
@@ -5015,6 +5047,8 @@ Content on this topic
 </li>
         <li><a href="../devices/adi.adf4030/#module-adi.adf4030">adi.adf4030</a>
 </li>
+        <li><a href="../devices/adi.adf4151x/#module-adi.adf4151x">adi.adf4151x</a>
+</li>
         <li><a href="../devices/adi.adf4159/#module-adi.adf4159">adi.adf4159</a>
 </li>
         <li><a href="../devices/adi.adf4355/#module-adi.adf4355">adi.adf4355</a>
@@ -5224,12 +5258,18 @@ Content on this topic
 </li>
       <li><a href="../devices/adi.adf4159/#adi.adf4159.adf4159.muxout_sel">muxout_sel (adi.adf4159.adf4159 property)</a>
 </li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout_select">muxout_select (adi.adf4151x.adf4151x property)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.N_DIV">N_DIV (adi.adf4151x.adf4151x.muxout attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.N_DIV2">N_DIV2 (adi.adf4151x.adf4151x.muxout attribute)</a>
+</li>
       <li><a href="../devices/adi.trigger/#adi.trigger.hrtimer_trig.name">name (adi.trigger.hrtimer_trig property)</a>
 
       <ul>
@@ -5242,10 +5282,10 @@ Content on this topic
 </li>
       <li><a href="../devices/adi.ad9083/#adi.ad9083.ad9083.nco2_frequency">nco2_frequency (adi.ad9083.ad9083 property)</a>
 </li>
-      <li><a href="../devices/adi.ad9166/#adi.ad9166.ad9166.nco_enable">nco_enable (adi.ad9166.ad9166 property)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="../devices/adi.ad9166/#adi.ad9166.ad9166.nco_enable">nco_enable (adi.ad9166.ad9166 property)</a>
+</li>
       <li><a href="../dev/test_dma/#test.dma_tests.nco_loopback">nco_loopback() (in module test.dma_tests)</a>
 </li>
       <li><a href="../devices/adi.ad5686/#adi.ad5686.ad5686.gain.NORMAL">NORMAL (adi.ad5686.ad5686.gain attribute)</a>
@@ -5470,6 +5510,8 @@ Content on this topic
         <li><a href="../devices/adi.ad9084/#adi.ad9084.ad9084.pfilt_config">(adi.ad9084.ad9084 property)</a>
 </li>
       </ul></li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.phase">phase (adi.adf4151x.adf4151x property)</a>
+</li>
       <li><a href="../devices/adi.cn0566/#adi.cn0566.CN0566.phase_step_size">phase_step_size (adi.cn0566.CN0566 attribute)</a>
 </li>
       <li><a href="../devices/adi.adf4159/#adi.adf4159.adf4159.phase_value">phase_value (adi.adf4159.adf4159 property)</a>
@@ -5505,11 +5547,13 @@ Content on this topic
 </li>
         <li><a href="../devices/adi.ad9081/#adi.ad9081.ad9081.powerdown">(adi.ad9081.ad9081 property)</a>
 </li>
-      </ul></li>
-      <li><a href="../devices/adi.adf4355/#adi.adf4355.adf4355.powerdown_altvolt0">powerdown_altvolt0 (adi.adf4355.adf4355 property)</a>
+        <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.powerdown">(adi.adf4151x.adf4151x property)</a>
 </li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="../devices/adi.adf4355/#adi.adf4355.adf4355.powerdown_altvolt0">powerdown_altvolt0 (adi.adf4355.adf4355 property)</a>
+</li>
       <li><a href="../devices/adi.adf4355/#adi.adf4355.adf4355.powerdown_altvolt1">powerdown_altvolt1 (adi.adf4355.adf4355 property)</a>
 </li>
       <li><a href="../devices/adi.ad579x/#adi.ad579x.ad579x_channel.powerdown_available">powerdown_available (adi.ad579x.ad579x_channel property)</a>
@@ -5614,6 +5658,38 @@ Content on this topic
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R0">R0 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R1">R1 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R10">R10 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R11">R11 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R12">R12 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R13">R13 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R2">R2 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R3">R3 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R4">R4 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R5">R5 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R6">R6 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R7">R7 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R8">R8 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg.R9">R9 (adi.adf4151x.adf4151x.reg attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.R_DIV">R_DIV (adi.adf4151x.adf4151x.muxout attribute)</a>
+</li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.R_DIV2">R_DIV2 (adi.adf4151x.adf4151x.muxout attribute)</a>
+</li>
       <li><a href="../devices/adi.adf4159/#adi.adf4159.adf4159.ramp_delay_en">ramp_delay_en (adi.adf4159.adf4159 property)</a>
 </li>
       <li><a href="../devices/adi.adf4159/#adi.adf4159.adf4159.ramp_en">ramp_en (adi.adf4159.adf4159 property)</a>
@@ -5742,6 +5818,8 @@ Content on this topic
 </li>
       <li><a href="../devices/adi.cn0556/#adi.cn0556.cn0556.read_value">read_value() (adi.cn0556.cn0556 method)</a>
 </li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.READBACK">READBACK (adi.adf4151x.adf4151x.muxout attribute)</a>
+</li>
       <li><a href="../devices/adi.cn0532/#adi.cn0532.cn0532.red_led_enable">red_led_enable (adi.cn0532.cn0532 property)</a>
 
       <ul>
@@ -5793,6 +5871,8 @@ Content on this topic
       <ul>
         <li><a href="../devices/adi.ad9083/#adi.ad9083.ad9083.reg_read">(adi.ad9083.ad9083 method)</a>
 </li>
+        <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg_read">(adi.adf4151x.adf4151x method)</a>
+</li>
         <li><a href="../devices/adi.adf4377/#adi.adf4377.adf4377.reg_read">(adi.adf4377.adf4377 method)</a>
 </li>
         <li><a href="../devices/adi.adf4382/#adi.adf4382.adf4382.reg_read">(adi.adf4382.adf4382 method)</a>
@@ -5814,6 +5894,8 @@ Content on this topic
 
       <ul>
         <li><a href="../devices/adi.ad9083/#adi.ad9083.ad9083.reg_write">(adi.ad9083.ad9083 method)</a>
+</li>
+        <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.reg_write">(adi.adf4151x.adf4151x method)</a>
 </li>
         <li><a href="../devices/adi.adf4377/#adi.adf4377.adf4377.reg_write">(adi.adf4377.adf4377 method)</a>
 </li>
@@ -5988,14 +6070,14 @@ Content on this topic
         <li><a href="../buffers/#adi.rx_tx.rx_core.rx_annotated">(adi.rx_tx.rx_core property)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="../devices/adi.adar1000/#adi.adar1000.adar1000.adar1000_channel.rx_attenuator">rx_attenuator (adi.adar1000.adar1000.adar1000_channel property)</a>
 </li>
       <li><a href="../devices/adi.adar1000/#adi.adar1000.adar1000_array.rx_azimuth">rx_azimuth (adi.adar1000.adar1000_array property)</a>
 </li>
       <li><a href="../devices/adi.adar1000/#adi.adar1000.adar1000_array.rx_azimuth_phi">rx_azimuth_phi (adi.adar1000.adar1000_array property)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="../fpga/#adi.sync_start.sync_start_b.rx_b_sync_start">rx_b_sync_start (adi.sync_start.sync_start_b property)</a>
 </li>
       <li><a href="../fpga/#adi.sync_start.sync_start_b.rx_b_sync_start_available">rx_b_sync_start_available (adi.sync_start.sync_start_b property)</a>
@@ -6660,6 +6742,8 @@ Content on this topic
         <li><a href="../devices/adi.adxl380/#adi.adxl380.adxl380_channel.scale_available">(adi.adxl380.adxl380_channel property)</a>
 </li>
       </ul></li>
+      <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.SDO">SDO (adi.adf4151x.adf4151x.muxout attribute)</a>
+</li>
       <li><a href="../devices/adi.ad5754r/#adi.ad5754r.ad5754r.sdo_disable">sdo_disable (adi.ad5754r.ad5754r property)</a>
 </li>
       <li><a href="../devices/adi.ad5754r/#adi.ad5754r.ad5754r.sdo_disable_available">sdo_disable_available (adi.ad5754r.ad5754r property)</a>
@@ -7081,7 +7165,11 @@ Content on this topic
       <li><a href="../devices/adi.cn0511/#adi.cn0511.cn0511.trim_frequency_raw">trim_frequency_raw (adi.cn0511.cn0511 property)</a>
 </li>
       <li><a href="../devices/adi.ad5686/#adi.ad5686.ad5686.powerdown_mode.TRISTATE">TRISTATE (adi.ad5686.ad5686.powerdown_mode attribute)</a>
+
+      <ul>
+        <li><a href="../devices/adi.adf4151x/#adi.adf4151x.adf4151x.muxout.TRISTATE">(adi.adf4151x.adf4151x.muxout attribute)</a>
 </li>
+      </ul></li>
       <li><a href="../devices/adi.ad9084_mc/#adi.ad9084_mc.Triton">Triton (class in adi.ad9084_mc)</a>
 </li>
       <li><a href="../devices/adi.adrv9009/#adi.adrv9009.adrv9008_1.trx_lo">trx_lo (adi.adrv9009.adrv9008_1 property)</a>
@@ -7204,10 +7292,10 @@ Content on this topic
 </li>
       <li><a href="../devices/adi.ad937x/#adi.ad937x.ad9375.tx_clgc_tx_gain_chan1">tx_clgc_tx_gain_chan1 (adi.ad937x.ad9375 property)</a>
 </li>
-      <li><a href="../devices/adi.ad937x/#adi.ad937x.ad9375.tx_clgc_tx_rms_chan0">tx_clgc_tx_rms_chan0 (adi.ad937x.ad9375 property)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="../devices/adi.ad937x/#adi.ad937x.ad9375.tx_clgc_tx_rms_chan0">tx_clgc_tx_rms_chan0 (adi.ad937x.ad9375 property)</a>
+</li>
       <li><a href="../devices/adi.ad937x/#adi.ad937x.ad9375.tx_clgc_tx_rms_chan1">tx_clgc_tx_rms_chan1 (adi.ad937x.ad9375 property)</a>
 </li>
       <li><a href="../buffers/#adi.rx_tx.tx_core">tx_core (class in adi.rx_tx)</a>

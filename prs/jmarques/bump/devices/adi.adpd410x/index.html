@@ -8,9 +8,9 @@
 
     <title>adpd410x &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -96,17 +96,7 @@
         </div>
         <nav>
           <ul>
-<li><a class="reference internal" href="#">adpd410x</a><ul>
-<li><a class="reference internal" href="#adi.adpd410x.adpd410x"><code class="docutils literal notranslate"><span class="pre">adpd410x</span></code></a><ul>
-<li><a class="reference internal" href="#adi.adpd410x.adpd410x.channel"><code class="docutils literal notranslate"><span class="pre">adpd410x.channel</span></code></a></li>
-<li><a class="reference internal" href="#adi.adpd410x.adpd410x.compatible_parts"><code class="docutils literal notranslate"><span class="pre">adpd410x.compatible_parts</span></code></a></li>
-<li><a class="reference internal" href="#adi.adpd410x.adpd410x.last_timeslot"><code class="docutils literal notranslate"><span class="pre">adpd410x.last_timeslot</span></code></a></li>
-<li><a class="reference internal" href="#adi.adpd410x.adpd410x.operation_mode"><code class="docutils literal notranslate"><span class="pre">adpd410x.operation_mode</span></code></a></li>
-<li><a class="reference internal" href="#adi.adpd410x.adpd410x.sampling_frequency"><code class="docutils literal notranslate"><span class="pre">adpd410x.sampling_frequency</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#">adpd410x</a></li>
 </ul>
 
         </nav>
@@ -221,6 +211,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -327,7 +318,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.adpd410x.adpd410x">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.adpd410x.</span></span><span class="sig-name descname"><span class="pre">adpd410x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adpd410x.adpd410x" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">rx_chan_comp_no_buff</span></code></p>
-<p>adpd410x Multimodal Sensor Front End</p>
+<p>adpd410x Multimodal Sensor Front End.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="adi.adpd410x.adpd410x.channel">
 <span class="sig-name descname"><span class="pre">channel</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#adi.adpd410x.adpd410x.channel" title="Link to this definition"></a></dt>
@@ -341,19 +332,19 @@ Content on this topic
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adpd410x.adpd410x.last_timeslot">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">last_timeslot</span></span><a class="headerlink" href="#adi.adpd410x.adpd410x.last_timeslot" title="Link to this definition"></a></dt>
-<dd><p>Get last timeslot of the adpd410x</p>
+<dd><p>Get last timeslot of the adpd410x.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adpd410x.adpd410x.operation_mode">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">operation_mode</span></span><a class="headerlink" href="#adi.adpd410x.adpd410x.operation_mode" title="Link to this definition"></a></dt>
-<dd><p>Get operation mode of the adpd410x</p>
+<dd><p>Get operation mode of the adpd410x.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adpd410x.adpd410x.sampling_frequency">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sampling_frequency</span></span><a class="headerlink" href="#adi.adpd410x.adpd410x.sampling_frequency" title="Link to this definition"></a></dt>
-<dd><p>Get sampling frequency of the adpd410x</p>
+<dd><p>Get sampling frequency of the adpd410x.</p>
 </dd></dl>
 
 </dd></dl>

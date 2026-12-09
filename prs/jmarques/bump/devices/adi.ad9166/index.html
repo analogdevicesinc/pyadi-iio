@@ -8,9 +8,9 @@
 
     <title>ad9166 &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -96,24 +96,7 @@
         </div>
         <nav>
           <ul>
-<li><a class="reference internal" href="#">ad9166</a><ul>
-<li><a class="reference internal" href="#adi.ad9166.ad9166"><code class="docutils literal notranslate"><span class="pre">ad9166</span></code></a><ul>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.FIR85_enable"><code class="docutils literal notranslate"><span class="pre">ad9166.FIR85_enable</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.channel"><code class="docutils literal notranslate"><span class="pre">ad9166.channel</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.frequency"><code class="docutils literal notranslate"><span class="pre">ad9166.frequency</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.nco_enable"><code class="docutils literal notranslate"><span class="pre">ad9166.nco_enable</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.raw"><code class="docutils literal notranslate"><span class="pre">ad9166.raw</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.sample_rate"><code class="docutils literal notranslate"><span class="pre">ad9166.sample_rate</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.sample_rate_available"><code class="docutils literal notranslate"><span class="pre">ad9166.sample_rate_available</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.temperature"><code class="docutils literal notranslate"><span class="pre">ad9166.temperature</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.temperature_cal"><code class="docutils literal notranslate"><span class="pre">ad9166.temperature_cal</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.temperature_code"><code class="docutils literal notranslate"><span class="pre">ad9166.temperature_code</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.temperature_enable"><code class="docutils literal notranslate"><span class="pre">ad9166.temperature_enable</span></code></a></li>
-<li><a class="reference internal" href="#adi.ad9166.ad9166.tx_enable"><code class="docutils literal notranslate"><span class="pre">ad9166.tx_enable</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#">ad9166</a></li>
 </ul>
 
         </nav>
@@ -228,6 +211,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -334,11 +318,11 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.ad9166.ad9166">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.ad9166.</span></span><span class="sig-name descname"><span class="pre">ad9166</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9166.ad9166" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">context_manager</span></code></p>
-<p>AD9166 Vector Signal Generator</p>
+<p>AD9166 Vector Signal Generator.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad9166.ad9166.FIR85_enable">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FIR85_enable</span></span><a class="headerlink" href="#adi.ad9166.ad9166.FIR85_enable" title="Link to this definition"></a></dt>
-<dd><p>FIR85_enable: AD9166 FIR85 Filter Enable:</p>
+<dd><p>FIR85_enable: AD9166 FIR85 Filter Enable.</p>
 <dl class="simple">
 <dt>Options:</dt><dd><p>True: FIR85 Filter is enabled
 False: FIR85 Filter is disabled</p>
@@ -360,7 +344,7 @@ False: FIR85 Filter is disabled</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad9166.ad9166.nco_enable">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">nco_enable</span></span><a class="headerlink" href="#adi.ad9166.ad9166.nco_enable" title="Link to this definition"></a></dt>
-<dd><p>nco_enable: AD9166 NCO Modulation Enable:</p>
+<dd><p>nco_enable: AD9166 NCO Modulation Enable.</p>
 <dl class="simple">
 <dt>Options:</dt><dd><p>True: NCO Modulation is enabled
 False: NCO Modulation is disabled</p>
@@ -377,7 +361,7 @@ False: NCO Modulation is disabled</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad9166.ad9166.sample_rate">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sample_rate</span></span><a class="headerlink" href="#adi.ad9166.ad9166.sample_rate" title="Link to this definition"></a></dt>
-<dd><p>sample_rate: Sets sampling frequency of the AD916x</p>
+<dd><p>sample_rate: Sets sampling frequency of the AD916x.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -388,26 +372,26 @@ False: NCO Modulation is disabled</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad9166.ad9166.temperature">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">temperature</span></span><a class="headerlink" href="#adi.ad9166.ad9166.temperature" title="Link to this definition"></a></dt>
-<dd><p>temperature: Returns the AD916x Chip Temperature in Celsius</p>
+<dd><p>temperature: Returns the AD916x Chip Temperature in Celsius.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad9166.ad9166.temperature_cal">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">temperature_cal</span></span><a class="headerlink" href="#adi.ad9166.ad9166.temperature_cal" title="Link to this definition"></a></dt>
-<dd><p>temperature_cal: AD9166 Chip Temperature single point calibration value.
-Enter the ambient temperature in degree Celsius.</p>
+<dd><p>temperature_cal: AD9166 Chip Temperature single point calibration value.</p>
+<p>Enter the ambient temperature in degree Celsius.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad9166.ad9166.temperature_code">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">temperature_code</span></span><a class="headerlink" href="#adi.ad9166.ad9166.temperature_code" title="Link to this definition"></a></dt>
-<dd><p>temperature_code: Returns the AD916x Chip Temperature ADC code</p>
+<dd><p>temperature_code: Returns the AD916x Chip Temperature ADC code.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad9166.ad9166.temperature_enable">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">temperature_enable</span></span><a class="headerlink" href="#adi.ad9166.ad9166.temperature_enable" title="Link to this definition"></a></dt>
-<dd><p>temperature_enable: AD9166 Chip Temperature Measurement Enable</p>
+<dd><p>temperature_enable: AD9166 Chip Temperature Measurement Enable.</p>
 <dl class="simple">
 <dt>Options:</dt><dd><p>True: Temperature measurement is enabled
 False: Temperature measurement is disabled</p>
@@ -418,7 +402,7 @@ False: Temperature measurement is disabled</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.ad9166.ad9166.tx_enable">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tx_enable</span></span><a class="headerlink" href="#adi.ad9166.ad9166.tx_enable" title="Link to this definition"></a></dt>
-<dd><p>tx_enable: AD9166 TX Enable</p>
+<dd><p>tx_enable: AD9166 TX Enable.</p>
 <dl class="simple">
 <dt>Options:</dt><dd><p>True: TX is enabled (Datapath is connected to DAC)
 False: TX is disabled or  (DAC input is zeroed)</p>

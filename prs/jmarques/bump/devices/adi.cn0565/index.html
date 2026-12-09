@@ -8,9 +8,9 @@
 
     <title>cn0565 &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -96,18 +96,7 @@
         </div>
         <nav>
           <ul>
-<li><a class="reference internal" href="#">cn0565</a><ul>
-<li><a class="reference internal" href="#adi.cn0565.cn0565"><code class="docutils literal notranslate"><span class="pre">cn0565</span></code></a><ul>
-<li><a class="reference internal" href="#adi.cn0565.cn0565.all_voltages"><code class="docutils literal notranslate"><span class="pre">cn0565.all_voltages</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0565.cn0565.electrode_count"><code class="docutils literal notranslate"><span class="pre">cn0565.electrode_count</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0565.cn0565.electrode_count_available"><code class="docutils literal notranslate"><span class="pre">cn0565.electrode_count_available</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0565.cn0565.force_distance"><code class="docutils literal notranslate"><span class="pre">cn0565.force_distance</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0565.cn0565.sense_distance"><code class="docutils literal notranslate"><span class="pre">cn0565.sense_distance</span></code></a></li>
-<li><a class="reference internal" href="#adi.cn0565.cn0565.switch_sequence"><code class="docutils literal notranslate"><span class="pre">cn0565.switch_sequence</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#">cn0565</a></li>
 </ul>
 
         </nav>
@@ -222,6 +211,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -334,7 +324,7 @@ precision in impedance and electrochemical frontend) and the ADG2128
 These combined functionalities are utilized for Electrical
 Impedance Tomography.</p>
 <dl class="simple">
-<dt>parameters:</dt><dd><dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
 <dt>uri: type=string</dt><dd><p>URI of the platform</p>
 </dd>
 </dl>
@@ -343,41 +333,41 @@ Impedance Tomography.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0565.cn0565.all_voltages">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">all_voltages</span></span><a class="headerlink" href="#adi.cn0565.cn0565.all_voltages" title="Link to this definition"></a></dt>
-<dd><p>all_voltages: type=np.array
-Voltage readings from different electrode combinations</p>
+<dd><p>all_voltages: type=np.array.</p>
+<p>Voltage readings from different electrode combinations.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0565.cn0565.electrode_count">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">electrode_count</span></span><a class="headerlink" href="#adi.cn0565.cn0565.electrode_count" title="Link to this definition"></a></dt>
-<dd><p>electrode_count: Number of electrodes</p>
+<dd><p>electrode_count: Number of electrodes.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0565.cn0565.electrode_count_available">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">electrode_count_available</span></span><a class="headerlink" href="#adi.cn0565.cn0565.electrode_count_available" title="Link to this definition"></a></dt>
-<dd><p>electrode_count_available: type=np.array
-Supported Electrode Counts</p>
+<dd><p>electrode_count_available: type=np.array.</p>
+<p>Supported Electrode Counts.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0565.cn0565.force_distance">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">force_distance</span></span><a class="headerlink" href="#adi.cn0565.cn0565.force_distance" title="Link to this definition"></a></dt>
-<dd><p>force_distance: Number of electrodes between forcing electrodes. 1 means they are adjacent</p>
+<dd><p>force_distance: Number of electrodes between forcing electrodes. 1 means they are adjacent.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0565.cn0565.sense_distance">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sense_distance</span></span><a class="headerlink" href="#adi.cn0565.cn0565.sense_distance" title="Link to this definition"></a></dt>
-<dd><p>sense_distance: Number of electrodes between sensing electrodes. 1 means they are adjacent</p>
+<dd><p>sense_distance: Number of electrodes between sensing electrodes. 1 means they are adjacent.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.cn0565.cn0565.switch_sequence">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">switch_sequence</span></span><a class="headerlink" href="#adi.cn0565.cn0565.switch_sequence" title="Link to this definition"></a></dt>
-<dd><p>switch_sequence: type=np.array
-Sequence of combinations of forcing electrodes and sensing electrodes in the form of
-f+, s+, s-, s+</p>
+<dd><p>switch_sequence: type=np.array.</p>
+<p>Sequence of combinations of forcing electrodes and sensing electrodes in the form of
+f+, s+, s-, s+.</p>
 </dd></dl>
 
 </dd></dl>

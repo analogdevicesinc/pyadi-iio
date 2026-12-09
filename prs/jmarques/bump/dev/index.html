@@ -8,9 +8,9 @@
 
     <title>Developers &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex/" />
     <link rel="search" title="Search" href="../search/" />
@@ -228,6 +228,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../devices/adi.adf4371/">adf4371</a></li>
@@ -395,67 +396,13 @@ Content on this topic
 </section>
 <section id="test-functions-and-fixtures">
 <h3>Test Functions and Fixtures<a class="headerlink" href="#test-functions-and-fixtures" title="Link to this heading"></a></h3>
-<p>pyadi-iio has a large set of parameterizable fixtures for testing different device specific class interfaces. See the links belows to the different test categories:</p>
+<p>pyadi-iio has a large set of parameterizable fixtures for testing different device specific class interfaces. See the links below to the different test categories:</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="test_attr/">Attribute Tests</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_check_range_readonly_with_depends"><code class="docutils literal notranslate"><span class="pre">attribute_check_range_readonly_with_depends()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_check_range_singleval_with_depends"><code class="docutils literal notranslate"><span class="pre">attribute_check_range_singleval_with_depends()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_multiple_values"><code class="docutils literal notranslate"><span class="pre">attribute_multiple_values()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_multiple_values_available_readonly"><code class="docutils literal notranslate"><span class="pre">attribute_multiple_values_available_readonly()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_multiple_values_device_channel"><code class="docutils literal notranslate"><span class="pre">attribute_multiple_values_device_channel()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_multiple_values_error"><code class="docutils literal notranslate"><span class="pre">attribute_multiple_values_error()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_multiple_values_with_depends"><code class="docutils literal notranslate"><span class="pre">attribute_multiple_values_with_depends()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_readonly_with_depends"><code class="docutils literal notranslate"><span class="pre">attribute_readonly_with_depends()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_single_value"><code class="docutils literal notranslate"><span class="pre">attribute_single_value()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_single_value_boolean"><code class="docutils literal notranslate"><span class="pre">attribute_single_value_boolean()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_single_value_boolean_readonly"><code class="docutils literal notranslate"><span class="pre">attribute_single_value_boolean_readonly()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_single_value_channel_readonly"><code class="docutils literal notranslate"><span class="pre">attribute_single_value_channel_readonly()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_single_value_device_name_channel_readonly"><code class="docutils literal notranslate"><span class="pre">attribute_single_value_device_name_channel_readonly()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_single_value_pow2"><code class="docutils literal notranslate"><span class="pre">attribute_single_value_pow2()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_single_value_range_channel"><code class="docutils literal notranslate"><span class="pre">attribute_single_value_range_channel()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_single_value_readonly"><code class="docutils literal notranslate"><span class="pre">attribute_single_value_readonly()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_single_value_str"><code class="docutils literal notranslate"><span class="pre">attribute_single_value_str()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_write_only_str"><code class="docutils literal notranslate"><span class="pre">attribute_write_only_str()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_write_only_str_device_channel"><code class="docutils literal notranslate"><span class="pre">attribute_write_only_str_device_channel()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_write_only_str_with_depends"><code class="docutils literal notranslate"><span class="pre">attribute_write_only_str_with_depends()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.attribute_write_profile"><code class="docutils literal notranslate"><span class="pre">attribute_write_profile()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_attr/#test.attr_tests.floor_step_size"><code class="docutils literal notranslate"><span class="pre">floor_step_size()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="test_dma/">DMA Tests</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.cw_loopback"><code class="docutils literal notranslate"><span class="pre">cw_loopback()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.cyclic_buffer"><code class="docutils literal notranslate"><span class="pre">cyclic_buffer()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.cyclic_buffer_exception"><code class="docutils literal notranslate"><span class="pre">cyclic_buffer_exception()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.dds_loopback"><code class="docutils literal notranslate"><span class="pre">dds_loopback()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.dds_two_tone"><code class="docutils literal notranslate"><span class="pre">dds_two_tone()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.dma_dac_zeros"><code class="docutils literal notranslate"><span class="pre">dma_dac_zeros()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.dma_loopback"><code class="docutils literal notranslate"><span class="pre">dma_loopback()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.dma_rx"><code class="docutils literal notranslate"><span class="pre">dma_rx()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.dma_tx"><code class="docutils literal notranslate"><span class="pre">dma_tx()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.gain_check"><code class="docutils literal notranslate"><span class="pre">gain_check()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.hardwaregain"><code class="docutils literal notranslate"><span class="pre">hardwaregain()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.harmonic_vals"><code class="docutils literal notranslate"><span class="pre">harmonic_vals()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.nco_loopback"><code class="docutils literal notranslate"><span class="pre">nco_loopback()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.stress_context_creation"><code class="docutils literal notranslate"><span class="pre">stress_context_creation()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.stress_rx_buffer_creation"><code class="docutils literal notranslate"><span class="pre">stress_rx_buffer_creation()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.stress_rx_buffer_length"><code class="docutils literal notranslate"><span class="pre">stress_rx_buffer_length()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.stress_tx_buffer_creation"><code class="docutils literal notranslate"><span class="pre">stress_tx_buffer_creation()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.t_sfdr"><code class="docutils literal notranslate"><span class="pre">t_sfdr()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.verify_overflow"><code class="docutils literal notranslate"><span class="pre">verify_overflow()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_dma/#test.dma_tests.verify_underflow"><code class="docutils literal notranslate"><span class="pre">verify_underflow()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="test_generics/">Generic Tests</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="test_generics/#test.generics.iio_attribute_single_value"><code class="docutils literal notranslate"><span class="pre">iio_attribute_single_value()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_generics/#test.generics.iio_buffer_check"><code class="docutils literal notranslate"><span class="pre">iio_buffer_check()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="test_jesd/">JESD204 Tests</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="test_jesd/#test.jesd_tests.verify_links"><code class="docutils literal notranslate"><span class="pre">verify_links()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="test_jesd/#test.jesd_tests.verify_links_errors_stable"><code class="docutils literal notranslate"><span class="pre">verify_links_errors_stable()</span></code></a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="test_attr/">Attribute Tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_dma/">DMA Tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_generics/">Generic Tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_jesd/">JESD204 Tests</a></li>
 </ul>
 </div>
 </section>

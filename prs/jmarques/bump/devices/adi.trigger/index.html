@@ -8,9 +8,9 @@
 
     <title>trigger &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -95,19 +95,7 @@
         </div>
         <nav>
           <ul>
-<li><a class="reference internal" href="#">trigger</a><ul>
-<li><a class="reference internal" href="#adi.trigger.hrtimer_trig"><code class="docutils literal notranslate"><span class="pre">hrtimer_trig</span></code></a><ul>
-<li><a class="reference internal" href="#adi.trigger.hrtimer_trig.name"><code class="docutils literal notranslate"><span class="pre">hrtimer_trig.name</span></code></a></li>
-<li><a class="reference internal" href="#adi.trigger.hrtimer_trig.sampling_frequency"><code class="docutils literal notranslate"><span class="pre">hrtimer_trig.sampling_frequency</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#adi.trigger.sysfs_trig"><code class="docutils literal notranslate"><span class="pre">sysfs_trig</span></code></a><ul>
-<li><a class="reference internal" href="#adi.trigger.sysfs_trig.name"><code class="docutils literal notranslate"><span class="pre">sysfs_trig.name</span></code></a></li>
-<li><a class="reference internal" href="#adi.trigger.sysfs_trig.trigger_now"><code class="docutils literal notranslate"><span class="pre">sysfs_trig.trigger_now()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#">trigger</a></li>
 </ul>
 
         </nav>
@@ -222,6 +210,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -328,7 +317,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.trigger.hrtimer_trig">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.trigger.</span></span><span class="sig-name descname"><span class="pre">hrtimer_trig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trig_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'trigger0'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.trigger.hrtimer_trig" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">context_manager</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>High-Resolution Timer Trigger</p>
+<p>High-Resolution Timer Trigger.</p>
 <p>This class provides an interface for controlling an IIO hrtimer trigger.
 The trigger must be created first:</p>
 <ul class="simple">
@@ -346,13 +335,13 @@ The trigger must be created first:</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.trigger.hrtimer_trig.name">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#adi.trigger.hrtimer_trig.name" title="Link to this definition"></a></dt>
-<dd><p>Get the name of the trigger</p>
+<dd><p>Get the name of the trigger.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.trigger.hrtimer_trig.sampling_frequency">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sampling_frequency</span></span><a class="headerlink" href="#adi.trigger.hrtimer_trig.sampling_frequency" title="Link to this definition"></a></dt>
-<dd><p>Get/Set sampling frequency of the trigger</p>
+<dd><p>Get/Set sampling frequency of the trigger.</p>
 </dd></dl>
 
 </dd></dl>
@@ -361,7 +350,7 @@ The trigger must be created first:</p>
 <dt class="sig sig-object py" id="adi.trigger.sysfs_trig">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.trigger.</span></span><span class="sig-name descname"><span class="pre">sysfs_trig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trig_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sysfstrig0'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.trigger.sysfs_trig" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">context_manager</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>Sysfs Trigger</p>
+<p>Sysfs Trigger.</p>
 <p>This class provides an interface for controlling an IIO sysfs trigger.
 The trigger must be created first:</p>
 <ul class="simple">
@@ -378,13 +367,13 @@ The trigger must be created first:</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.trigger.sysfs_trig.name">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#adi.trigger.sysfs_trig.name" title="Link to this definition"></a></dt>
-<dd><p>Get the name of the trigger</p>
+<dd><p>Get the name of the trigger.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.trigger.sysfs_trig.trigger_now">
 <span class="sig-name descname"><span class="pre">trigger_now</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adi.trigger.sysfs_trig.trigger_now" title="Link to this definition"></a></dt>
-<dd><p>Trigger an immediate event</p>
+<dd><p>Trigger an immediate event.</p>
 </dd></dl>
 
 </dd></dl>

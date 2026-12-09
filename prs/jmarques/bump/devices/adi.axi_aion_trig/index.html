@@ -8,9 +8,9 @@
 
     <title>axi_aion_trig &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -96,10 +96,7 @@
         </div>
         <nav>
           <ul>
-<li><a class="reference internal" href="#">axi_aion_trig</a><ul>
-<li><a class="reference internal" href="#adi.axi_aion_trig.axi_aion_trig"><code class="docutils literal notranslate"><span class="pre">axi_aion_trig</span></code></a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#">axi_aion_trig</a></li>
 </ul>
 
         </nav>
@@ -214,6 +211,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -320,7 +318,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.axi_aion_trig.axi_aion_trig">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.axi_aion_trig.</span></span><span class="sig-name descname"><span class="pre">axi_aion_trig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.axi_aion_trig.axi_aion_trig" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">context_manager</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code></p>
-<p>axi_aion_trig IIO Device Interface</p>
+<p>axi_aion_trig IIO Device Interface.</p>
 <p>This class provides an interface to the ‘axi_aion_trig’ IIO device, allowing
 control and monitoring of its voltage channels and associated attributes.</p>
 <section id="parameters">
@@ -376,21 +374,19 @@ properties are dynamically created:</p>
 </dl>
 </li>
 </ul>
-</section>
-<section id="raises">
-<h2>Raises<a class="headerlink" href="#raises" title="Link to this heading"></a></h2>
-<dl class="simple">
-<dt>Exception</dt><dd><p>If the ‘axi_aion_trig’ device is not found in the IIO context.</p>
+<dl>
+<dt>Raises:</dt><dd><dl class="simple">
+<dt>Exception: If the ‘axi_aion_trig’ device is not found in the IIO</dt><dd><p>context.</p>
 </dd>
 </dl>
-</section>
-<section id="examples">
-<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">trig</span> <span class="o">=</span> <span class="n">axi_aion_trig</span><span class="p">(</span><span class="s2">"ip:192.168.1.100"</span><span class="p">)</span>
+</dd>
+<dt>Examples:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">trig</span> <span class="o">=</span> <span class="n">axi_aion_trig</span><span class="p">(</span><span class="s2">"ip:192.168.1.100"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">trig</span><span class="o">.</span><span class="n">trig0_en</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">trig</span><span class="o">.</span><span class="n">trig0_status</span><span class="p">)</span>
 </pre></div>
 </div>
+</dd>
+</dl>
 </section>
 </dd></dl>
 

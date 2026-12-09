@@ -8,9 +8,9 @@
 
     <title>fmclidar1 &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -96,23 +96,7 @@
         </div>
         <nav>
           <ul>
-<li><a class="reference internal" href="#">fmclidar1</a><ul>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1"><code class="docutils literal notranslate"><span class="pre">fmclidar1</span></code></a><ul>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.channel_sequencer_enable_disable"><code class="docutils literal notranslate"><span class="pre">fmclidar1.channel_sequencer_enable_disable</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.channel_sequencer_opmode"><code class="docutils literal notranslate"><span class="pre">fmclidar1.channel_sequencer_opmode</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.channel_sequencer_order_auto_mode"><code class="docutils literal notranslate"><span class="pre">fmclidar1.channel_sequencer_order_auto_mode</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.channel_sequencer_order_manual_mode"><code class="docutils literal notranslate"><span class="pre">fmclidar1.channel_sequencer_order_manual_mode</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.laser_disable"><code class="docutils literal notranslate"><span class="pre">fmclidar1.laser_disable()</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.laser_enable"><code class="docutils literal notranslate"><span class="pre">fmclidar1.laser_enable()</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.laser_frequency"><code class="docutils literal notranslate"><span class="pre">fmclidar1.laser_frequency</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.laser_pulse_width"><code class="docutils literal notranslate"><span class="pre">fmclidar1.laser_pulse_width</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.rx"><code class="docutils literal notranslate"><span class="pre">fmclidar1.rx()</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.sequencer_pulse_delay"><code class="docutils literal notranslate"><span class="pre">fmclidar1.sequencer_pulse_delay</span></code></a></li>
-<li><a class="reference internal" href="#adi.fmclidar1.fmclidar1.set_all_iio_attrs_to_default_values"><code class="docutils literal notranslate"><span class="pre">fmclidar1.set_all_iio_attrs_to_default_values()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#">fmclidar1</a></li>
 </ul>
 
         </nav>
@@ -227,6 +211,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -333,7 +318,7 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.fmclidar1.fmclidar1">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.fmclidar1.</span></span><span class="sig-name descname"><span class="pre">fmclidar1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pulse_capture_address</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'7c700000'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.fmclidar1.fmclidar1" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="../adi.ad5627/#adi.ad5627.ad5627" title="adi.ad5627.ad5627"><code class="xref py py-class docutils literal notranslate"><span class="pre">ad5627</span></code></a>, <a class="reference internal" href="../adi.ad9094/#adi.ad9094.ad9094" title="adi.ad9094.ad9094"><code class="xref py py-class docutils literal notranslate"><span class="pre">ad9094</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">phy</span></code></p>
-<p>LiDAR</p>
+<p>LiDAR.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.fmclidar1.fmclidar1.channel_sequencer_enable_disable">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">channel_sequencer_enable_disable</span></span><a class="headerlink" href="#adi.fmclidar1.fmclidar1.channel_sequencer_enable_disable" title="Link to this definition"></a></dt>
@@ -392,7 +377,7 @@ be all zeroes and not relevant for the user.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.fmclidar1.fmclidar1.sequencer_pulse_delay">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sequencer_pulse_delay</span></span><a class="headerlink" href="#adi.fmclidar1.fmclidar1.sequencer_pulse_delay" title="Link to this definition"></a></dt>
-<dd><p>Get the delay of the pulse sequencer, in nanoseconds</p>
+<dd><p>Get the delay of the pulse sequencer, in nanoseconds.</p>
 </dd></dl>
 
 <dl class="py method">

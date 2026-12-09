@@ -8,9 +8,9 @@
 
     <title>adl5960 &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -96,25 +96,7 @@
         </div>
         <nav>
           <ul>
-<li><a class="reference internal" href="#">adl5960</a><ul>
-<li><a class="reference internal" href="#adi.adl5960.adl5960"><code class="docutils literal notranslate"><span class="pre">adl5960</span></code></a><ul>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.forward_gain"><code class="docutils literal notranslate"><span class="pre">adl5960.forward_gain</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.if_filter_cutoff"><code class="docutils literal notranslate"><span class="pre">adl5960.if_filter_cutoff</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.if_frequency"><code class="docutils literal notranslate"><span class="pre">adl5960.if_frequency</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.lo_frequency"><code class="docutils literal notranslate"><span class="pre">adl5960.lo_frequency</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.lo_mode"><code class="docutils literal notranslate"><span class="pre">adl5960.lo_mode</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.lo_mode_available"><code class="docutils literal notranslate"><span class="pre">adl5960.lo_mode_available</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.offset_frequency"><code class="docutils literal notranslate"><span class="pre">adl5960.offset_frequency</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.offset_mode"><code class="docutils literal notranslate"><span class="pre">adl5960.offset_mode</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.offset_mode_available"><code class="docutils literal notranslate"><span class="pre">adl5960.offset_mode_available</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.reflected_gain"><code class="docutils literal notranslate"><span class="pre">adl5960.reflected_gain</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.reg_read"><code class="docutils literal notranslate"><span class="pre">adl5960.reg_read()</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.reg_write"><code class="docutils literal notranslate"><span class="pre">adl5960.reg_write()</span></code></a></li>
-<li><a class="reference internal" href="#adi.adl5960.adl5960.temperature"><code class="docutils literal notranslate"><span class="pre">adl5960.temperature</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#">adl5960</a></li>
 </ul>
 
         </nav>
@@ -229,6 +211,7 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
@@ -335,9 +318,9 @@ Content on this topic
 <dt class="sig sig-object py" id="adi.adl5960.adl5960">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.adl5960.</span></span><span class="sig-name descname"><span class="pre">adl5960</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adl5960.adl5960" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">attribute</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">context_manager</span></code></p>
-<p>ADL5960 10 MHz to 20 GHz, Integrated Vector Network Analyzer Front-End</p>
+<p>ADL5960 10 MHz to 20 GHz, Integrated Vector Network Analyzer Front-End.</p>
 <dl class="simple">
-<dt>parameters:</dt><dd><dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
 <dt>uri: type=string</dt><dd><p>URI of IIO context with ADL5960</p>
 </dd>
 </dl>
@@ -346,79 +329,79 @@ Content on this topic
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.forward_gain">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">forward_gain</span></span><a class="headerlink" href="#adi.adl5960.adl5960.forward_gain" title="Link to this definition"></a></dt>
-<dd><p>Get/Set Forward Gain</p>
+<dd><p>Get/Set Forward Gain.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.if_filter_cutoff">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">if_filter_cutoff</span></span><a class="headerlink" href="#adi.adl5960.adl5960.if_filter_cutoff" title="Link to this definition"></a></dt>
-<dd><p>Get/Set LPF 3db cutoff frequency (controls CIF1, CIF2)</p>
+<dd><p>Get/Set LPF 3db cutoff frequency (controls CIF1, CIF2).</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.if_frequency">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">if_frequency</span></span><a class="headerlink" href="#adi.adl5960.adl5960.if_frequency" title="Link to this definition"></a></dt>
-<dd><p>Get/Set the IF frequency in Hz</p>
+<dd><p>Get/Set the IF frequency in Hz.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.lo_frequency">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lo_frequency</span></span><a class="headerlink" href="#adi.adl5960.adl5960.lo_frequency" title="Link to this definition"></a></dt>
-<dd><p>Get/Set the frequency in Hz</p>
+<dd><p>Get/Set the frequency in Hz.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.lo_mode">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lo_mode</span></span><a class="headerlink" href="#adi.adl5960.adl5960.lo_mode" title="Link to this definition"></a></dt>
-<dd><p>Get/Set LO mode</p>
+<dd><p>Get/Set LO mode.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.lo_mode_available">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lo_mode_available</span></span><a class="headerlink" href="#adi.adl5960.adl5960.lo_mode_available" title="Link to this definition"></a></dt>
-<dd><p>Get available LO modes</p>
+<dd><p>Get available LO modes.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.offset_frequency">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">offset_frequency</span></span><a class="headerlink" href="#adi.adl5960.adl5960.offset_frequency" title="Link to this definition"></a></dt>
-<dd><p>Get/Set the offset frequency in Hz</p>
+<dd><p>Get/Set the offset frequency in Hz.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.offset_mode">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">offset_mode</span></span><a class="headerlink" href="#adi.adl5960.adl5960.offset_mode" title="Link to this definition"></a></dt>
-<dd><p>Get/Set offset mode</p>
+<dd><p>Get/Set offset mode.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.offset_mode_available">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">offset_mode_available</span></span><a class="headerlink" href="#adi.adl5960.adl5960.offset_mode_available" title="Link to this definition"></a></dt>
-<dd><p>Get available offset modes</p>
+<dd><p>Get available offset modes.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.reflected_gain">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">reflected_gain</span></span><a class="headerlink" href="#adi.adl5960.adl5960.reflected_gain" title="Link to this definition"></a></dt>
-<dd><p>Get/Set Reflected Gain</p>
+<dd><p>Get/Set Reflected Gain.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.reg_read">
 <span class="sig-name descname"><span class="pre">reg_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adl5960.adl5960.reg_read" title="Link to this definition"></a></dt>
-<dd><p>Direct Register Access via debugfs</p>
+<dd><p>Direct Register Access via debugfs.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.reg_write">
 <span class="sig-name descname"><span class="pre">reg_write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.adl5960.adl5960.reg_write" title="Link to this definition"></a></dt>
-<dd><p>Direct Register Access via debugfs</p>
+<dd><p>Direct Register Access via debugfs.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="adi.adl5960.adl5960.temperature">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">temperature</span></span><a class="headerlink" href="#adi.adl5960.adl5960.temperature" title="Link to this definition"></a></dt>
-<dd><p>Get the temperature reading in °C</p>
+<dd><p>Get the temperature reading in °C.</p>
 </dd></dl>
 
 </dd></dl>
