@@ -373,14 +373,64 @@ LINK_DROP_COMMANDS = {
 }
 
 
-def link_drop_state(board_command):
-    """Output of every :data:`LINK_DROP_COMMANDS` entry; errors become text."""
+def _run_commands(board_command, commands):
     state = {}
-    for name, command in LINK_DROP_COMMANDS.items():
+    for name, command in commands.items():
         try:
             state[name] = board_command(command)
         except Exception as exc:  # one failed read must not lose the others
             state[name] = "{}: {}".format(type(exc).__name__, exc)
+    return state
+
+
+def link_drop_state(board_command):
+    """Output of every :data:`LINK_DROP_COMMANDS` entry; errors become text."""
+    return _run_commands(board_command, LINK_DROP_COMMANDS)
+
+
+# ADF4030 (SYSREF / BSYNC clock) state, read on every boot of the boot loop:
+# on revB1 the drop to WAIT_BS came with the ADF4030 PLL unlocked and a TDC
+# error, but so did one boot whose links stayed in DATA. Reading it on every
+# boot, right after the boot and again after the boot's checks, shows whether
+# an unlocked PLL goes with the drop or with every revB1 boot, and whether it
+# unlocks later. (The ADF4030 sits behind the FPGA, so there is nothing to
+# read before SelectMAP.) The kernel lines are this boot's alignment tries,
+# BSYNC delay and MCS calibration result (dmesg starts empty on every boot).
+ADF4030_STATE_COMMANDS = {
+    "adf4030_status": LINK_DROP_COMMANDS["adf4030_status"],
+    "adf4030_registers": LINK_DROP_COMMANDS["adf4030_registers"],
+    "sysref_kernel_lines": (
+        "dmesg | grep -E 'try 4|BSYNC path delay|delta_t[01]|init_err_codes|"
+        "mcs_cal_init_run|SYSREF_PHASE = .*TRY0' | cut -c1-160 | tail -n 40"
+    ),
+}
+
+
+def parse_adf4030_status(text):
+    """``{"PLL Status": "Locked", ...}`` from the ADF4030 debugfs status."""
+    fields = {}
+    for line in (text or "").splitlines():
+        key, sep, value = line.partition(":")
+        if sep and not key.startswith("=="):
+            fields[key.strip()] = value.strip()
+    return fields
+
+
+def adf4030_state(board_command):
+    """ADF4030 status, registers and SYSREF kernel lines, plus parsed flags.
+
+    ``pll_locked`` / ``tdc_error`` are None when the status could not be read.
+    ``align_try4_count``: auto-align runs that reached their 4th and last try
+    (the driver returns success even when that one fails too).
+    """
+    state = _run_commands(board_command, ADF4030_STATE_COMMANDS)
+    fields = parse_adf4030_status(state["adf4030_status"])
+    pll = fields.get("PLL Status")
+    tdc = fields.get("TDC Error")
+    state["pll_locked"] = None if pll is None else pll == "Locked"
+    state["tdc_error"] = None if tdc is None else tdc != "OK"
+    state["align_try4_count"] = state["sysref_kernel_lines"].count("(try 4)")
+    state["mcs_cal_failed"] = "mcs_cal_init_run failed" in state["sysref_kernel_lines"]
     return state
 
 

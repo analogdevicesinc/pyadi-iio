@@ -29,9 +29,19 @@ pytestmark = pytest.mark.stage(20)
 
 
 def _one_boot(index, board_command, fallback_uri, debug_hdl, baseline=False):
+    entry = {"boot": index}
+    entry["adf4030_after_boot"] = rf_debug.adf4030_state(board_command)
+    try:
+        _boot_checks(entry, board_command, fallback_uri, debug_hdl, baseline)
+    finally:
+        # again after the checks (a minute or more later): did the PLL unlock?
+        entry["adf4030_after_checks"] = rf_debug.adf4030_state(board_command)
+    return entry
+
+
+def _boot_checks(entry, board_command, fallback_uri, debug_hdl, baseline):
     from test_rf_loopback import Bench
 
-    entry = {"boot": index}
     entry["links"] = rf_debug.parse_link_status(
         board_command(rf_debug.LINK_STATUS_COMMAND)
     )
@@ -51,20 +61,28 @@ def _one_boot(index, board_command, fallback_uri, debug_hdl, baseline=False):
     error = rf_debug.wait_for_iiod(uri)
     if error:
         entry["error"] = "iiod not ready: {}".format(error)
-        return entry
+        return
     devices = rf_debug.wait_for_iio_devices(uri, board_command)
     entry["iio_devices"] = devices
     if devices.get("missing"):
         entry["error"] = "IIO device(s) {} not in the context: {}".format(
             devices["missing"], devices
         )
-        return entry
+        return
     bench = Bench(uri)
     try:
         entry.update(rf_debug.boot_check(bench, board_command, debug_hdl))
     finally:
         bench.restore()
-    return entry
+
+
+def _adf4030_boots(boots, when):
+    """Boots whose ADF4030 PLL read unlocked at ``when`` (None: not read)."""
+    return [
+        b["boot"]
+        for b in boots
+        if (b.get("adf4030_" + when) or {}).get("pll_locked") is False
+    ]
 
 
 def test_boot_repeat(request, board_command, rf_uri, record_property):
@@ -133,6 +151,18 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             len(b.get("revived_by_offload_reset_alone", [])) for b in boots
         ),
         "boots_with_rx_link_drop": [b["boot"] for b in boots if "link_drop_state" in b],
+        "adf4030_pll_unlocked_after_boot": _adf4030_boots(boots, "after_boot"),
+        "adf4030_pll_unlocked_after_checks": _adf4030_boots(boots, "after_checks"),
+        "adf4030_align_try4_boots": [
+            b["boot"]
+            for b in boots
+            if (b.get("adf4030_after_boot") or {}).get("align_try4_count")
+        ],
+        "mcs_cal_failed_boots": [
+            b["boot"]
+            for b in boots
+            if (b.get("adf4030_after_boot") or {}).get("mcs_cal_failed")
+        ],
         "knob_steps_that_revived": [
             "{}{}:{}".format(b["boot"], side, knob["revived_by"])
             for b in boots
