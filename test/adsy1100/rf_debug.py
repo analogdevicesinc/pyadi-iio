@@ -523,8 +523,13 @@ STALL_COMMANDS = {
         "$(cat $t/comm) state=$(awk '{print $3}' $t/stat) wchan=$(cat $t/wchan)\"; "
         "head -n 8 $t/stack 2>/dev/null; done"
     ),
+    # IPv4 and IPv6 sockets of iiod (tx_queue: sent, not yet acknowledged),
+    # then the board's TCP counters (RetransSegs: segments sent again)
     "iiod_tcp": (
-        "awk 'NR==1 || $2 ~ /:{port:04X}$/ || $3 ~ /:{port:04X}$/' /proc/net/tcp"
+        "for f in /proc/net/tcp /proc/net/tcp6; do "
+        'awk -v f=$f \'NR==1 {{print f ": " $0}} '
+        "NR>1 && ($2 ~ /:{port:04X}$/ || $3 ~ /:{port:04X}$/)' $f; done; "
+        "grep '^Tcp:' /proc/net/snmp"
     ).format(port=IIOD_PORT),
     "trace": (
         "[ -r {t}/trace ] && grep -v '^#' {t}/trace | tail -n 200 | cut -c1-160"

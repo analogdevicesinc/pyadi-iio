@@ -40,6 +40,7 @@ import collections
 import contextlib
 import os
 import random
+import subprocess
 import threading
 import time
 
@@ -104,6 +105,32 @@ INTEGRITY_SIZE = 16384
 INTEGRITY_MIN_SNR_DB = 30.0
 INTEGRITY_MAX_RESIDUAL_DBC = -25.0
 INTEGRITY_MIN_ROUNDS = 3
+
+
+def _client_tcp_counters():
+    """TCP counters of this host (``RetransSegs`` and so on); {} if unreadable."""
+    try:
+        with open("/proc/net/snmp") as handle:
+            rows = [line.split() for line in handle if line.startswith("Tcp:")]
+        return dict(zip(rows[0][1:], (int(v) for v in rows[1][1:])))
+    except (OSError, IndexError, ValueError):
+        return {}
+
+
+def _client_sockets():
+    """``ss`` view of this host's sockets to iiod: retransmits, RTO, unacked."""
+    command = ["ss", "-tino", "( dport = :{} )".format(rf_debug.IIOD_PORT)]
+    try:
+        result = subprocess.run(
+            command,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            universal_newlines=True,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        return "{}: {}".format(type(exc).__name__, exc)
+    return result.stdout.splitlines()
 
 
 class Stress:
@@ -315,8 +342,11 @@ class Stress:
                 capture["stall"] = stall
                 self.report["stalls"].append(stall)
             # outside self.lock: the capture finishing must not wait for this
+            # this host's side first, it is quick and the stall may end soon
+            client = {"sockets": _client_sockets(), "tcp": _client_tcp_counters()}
             with self.board_lock:
                 state = rf_debug.stall_state(self.board_command)
+                state["client"] = client
                 state["offload"] = _board_run_safe(
                     self.board_command, rf_debug.offload_state_command(stall["side"])
                 )
@@ -365,6 +395,8 @@ class Stress:
                 if stall is not None:
                     stall["done_s"] = round(elapsed, 3)
                     stall["error"] = outcome.get("error")
+                    # with state.client.tcp: did this host retransmit meanwhile?
+                    stall["client_tcp_after"] = _client_tcp_counters()
                 slow = self.report["slow_captures"]
                 if elapsed >= SLOW_CAPTURE_S and len(slow) < MAX_SLOW_CAPTURES:
                     entry = {
