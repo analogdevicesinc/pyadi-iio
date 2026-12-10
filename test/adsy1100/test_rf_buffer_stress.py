@@ -619,6 +619,11 @@ def stress(request, rf_uri, board_command):
         instance.report["stall_trace_setup"] = _board_run_safe(
             board_command, rf_debug.STALL_TRACE_SETUP_COMMAND
         )
+        # JESD link interrupts during the run: on the RESET_FROM_LINK build
+        # each RX one pulses the link reset and with it the side's data path
+        instance.report["jesd_irqs_at_start"] = rf_debug.parse_irq_counts(
+            _board_run_safe(board_command, rf_debug.JESD_IRQ_COMMAND)
+        )
     delivering, errors = rf_debug.capture_status(bench)
     sides = sorted({name[0] for name in delivering})
     instance.report.update(
@@ -647,6 +652,9 @@ def stress(request, rf_uri, board_command):
         if board_command is not None:
             instance.report["stall_trace_teardown"] = _board_run_safe(
                 board_command, rf_debug.STALL_TRACE_TEARDOWN_COMMAND
+            )
+            instance.report["jesd_irqs_at_end"] = rf_debug.parse_irq_counts(
+                _board_run_safe(board_command, rf_debug.JESD_IRQ_COMMAND)
             )
     instance.report["failed_sides"] = sorted(instance.failed_sides)
     instance.save()

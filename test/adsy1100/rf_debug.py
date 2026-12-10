@@ -542,6 +542,109 @@ def stall_state(board_command):
     return _run_commands(board_command, STALL_COMMANDS)
 
 
+# Link toggles (test_link_toggle.py). Fix candidate (a) (RESET_FROM_LINK)
+# resets each device clock reset generator, and with it the packer, unpacker
+# and data offloads, whenever its JESD link core is disabled. Two ways to
+# disable a link from user space:
+#
+# * the AD9084 driver's jesd204_fsm_ctrl attribute: 0 rolls the JESD204 state
+#   machine back (every link disabled), 1 runs the whole bring-up again (the
+#   state machine's own retry path). The start can take tens of seconds, longer
+#   than the 30 s labgrid shell timeout, so it runs detached and is polled.
+# * the link core's LINK_DISABLE register (0xc0) through regmap debugfs: set
+#   and cleared back to back, as axi_jesd204_rx_irq() does on every frame
+#   alignment or lane state error interrupt. Needs a debug kernel with regmap
+#   debugfs writes compiled in (registers file mode 600).
+FSM_CTRL_GLOB = "/sys/bus/iio/devices/iio:device*/jesd204_fsm_ctrl"
+_FSM_FILE = 'f=$(ls {} 2>/dev/null | head -n 1); '.format(FSM_CTRL_GLOB)
+FSM_START_RC = "/tmp/link_toggle_fsm_start.rc"
+FSM_STOP_COMMAND = _FSM_FILE + (
+    'if [ -z "$f" ]; then echo "no jesd204_fsm_ctrl"; '
+    'elif echo 0 > "$f"; then echo "fsm stopped: $f"; '
+    'else echo "fsm stop failed"; fi'
+)
+# the subshell keeps the job out of the interactive shell's job table
+FSM_START_COMMAND = _FSM_FILE + (
+    'rm -f {rc}; if [ -z "$f" ]; then echo "no jesd204_fsm_ctrl"; else '
+    '( setsid sh -c "echo 1 > $f; echo rc=\\$? > {rc}" '
+    "> /dev/null 2>&1 < /dev/null & ); echo \"fsm start launched: $f\"; fi"
+).format(rc=FSM_START_RC)
+FSM_START_POLL_COMMAND = "cat {} 2>/dev/null || echo running".format(FSM_START_RC)
+FSM_STATE_COMMAND = (
+    'for a in jesd204_fsm_state jesd204_fsm_error jesd204_fsm_ctrl; do '
+    'for f in /sys/bus/iio/devices/iio:device*/$a; do [ -e "$f" ] && '
+    'echo "$a=$(cat "$f" 2>&1)"; done; done'
+)
+
+REGMAP_DIR = "/sys/kernel/debug/regmap"
+# JESD link cores per side, by device name suffix (the regmap debugfs
+# directory is the platform device name, e.g. 880a0000.axi-jesd204-rx).
+LINK_CORES = {
+    ("rx", "A"): "axi-jesd204-rx",
+    ("rx", "B"): "axi-jesd204-rx-b",
+    ("tx", "A"): "axi-jesd204-tx",
+    ("tx", "B"): "axi-jesd204-tx-b",
+}
+LINK_DISABLE_REG = 0xC0
+REGMAP_MODES_COMMAND = (
+    "for r in {}/*.axi-jesd204-*/registers; do "
+    '[ -e "$r" ] && stat -c "%a %n" "$r"; done'
+).format(REGMAP_DIR)
+
+
+def regmap_writable(output):
+    """Link core names whose regmap debugfs ``registers`` file is writable."""
+    names = []
+    for line in (output or "").splitlines():
+        mode, _, path = line.strip().partition(" ")
+        if mode == "600" and path.endswith("/registers"):
+            names.append(path.rstrip("/").split("/")[-2].split(".", 1)[-1])
+    return sorted(names)
+
+
+def link_disable_pulse_command(core):
+    """Set and clear LINK_DISABLE of one link core, back to back."""
+    return (
+        'r=$(ls {d}/*.{core}/registers 2>/dev/null | head -n 1); '
+        'if [ -z "$r" ]; then echo "no regmap for {core}"; '
+        'elif echo "{reg:x} 1" > "$r" && echo "{reg:x} 0" > "$r"; '
+        'then echo "{core}: link disable pulsed"; '
+        'else echo "{core}: link disable write failed"; fi'
+    ).format(d=REGMAP_DIR, core=core, reg=LINK_DISABLE_REG)
+
+
+JESD_IRQ_COMMAND = "grep -E 'axi-jesd204' /proc/interrupts"
+
+
+def parse_irq_counts(text):
+    """``{device name: interrupt count over all CPUs}`` from /proc/interrupts lines."""
+    counts = {}
+    for line in (text or "").splitlines():
+        fields = line.split()
+        if len(fields) < 3 or not fields[0].endswith(":"):
+            continue
+        total = 0
+        for field in fields[1:]:
+            if not field.isdigit():
+                break
+            total += int(field)
+        counts[fields[-1]] = total
+    return counts
+
+
+UPTIME_COMMAND = "cut -d' ' -f1 /proc/uptime"
+
+
+def kernel_lines_since_command(uptime_s):
+    """Kernel messages from ``uptime_s`` on that matter for a link toggle."""
+    return (
+        "dmesg | awk -v t={t} '{{s=$0; sub(/^[^[]*\\[ */, \"\", s); "
+        "split(s, a, \"]\"); if (a[1] + 0 >= t) print}}' "
+        "| grep -iE 'jesd|adf4030|ad9088|offload|dmac|sysref' "
+        "| grep -v transition | cut -c1-160 | tail -n 60"
+    ).format(t=uptime_s)
+
+
 BOARD_IP_COMMAND = (
     "ip -4 -o addr show eth0 2>/dev/null | awk '{print $4}' | cut -d/ -f1"
 )

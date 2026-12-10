@@ -89,6 +89,13 @@ def pytest_addoption(parser):
         help="Boot the board this many times in test_boot_repeat.py and record "
         "which RX sides deliver samples after each boot (0: skip)",
     )
+    _add_safe(
+        "--link-toggles",
+        type=int,
+        default=0,
+        help="Disable and re-enable the JESD links this many times in "
+        "test_link_toggle.py and check the data path after each (0: skip)",
+    )
 
 
 def pytest_configure(config):
