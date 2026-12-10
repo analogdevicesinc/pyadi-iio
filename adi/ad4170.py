@@ -45,7 +45,14 @@ class ad4170(rx_chan_comp):
     """AD4170 ADC."""
 
     channel = []  # type: ignore
-    compatible_parts = ["ad4170", "ad4190", "ad4171-8"]
+    compatible_parts = [
+        "ad4170",
+        "ad4190",
+        "ad4195",
+        "ad4195-8",
+        "ad4171-8",
+        "ad4190-8",
+    ]
     _device_name = ""
     _complex_data = False
     _channel_def = ad4170_channel
