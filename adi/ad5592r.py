@@ -8,21 +8,21 @@ from adi.rx_tx import rx
 
 
 class ad5592r(rx, context_manager):
-    """AD5592R and AD5593R SPI / I2C interface, 8-channel, 12-bit Confiburable ADC/DAC, digital GPIO
+    """AD5592R and AD5593R SPI / I2C interface, 8-channel, 12-bit Confiburable ADC/DAC, digital GPIO.
 
     Analog I/O pins are configured in the device tree and can be ADC, DAC, or both. Channel attributes are as follows, where X corresponds to device channel number:
-        voltageX_adc.raw:              Raw 12-bit ADC code. read only for ADC channels\n
-        voltageX_adc.scale:            ADC scale, millivolts per lsb\n
-        voltageX_adc.scale_available:  Available scales, corresponding to Vref*1, Vref*2\n
-        voltageX():                    Returns ADC reading in millivolts (read only)\n
-        voltageX_dac.raw:              Raw 12-bit DAC code. read/write for DAC channels\n
-        voltageX_dac.scale:            ADC scale, millivolts per lsb\n
-        voltageX_dac.scale_available:  Available scales (corresponding to 1X/2X gain)\n
-        voltageX(1234.5):              Sets/Returns ADC reading in millivolts\n
-        temp.raw:                      Temperature raw value\n
-        temp.scale:                    Temperature scale value\n
-        temp.offset                    Temperature offset value\n
-        temp():                        Returns temperature in degrees Celsius\n
+        voltageX_adc.raw:              Raw 12-bit ADC code. read only for ADC channels
+        voltageX_adc.scale:            ADC scale, millivolts per lsb
+        voltageX_adc.scale_available:  Available scales, corresponding to Vref*1, Vref*2
+        voltageX():                    Returns ADC reading in millivolts (read only)
+        voltageX_dac.raw:              Raw 12-bit DAC code. read/write for DAC channels
+        voltageX_dac.scale:            ADC scale, millivolts per lsb
+        voltageX_dac.scale_available:  Available scales (corresponding to 1X/2X gain)
+        voltageX(1234.5):              Sets/Returns ADC reading in millivolts
+        temp.raw:                      Temperature raw value
+        temp.scale:                    Temperature scale value
+        temp.offset                    Temperature offset value
+        temp():                        Returns temperature in degrees Celsius
     """
 
     _device_name = ""
@@ -90,7 +90,7 @@ ad5592r(uri="{self.uri}, device_name={self._device_name})"
             rx.__init__(self)
 
     class _channel_adc(attribute):
-        """AD5592R Input Voltage Channels"""
+        """AD5592R Input Voltage Channels."""
 
         # AD559XR ADC channel
         def __init__(self, ctrl, channel_name, output):
@@ -124,18 +124,20 @@ ad5592r(uri="{self.uri}, device_name={self._device_name})"
 
         @property
         def scale_available(self):
-            """Available scales"""
+            """Available scales."""
             return self._get_iio_attr(self.name, "scale_available", self._output)
 
         def __call__(self, mV=None):
-            """Convenience function, set / get voltages in SI units (millivolts)"""
+            """Convenience function, set / get voltages in SI units (millivolts)."""
             if mV is not None:
                 self.raw = int(float(mV) / float(self.scale))
             return self.raw * self.scale
 
     class _channel_dac(_channel_adc):
-        """AD5592R Output Voltage Channels
-        (Add setter to raw property)"""
+        """AD5592R Output Voltage Channels.
+
+        (Add setter to raw property).
+        """
 
         # AD559XR DAC channel
         def __init__(self, ctrl, channel_name, output):
@@ -151,7 +153,7 @@ ad5592r(uri="{self.uri}, device_name={self._device_name})"
             self._set_iio_attr(self.name, "raw", self._output, value)
 
     class _channel_temp(attribute):
-        """AD5592R Temperature Channel"""
+        """AD5592R Temperature Channel."""
 
         # AD559XR voltage channel
         def __init__(self, ctrl, channel_name, output):
@@ -175,5 +177,5 @@ ad5592r(uri="{self.uri}, device_name={self._device_name})"
             return self._get_iio_attr(self.name, "offset", self._output)
 
         def __call__(self, mV=None):
-            """Convenience function, get temperature in SI units (Degrees C)"""
+            """Convenience function, get temperature in SI units (Degrees C)."""
             return ((self.raw + self.offset) * self.scale) / 1000

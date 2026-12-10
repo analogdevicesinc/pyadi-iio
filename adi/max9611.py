@@ -7,7 +7,7 @@ from adi.device_base import rx_chan_comp
 
 
 class max9611_channel_voltage_sense(attribute):
-    """MAX9611 Voltage Sense Channel"""
+    """MAX9611 Voltage Sense Channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize a MAX9611 voltage-sense channel."""
@@ -21,7 +21,7 @@ class max9611_channel_voltage_sense(attribute):
 
 
 class max9611_channel_voltage_input(attribute):
-    """MAX9611 Voltage Input Channel"""
+    """MAX9611 Voltage Input Channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize a MAX9611 voltage-input channel."""
@@ -45,7 +45,7 @@ class max9611_channel_voltage_input(attribute):
 
 
 class max9611_channel_power(attribute):
-    """MAX9611 Power Channel"""
+    """MAX9611 Power Channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize a MAX9611 power channel."""
@@ -64,7 +64,7 @@ class max9611_channel_power(attribute):
 
 
 class max9611_channel_current(attribute):
-    """MAX9611 Current Channel"""
+    """MAX9611 Current Channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize a MAX9611 current channel."""
@@ -83,7 +83,7 @@ class max9611_channel_current(attribute):
 
 
 class max9611_channel_temp(attribute):
-    """MAX9611 Temperature Channel"""
+    """MAX9611 Temperature Channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize a MAX9611 temperature channel."""
@@ -102,7 +102,7 @@ class max9611_channel_temp(attribute):
 
 
 class max9611(rx_chan_comp):
-    """AD611 Current-sense Amplifier with ADC"""
+    """AD611 Current-sense Amplifier with ADC."""
 
     _complex_data = False
     _device_name = ""

@@ -10,7 +10,7 @@ from adi.sync_start import sync_start
 
 
 class ad9083(sync_start, rx, context_manager):
-    """AD9083 High-Speed Multi-channel ADC"""
+    """AD9083 High-Speed Multi-channel ADC."""
 
     _complex_data = False
     _rx_channel_names: List[str] = []
@@ -38,14 +38,14 @@ class ad9083(sync_start, rx, context_manager):
 
     @property
     def rx_sample_rate(self):
-        """rx_sampling_frequency: Sample rate after decimation"""
+        """rx_sampling_frequency: Sample rate after decimation."""
         return self._get_iio_attr(
             "voltage0_i", "sampling_frequency", False, self._rxadc
         )
 
     @property
     def nco0_frequency(self):
-        """nco0_frequency: Get/Set NCO0 frequency"""
+        """nco0_frequency: Get/Set NCO0 frequency."""
         return self._get_iio_attr("altvoltage0", "frequency", True, self._rxadc)
 
     @nco0_frequency.setter
@@ -56,7 +56,7 @@ class ad9083(sync_start, rx, context_manager):
 
     @property
     def nco1_frequency(self):
-        """nco0_frequency: Get/Set NCO1 frequency"""
+        """nco0_frequency: Get/Set NCO1 frequency."""
         return self._get_iio_attr("altvoltage1", "frequency", True, self._rxadc)
 
     @nco1_frequency.setter
@@ -67,7 +67,7 @@ class ad9083(sync_start, rx, context_manager):
 
     @property
     def nco2_frequency(self):
-        """nco0_frequency: Get/Set NCO2 frequency"""
+        """nco0_frequency: Get/Set NCO2 frequency."""
         return self._get_iio_attr("altvoltage2", "frequency", True, self._rxadc)
 
     @nco2_frequency.setter
@@ -77,10 +77,10 @@ class ad9083(sync_start, rx, context_manager):
         )
 
     def reg_read(self, reg):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", reg, self._rxadc)
         return self._get_iio_debug_attr_str("direct_reg_access", self._rxadc)
 
     def reg_write(self, reg, value):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", f"{reg} {value}", self._rxadc)

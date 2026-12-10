@@ -8,7 +8,7 @@ from adi.device_base import rx_def
 
 
 class adis16460(rx_def):
-    """ ADIS16460 Compact, Precision, Six Degrees of Freedom Inertial Sensor """
+    """ADIS16460 Compact, Precision, Six Degrees of Freedom Inertial Sensor."""
 
     _complex_data = False
     _rx_channel_names = [
@@ -34,7 +34,7 @@ class adis16460(rx_def):
 
     @property
     def sample_rate(self):
-        """sample_rate: Sample rate in samples per second"""
+        """sample_rate: Sample rate in samples per second."""
         return self._get_iio_dev_attr("sampling_frequency")
 
     @sample_rate.setter
@@ -43,7 +43,7 @@ class adis16460(rx_def):
 
     @property
     def current_timestamp_clock(self):
-        """current_timestamp_clock: Source clock for timestamps"""
+        """current_timestamp_clock: Source clock for timestamps."""
         return self._get_iio_dev_attr("current_timestamp_clock")
 
     @current_timestamp_clock.setter

@@ -6,7 +6,7 @@ from adi.device_base import rx_def
 
 
 class ad6676(rx_def):
-    """ AD6676 Wideband IF Receiver Subsystem """
+    """AD6676 Wideband IF Receiver Subsystem."""
 
     _complex_data = True
     _rx_channel_names = ["voltage0", "voltage1"]
@@ -20,12 +20,15 @@ class ad6676(rx_def):
 
     @property
     def adc_frequency(self):
-        """adc_frequency: The clock frequency of the ADC. Maximizing the clock frequency is helpful
+        """adc_frequency: The clock frequency of the ADC.
+
+        Maximizing the clock frequency is helpful
         when the IF or bandwidth are high. A lower clock frequency reduces power consumption and is
         appropriate for low IFs and narrow bandwidths.
 
         Range using external synthesizer [2.0,3.2] GHz in Hz
-        Range using internal synthesizer [2.925,3.2] GHz in Hz"""
+        Range using internal synthesizer [2.925,3.2] GHz in Hz
+        """
         return self._get_iio_attr_str("voltage0", "adc_frequency", False)
 
     @adc_frequency.setter
@@ -34,11 +37,14 @@ class ad6676(rx_def):
 
     @property
     def bandwidth(self):
-        """bandwidth: The bandwidth of the ADC. Since the AD6676 uses delta-sigma technology,
+        """bandwidth: The bandwidth of the ADC.
+
+        Since the AD6676 uses delta-sigma technology,
         the available bandwidth is a relatively small fraction of the ADC clock rate and
         the AD6676 achieves the lowest noise and distortion when the bandwidth is small.
 
-        The allowed range is between [0.005,0.05]*FADC in Hz"""
+        The allowed range is between [0.005,0.05]*FADC in Hz
+        """
         return self._get_iio_attr_str("voltage0", "bandwidth", False)
 
     @bandwidth.setter
@@ -48,9 +54,11 @@ class ad6676(rx_def):
     @property
     def bw_margin_high(self):
         """bw_margin_high: High/upper bandwidth margins for the noise-shaping profile of the ADC.
+
         Typical values are 5 MHz, but the user may want to increase these margins in wideband operation
         in order to optimize the noise profile of the ADC.
-        Typical range [0,30] MHz in MHz"""
+        Typical range [0,30] MHz in MHz.
+        """
         return self._get_iio_attr_str("voltage0", "bw_margin_high", False)
 
     @bw_margin_high.setter
@@ -62,7 +70,8 @@ class ad6676(rx_def):
         """bw_margin_if: Displacement of the resonance frequency (F1Shift) of the first resonator within
         the ADC from band-center. Typically 0 is appropriate, but in the widest bandwidth modes
         positive shifts can be used to reduce the noise density near the upper edge of the passband.
-        Typical range [-30,30] MHz in MHz"""
+        Typical range [-30,30] MHz in MHz.
+        """
         return self._get_iio_attr_str("voltage0", "bw_margin_if", False)
 
     @bw_margin_if.setter
@@ -72,9 +81,11 @@ class ad6676(rx_def):
     @property
     def bw_margin_low(self):
         """bw_margin_low: Lower bandwidth margins for the noise-shaping profile of the ADC.
+
         Typical values are 5 MHz, but the user may want to increase these margins in wideband operation
         in order to optimize the noise profile of the ADC.
-        Typical range [0,30] MHz in MHz"""
+        Typical range [0,30] MHz in MHz.
+        """
         return self._get_iio_attr_str("voltage0", "bw_margin_low", False)
 
     @bw_margin_low.setter
@@ -84,11 +95,13 @@ class ad6676(rx_def):
     @property
     def hardwaregain(self):
         """hardwaregain: The AD6676 contains a 50-ohm input attenuator programmable in 1-dB steps.
+
         Use this device attribute to set the attenuator's attenuation.
         The dynamic range of the system increases somewhat with moderate attenuation settings of 6-12 dB,
         at the expense of an increased noise figure.
         The range is from 0 to -27.00 dB in 1dB steps.
-        The nomenclature used here is gain instead of attenuation, so all values are expressed negative."""
+        The nomenclature used here is gain instead of attenuation, so all values are expressed negative.
+        """
         return self._get_iio_attr_str("voltage0", "hardwaregain", False)
 
     @hardwaregain.setter
@@ -103,7 +116,8 @@ class ad6676(rx_def):
         figure of the system is lowest at the minimum full-scale setting.
 
         Writing a value of 0.5 to this device attribute lowers the PIN_0dBFS by 6 dB.
-        Likewise writing a value of 0.25 to this device attribute lowers the PIN_0dBFS by 12 dB."""
+        Likewise writing a value of 0.25 to this device attribute lowers the PIN_0dBFS by 12 dB.
+        """
         return self._get_iio_attr_str("voltage0", "scale", False)
 
     @scale.setter
@@ -113,9 +127,11 @@ class ad6676(rx_def):
     @property
     def intermediate_frequency(self):
         """intermediate_frequency: The IF (intermediate frequency) to which the ADC is tuned.
+
         The AD6676 supports IFs from 70 to 450 MHz provided the external inductors are chosen appropriately.
         Since the AD6676-EBZ by default includes a pair of 19-nH inductors soldered to the evaluation board,
-        the IF range allowed is less than the full range supported by the AD6676."""
+        the IF range allowed is less than the full range supported by the AD6676.
+        """
         return self._get_iio_attr_str("voltage0", "intermediate_frequency", False)
 
     @intermediate_frequency.setter
@@ -125,8 +141,10 @@ class ad6676(rx_def):
     @property
     def sampling_frequency(self):
         """sampling_frequency: The complex (I/Q) data rate in SPS.
+
         The AD6676 supports decimation factors (DFs) of 12, 16, 24 and 32.
-        The complex (I/Q) data rate at the JESD204B outputs is FADC / DF."""
+        The complex (I/Q) data rate at the JESD204B outputs is FADC / DF.
+        """
         return self._get_iio_attr_str("voltage0", "sampling_frequency", False)
 
     @sampling_frequency.setter
@@ -145,7 +163,8 @@ class ad6676(rx_def):
         with 50% probability. Using a high value of n decreases the noise degradation at the
         expense of less effective randomization and FADC/(32*n) shuffle humps that are closer
         to the main carrier. Fast shuffling can be disabled by selecting the **disable** option.
-        Available values: disable fadc fadc/2 fadc/3 fadc/4"""
+        Available values: disable fadc fadc/2 fadc/3 fadc/4.
+        """
         return self._get_iio_attr_str("voltage0", "shuffler_control", False)
 
     @shuffler_control.setter
@@ -159,7 +178,8 @@ class ad6676(rx_def):
         dynamic shuffle control via the Shuffle Threshold attribute.
         Shuffling is disabled if the raw ADC output is below the specified threshold for ~5000 clock cycles.
         A threshold of zero implies that shuffling is always enabled.
-        The supported range is from 0..8"""
+        The supported range is from 0..8.
+        """
         return self._get_iio_attr_str("voltage0", "shuffler_thresh", False)
 
     @shuffler_thresh.setter
@@ -168,8 +188,11 @@ class ad6676(rx_def):
 
     @property
     def test_mode(self):
-        """test_mode: Select Test Mode. Options are:
-        off midscale_short pos_fullscale neg_fullscale checkerboard pn_long pn_short one_zero_toggle user ramp"""
+        """test_mode: Select Test Mode.
+
+        Options are:
+        off midscale_short pos_fullscale neg_fullscale checkerboard pn_long pn_short one_zero_toggle user ramp.
+        """
         return self._get_iio_attr("voltage0", "test_mode", False)
 
     @test_mode.setter

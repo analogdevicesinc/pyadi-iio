@@ -9,7 +9,7 @@ from adi.context_manager import context_manager
 
 
 class hrtimer_trig(context_manager, attribute):
-    """High-Resolution Timer Trigger
+    """High-Resolution Timer Trigger.
 
     This class provides an interface for controlling an IIO hrtimer trigger.
     The trigger must be created first:
@@ -22,7 +22,7 @@ class hrtimer_trig(context_manager, attribute):
     """
 
     def __init__(self, uri="", trig_name="trigger0"):
-        """Initialize the hrtimer trigger
+        """Initialize the hrtimer trigger.
 
         Args:
             uri: URI string for connecting to the hardware
@@ -42,7 +42,7 @@ class hrtimer_trig(context_manager, attribute):
 
     @property
     def sampling_frequency(self):
-        """Get/Set sampling frequency of the trigger"""
+        """Get/Set sampling frequency of the trigger."""
         return self._get_iio_dev_attr("sampling_frequency", self._ctrl)
 
     @sampling_frequency.setter
@@ -51,12 +51,12 @@ class hrtimer_trig(context_manager, attribute):
 
     @property
     def name(self):
-        """Get the name of the trigger"""
+        """Get the name of the trigger."""
         return self._ctrl.name
 
 
 class sysfs_trig(context_manager, attribute):
-    """Sysfs Trigger
+    """Sysfs Trigger.
 
     This class provides an interface for controlling an IIO sysfs trigger.
     The trigger must be created first:
@@ -68,11 +68,11 @@ class sysfs_trig(context_manager, attribute):
     """
 
     def __init__(self, uri="", trig_name="sysfstrig0"):
-        """Initialize the sysfs trigger
+        """Initialize the sysfs trigger.
 
         Args:
             uri: URI string for connecting to the hardware
-            trig_id: Trigger id or name. Default: sysfstrig0
+            trig_name: Trigger name. Default: sysfstrig0
         """
         context_manager.__init__(self, uri)
 
@@ -91,9 +91,9 @@ class sysfs_trig(context_manager, attribute):
 
     @property
     def name(self):
-        """Get the name of the trigger"""
+        """Get the name of the trigger."""
         return self._ctrl.name
 
     def trigger_now(self):
-        """Trigger an immediate event"""
+        """Trigger an immediate event."""
         self._set_iio_dev_attr("trigger_now", 1, self._ctrl)

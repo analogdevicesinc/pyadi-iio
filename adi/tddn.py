@@ -9,14 +9,13 @@ from adi.context_manager import context_manager
 
 
 class tddn(context_manager, attribute):
-
-    """TDDN Controller"""
+    """TDDN Controller."""
 
     channel = []  # type: ignore
     _device_name: str = ""
 
     def __init__(self, uri=""):
-        """TDDN Controller"""
+        """TDDN Controller."""
         context_manager.__init__(self, uri, self._device_name)
         self._ctrl = self._ctx.find_device("iio-axi-tdd-0")
 
@@ -26,7 +25,7 @@ class tddn(context_manager, attribute):
 
     @property
     def frame_length_ms(self) -> float:
-        """frame_length_ms: TDD frame length (ms)"""
+        """frame_length_ms: TDD frame length (ms)."""
         return self._get_iio_dev_attr("frame_length_ms")
 
     @frame_length_ms.setter
@@ -35,7 +34,7 @@ class tddn(context_manager, attribute):
 
     @property
     def frame_length_raw(self) -> float:
-        """frame_length_raw: TDD frame length (clock cycles)"""
+        """frame_length_raw: TDD frame length (clock cycles)."""
         return self._get_iio_dev_attr("frame_length_raw")
 
     @frame_length_raw.setter
@@ -44,7 +43,7 @@ class tddn(context_manager, attribute):
 
     @property
     def startup_delay_ms(self) -> float:
-        """startup_delay_ms: Initial delay before the first frame (ms)"""
+        """startup_delay_ms: Initial delay before the first frame (ms)."""
         return self._get_iio_dev_attr("startup_delay_ms")
 
     @startup_delay_ms.setter
@@ -53,7 +52,7 @@ class tddn(context_manager, attribute):
 
     @property
     def startup_delay_raw(self) -> float:
-        """startup_delay_raw: Initial delay before the first frame (clock cycles)"""
+        """startup_delay_raw: Initial delay before the first frame (clock cycles)."""
         return self._get_iio_dev_attr("startup_delay_raw")
 
     @startup_delay_raw.setter
@@ -62,7 +61,7 @@ class tddn(context_manager, attribute):
 
     @property
     def internal_sync_period_ms(self) -> float:
-        """internal_sync_period_ms: Period of the internal sync generator (ms)"""
+        """internal_sync_period_ms: Period of the internal sync generator (ms)."""
         return self._get_iio_dev_attr("internal_sync_period_ms")
 
     @internal_sync_period_ms.setter
@@ -71,7 +70,7 @@ class tddn(context_manager, attribute):
 
     @property
     def internal_sync_period_raw(self) -> float:
-        """internal_sync_period_raw: Period of the internal sync generator (clock cycles)"""
+        """internal_sync_period_raw: Period of the internal sync generator (clock cycles)."""
         return self._get_iio_dev_attr("internal_sync_period_raw")
 
     @internal_sync_period_raw.setter
@@ -80,7 +79,7 @@ class tddn(context_manager, attribute):
 
     @property
     def burst_count(self) -> int:
-        """burst_count: Amount of frames to produce, where 0 means repeat indefinitely"""
+        """burst_count: Amount of frames to produce, where 0 means repeat indefinitely."""
         return self._get_iio_dev_attr("burst_count")
 
     @burst_count.setter
@@ -89,7 +88,7 @@ class tddn(context_manager, attribute):
 
     @property
     def sync_soft(self) -> bool:
-        """sync_soft: Trigger one software sync pulse"""
+        """sync_soft: Trigger one software sync pulse."""
         return bool(int(self._get_iio_dev_attr("sync_soft")))
 
     @sync_soft.setter
@@ -98,7 +97,7 @@ class tddn(context_manager, attribute):
 
     @property
     def sync_external(self) -> bool:
-        """sync_external: Enable the external sync trigger"""
+        """sync_external: Enable the external sync trigger."""
         return bool(int(self._get_iio_dev_attr("sync_external")))
 
     @sync_external.setter
@@ -107,7 +106,7 @@ class tddn(context_manager, attribute):
 
     @property
     def sync_internal(self) -> bool:
-        """sync_internal: Enable the internal sync trigger"""
+        """sync_internal: Enable the internal sync trigger."""
         return bool(int(self._get_iio_dev_attr("sync_internal")))
 
     @sync_internal.setter
@@ -116,7 +115,7 @@ class tddn(context_manager, attribute):
 
     @property
     def sync_reset(self) -> bool:
-        """sync_reset: Reset the internal counter when receiving a sync event"""
+        """sync_reset: Reset the internal counter when receiving a sync event."""
         return bool(int(self._get_iio_dev_attr("sync_reset")))
 
     @sync_reset.setter
@@ -125,7 +124,7 @@ class tddn(context_manager, attribute):
 
     @property
     def enable(self) -> bool:
-        """enable: Enable or disable the TDD engine"""
+        """enable: Enable or disable the TDD engine."""
         return bool(int(self._get_iio_dev_attr("enable")))
 
     @enable.setter
@@ -134,7 +133,7 @@ class tddn(context_manager, attribute):
 
     @property
     def state(self) -> int:
-        """state: The current state of the internal FSM"""
+        """state: The current state of the internal FSM."""
         return self._get_iio_dev_attr("state")
 
     @state.setter
@@ -142,8 +141,7 @@ class tddn(context_manager, attribute):
         self._set_iio_dev_attr("state", value)
 
     class _channel(attribute):
-
-        """TDDN channel"""
+        """TDDN channel."""
 
         def __init__(self, ctrl, channel_name):
             self.name = channel_name
@@ -151,7 +149,7 @@ class tddn(context_manager, attribute):
 
         @property
         def enable(self) -> bool:
-            """channel_enable: Selected channel output enable"""
+            """channel_enable: Selected channel output enable."""
             return bool(int(self._get_iio_attr(self.name, "enable", True)))
 
         @enable.setter
@@ -160,7 +158,7 @@ class tddn(context_manager, attribute):
 
         @property
         def polarity(self) -> bool:
-            """channel_polarity: Selected channel output polarity"""
+            """channel_polarity: Selected channel output polarity."""
             return bool(int(self._get_iio_attr(self.name, "polarity", True)))
 
         @polarity.setter
@@ -169,7 +167,7 @@ class tddn(context_manager, attribute):
 
         @property
         def on_ms(self) -> float:
-            """channel_on_ms: The offset from the beginning of a new frame when the selected channel is set (ms)"""
+            """channel_on_ms: The offset from the beginning of a new frame when the selected channel is set (ms)."""
             return self._get_iio_attr(self.name, "on_ms", True)
 
         @on_ms.setter
@@ -178,7 +176,7 @@ class tddn(context_manager, attribute):
 
         @property
         def on_raw(self) -> float:
-            """channel_on_raw: The offset from the beginning of a new frame when the selected channel is set (clock cycles)"""
+            """channel_on_raw: The offset from the beginning of a new frame when the selected channel is set (clock cycles)."""
             return self._get_iio_attr(self.name, "on_raw", True)
 
         @on_raw.setter
@@ -187,7 +185,7 @@ class tddn(context_manager, attribute):
 
         @property
         def off_ms(self) -> float:
-            """channel_off_ms: The offset from the beginning of a new frame when the selected channel is reset (ms)"""
+            """channel_off_ms: The offset from the beginning of a new frame when the selected channel is reset (ms)."""
             return self._get_iio_attr(self.name, "off_ms", True)
 
         @off_ms.setter
@@ -196,7 +194,7 @@ class tddn(context_manager, attribute):
 
         @property
         def off_raw(self) -> float:
-            """channel_off_raw: The offset from the beginning of a new frame when the selected channel is reset (clock cycles)"""
+            """channel_off_raw: The offset from the beginning of a new frame when the selected channel is reset (clock cycles)."""
             return self._get_iio_attr(self.name, "off_raw", True)
 
         @off_raw.setter

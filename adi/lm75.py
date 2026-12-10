@@ -7,8 +7,7 @@ from adi.context_manager import context_manager
 
 
 class lm75(context_manager, attribute):
-
-    """ LM75 Temperature Sensor
+    """LM75 Temperature Sensor.
 
     Parameters
     ----------
@@ -45,42 +44,42 @@ class lm75(context_manager, attribute):
 
     @property
     def update_interval(self):
-        """Update Interval"""
+        """Update Interval."""
         return self._get_iio_dev_attr("update_interval")
 
     def to_degrees(self, value):
-        """Convert raw to degrees Celsius"""
+        """Convert raw to degrees Celsius."""
         return value / 1000.0
 
     def to_millidegrees(self, value):
-        """Convert degrees Celsius to millidegrees"""
+        """Convert degrees Celsius to millidegrees."""
         return int(value * 1000.0)
 
     @property
     def input(self):
-        """LM75 temperature input value"""
+        """LM75 temperature input value."""
         return self._get_iio_attr(self._ch_name, "input", False)
 
     @property
     def max(self):
-        """LM75 temperature max value"""
+        """LM75 temperature max value."""
         return self._get_iio_attr(self._ch_name, "max", False)
 
     @max.setter
     def max(self, value):
-        """LM75 temperature max value"""
+        """LM75 temperature max value."""
         return self._set_iio_attr(self._ch_name, "max", False, value)
 
     @property
     def max_hyst(self):
-        """LM75 max_hyst value"""
+        """LM75 max_hyst value."""
         return self._get_iio_attr(self._ch_name, "max_hyst", False)
 
     @max_hyst.setter
     def max_hyst(self, value):
-        """LM75 max_hyst value"""
+        """LM75 max_hyst value."""
         return self._set_iio_attr(self._ch_name, "max_hyst", False, value)
 
     def __call__(self):
-        """Utility function, returns deg. C"""
+        """Utility function, returns deg. C."""
         return self.input / 1000

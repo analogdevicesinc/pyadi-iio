@@ -7,7 +7,7 @@ from adi.device_base import tx_chan_comp
 
 
 class ad353xr_channel(attribute):
-    """AD353xr channel"""
+    """AD353xr channel."""
 
     def __init__(self, ctrl, channel_name):
         self.name = channel_name
@@ -15,7 +15,7 @@ class ad353xr_channel(attribute):
 
     @property
     def input_register(self):
-        """AD353xr channel input register value"""
+        """AD353xr channel input register value."""
         return self._get_iio_attr(self.name, "input_register", True)
 
     @input_register.setter
@@ -24,7 +24,7 @@ class ad353xr_channel(attribute):
 
     @property
     def raw(self):
-        """AD353xr channel raw value"""
+        """AD353xr channel raw value."""
         return self._get_iio_attr(self.name, "raw", True)
 
     @raw.setter
@@ -33,22 +33,22 @@ class ad353xr_channel(attribute):
 
     @property
     def offset(self):
-        """AD353xr channel offset"""
+        """AD353xr channel offset."""
         return self._get_iio_attr(self.name, "offset", True)
 
     @property
     def scale(self):
-        """AD353xr channel scale"""
+        """AD353xr channel scale."""
         return self._get_iio_attr(self.name, "scale", True)
 
     @property
     def operating_mode_avail(self):
-        """AD353xr channel operating mode settings"""
+        """AD353xr channel operating mode settings."""
         return self._get_iio_attr_str(self.name, "operating_mode_available", True)
 
     @property
     def operating_mode(self):
-        """AD353xr channel operating mode"""
+        """AD353xr channel operating mode."""
         return self._get_iio_attr_str(self.name, "operating_mode", True)
 
     @operating_mode.setter
@@ -63,7 +63,7 @@ class ad353xr_channel(attribute):
 
 
 class ad353xr(tx_chan_comp):
-    """ AD353xr DAC """
+    """AD353xr DAC."""
 
     channel = []  # type: ignore
     compatible_parts = ["ad3530r", "ad3531r", "ad3532r"]
@@ -79,12 +79,12 @@ class ad353xr(tx_chan_comp):
 
     @property
     def output_bits(self):
-        """AD353xr channel-wise number of output bits list"""
+        """AD353xr channel-wise number of output bits list."""
         return self._output_bits
 
     @property
     def sampling_frequency(self):
-        """AD353xr sampling frequency config"""
+        """AD353xr sampling frequency config."""
         return self._get_iio_dev_attr_str("sampling_frequency")
 
     @sampling_frequency.setter
@@ -93,12 +93,12 @@ class ad353xr(tx_chan_comp):
 
     @property
     def all_ch_operating_mode_avail(self):
-        """AD353xr all channels operating mode available"""
+        """AD353xr all channels operating mode available."""
         return self._get_iio_dev_attr_str("all_ch_operating_mode_available")
 
     @property
     def all_ch_operating_mode(self):
-        """AD353xr all channels operating mode config"""
+        """AD353xr all channels operating mode config."""
         return self._get_iio_dev_attr_str("all_ch_operating_mode")
 
     @all_ch_operating_mode.setter
@@ -113,7 +113,7 @@ class ad353xr(tx_chan_comp):
 
     @property
     def all_ch_input_registers(self):
-        """AD353xr all input registers config"""
+        """AD353xr all input registers config."""
         return self._get_iio_dev_attr_str("all_ch_input_registers")
 
     @all_ch_input_registers.setter
@@ -122,7 +122,7 @@ class ad353xr(tx_chan_comp):
 
     @property
     def all_ch_raw(self):
-        """AD353xr all dac registers config"""
+        """AD353xr all dac registers config."""
         return self._get_iio_dev_attr_str("all_ch_raw")
 
     @all_ch_raw.setter
@@ -131,12 +131,12 @@ class ad353xr(tx_chan_comp):
 
     @property
     def reference_select_available(self):
-        """AD353xr reference voltage available"""
+        """AD353xr reference voltage available."""
         return self._get_iio_dev_attr_str("reference_select_available")
 
     @property
     def reference_select(self):
-        """AD353xr reference voltage config"""
+        """AD353xr reference voltage config."""
         return self._get_iio_dev_attr_str("reference_select")
 
     @reference_select.setter
@@ -151,12 +151,12 @@ class ad353xr(tx_chan_comp):
 
     @property
     def sw_ldac_trigger_avail(self):
-        """AD353xr sw_ldac_trigger available"""
+        """AD353xr sw_ldac_trigger available."""
         return self._get_iio_dev_attr_str("sw_ldac_trigger_available")
 
     @property
     def sw_ldac_trigger(self):
-        """AD353xr software ldac trigger config"""
+        """AD353xr software ldac trigger config."""
         return self._get_iio_dev_attr_str("sw_ldac_trigger")
 
     @sw_ldac_trigger.setter
@@ -171,12 +171,12 @@ class ad353xr(tx_chan_comp):
 
     @property
     def hw_ldac_trigger_avail(self):
-        """AD353xr hw_ldac_trigger available"""
+        """AD353xr hw_ldac_trigger available."""
         return self._get_iio_dev_attr_str("hw_ldac_trigger_available")
 
     @property
     def hw_ldac_trigger(self):
-        """AD353xr hardware ldac trigger config"""
+        """AD353xr hardware ldac trigger config."""
         return self._get_iio_dev_attr_str("hw_ldac_trigger")
 
     @hw_ldac_trigger.setter
@@ -191,12 +191,12 @@ class ad353xr(tx_chan_comp):
 
     @property
     def range_avail(self):
-        """AD353xr range available"""
+        """AD353xr range available."""
         return self._get_iio_dev_attr_str("range_available")
 
     @property
     def range(self):
-        """AD353xr range config"""
+        """AD353xr range config."""
         return self._get_iio_dev_attr_str("range")
 
     @range.setter
@@ -211,12 +211,12 @@ class ad353xr(tx_chan_comp):
 
     @property
     def mux_out_select_avail(self):
-        """AD353xr mux_out_select available"""
+        """AD353xr mux_out_select available."""
         return self._get_iio_dev_attr_str("mux_out_select_available")
 
     @property
     def mux_out_select(self):
-        """AD353xr mux out select"""
+        """AD353xr mux out select."""
         return self._get_iio_dev_attr_str("mux_out_select")
 
     @mux_out_select.setter

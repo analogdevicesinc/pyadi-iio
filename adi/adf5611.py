@@ -7,9 +7,9 @@ from adi.context_manager import context_manager
 
 
 class adf5611(attribute, context_manager):
-    """ADF5611 Microwave Wideband Synthesizer with Integrated VCO
+    """ADF5611 Microwave Wideband Synthesizer with Integrated VCO.
 
-    parameters:
+    Parameters:
         uri: type=string
             URI of IIO context with ADF5611
     """
@@ -58,12 +58,12 @@ class adf5611(attribute, context_manager):
 
     @property
     def rfout_frequency(self):
-        """Get/Set the rfout frequency in Hz"""
+        """Get/Set the rfout frequency in Hz."""
         return self._get_iio_attr("altvoltage0", "rfout_frequency", True, self._ctrl)
 
     @rfout_frequency.setter
     def rfout_frequency(self, value):
-        """Get/Set the rfout frequency in Hz"""
+        """Get/Set the rfout frequency in Hz."""
         self._set_iio_attr(
             "altvoltage0", "rfout_frequency", True, int(value), self._ctrl
         )
@@ -103,7 +103,7 @@ class adf5611(attribute, context_manager):
         # Check that the value is valid
         if value.lower().strip() not in self._charge_pump_options:
             raise ValueError(
-                f"charge_pump_current of \"{value}\" is invalid. Valid options: {', '.join(self._charge_pump_options)}"
+                f'charge_pump_current of "{value}" is invalid. Valid options: {", ".join(self._charge_pump_options)}'
             )
 
         self._set_iio_dev_attr("charge_pump_current", value, self._ctrl)
@@ -125,7 +125,7 @@ class adf5611(attribute, context_manager):
         # Check that the divider value is valid
         if value.lower().strip() not in self._rfoutdiv_divider_options:
             raise ValueError(
-                f"rfoutdiv_divider of \"{value}\" is invalid. Valid options: {', '.join(self._rfoutdiv_divider_options)}"
+                f'rfoutdiv_divider of "{value}" is invalid. Valid options: {", ".join(self._rfoutdiv_divider_options)}'
             )
 
         self._set_iio_dev_attr("rfoutdiv_divider", value, self._ctrl)
@@ -139,10 +139,10 @@ class adf5611(attribute, context_manager):
         self._set_iio_dev_attr("en_rfoutdiv", value, self._ctrl)
 
     def reg_read(self, reg):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", reg, self._ctrl)
         return self._get_iio_debug_attr_str("direct_reg_access", self._ctrl)
 
     def reg_write(self, reg, value):
-        """Direct Register Access via debugfs"""
+        """Direct Register Access via debugfs."""
         self._set_iio_debug_attr_str("direct_reg_access", f"{reg} {value}", self._ctrl)

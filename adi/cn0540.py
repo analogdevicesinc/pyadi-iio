@@ -11,7 +11,8 @@ from adi.device_base import rx_def
 
 def reset_buffer(func):
     """Wrapper for set calls which require the SPI engine.
-    Without disabling the buffer the DMA would block forever
+
+    Without disabling the buffer the DMA would block forever.
     """
 
     def wrapper(*args, **kwargs):
@@ -66,13 +67,13 @@ class cn0540(rx_def):
 
             e = int(dac_voltage * dac_scale)
 
-            if int(dac_voltage) > 2 ** 16 - 1:
+            if int(dac_voltage) > 2**16 - 1:
                 print(
                     "Warning: DAC voltage at upper limit, "
                     + f"calibration may not converge (Error: {e - (2**16 - 1)} codes).\n"
                     + "Make sure sensor is connected."
                 )
-                dac_voltage = 2 ** 16 - 1
+                dac_voltage = 2**16 - 1
             elif int(dac_voltage) < 0:
                 print(
                     "Warning: DAC voltage at lower limit, "

@@ -10,8 +10,7 @@ from adi.device_base import rx_chan_comp
 
 
 class max14001_channel(attribute):
-
-    """MAX14001 channel"""
+    """MAX14001 channel."""
 
     def __init__(self, ctrl, channel_name):
         """Initialize a MAX14001 channel."""
@@ -35,8 +34,7 @@ class max14001_channel(attribute):
 
 
 class max14001(rx_chan_comp):
-
-    """MAX14001 ADC"""
+    """MAX14001 ADC."""
 
     _complex_data = False
     _device_name = ""

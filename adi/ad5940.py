@@ -12,7 +12,7 @@ from adi.device_base import rx_chan_comp
 
 
 class ad5940(rx_chan_comp):
-    """ ad5940 CDC """
+    """ad5940 CDC."""
 
     _complex_data = False
     channel = []  # type: ignore
@@ -47,7 +47,10 @@ class ad5940(rx_chan_comp):
     def _add_channel_instances(self):
         """Preserve the public BIA-only OrderedDict channel container."""
         self.channel = OrderedDict(
-            (ch.id, self._bia_channel(self, self._ctrl, ch.id),)
+            (
+                ch.id,
+                self._bia_channel(self, self._ctrl, ch.id),
+            )
             for ch in self._ctrl.channels
             if ch.name == "bia"
         )
@@ -55,7 +58,8 @@ class ad5940(rx_chan_comp):
     @property
     def impedance_mode(self):
         """In impedance mode, device measures voltage and current and to
-        compute the impedance. Otherwise, only the voltage is measured."""
+        compute the impedance. Otherwise, only the voltage is measured.
+        """
         return bool(int(self._get_iio_dev_attr("impedance_mode", self._rxadc)))
 
     @impedance_mode.setter
@@ -65,8 +69,10 @@ class ad5940(rx_chan_comp):
     @property
     def magnitude_mode(self):
         """In magnitude mode, device computes and returns the magnitude.
+
         Otherwise, a pair of real and imaginary parts of the complex
-        result is returned by the device."""
+        result is returned by the device.
+        """
         return bool(int(self._get_iio_dev_attr("magnitude_mode", self._rxadc)))
 
     @magnitude_mode.setter

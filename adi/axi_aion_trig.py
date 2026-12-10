@@ -8,7 +8,7 @@ from adi.context_manager import context_manager
 
 
 class axi_aion_trig(context_manager, attribute):
-    """axi_aion_trig IIO Device Interface
+    """axi_aion_trig IIO Device Interface.
 
     This class provides an interface to the 'axi_aion_trig' IIO device, allowing
     control and monitoring of its voltage channels and associated attributes.
@@ -40,16 +40,14 @@ class axi_aion_trig(context_manager, attribute):
     - trig{N}_trigger_select_gpio_enable : bool
         Enable or disable GPIO selection for trigger on channel N.
 
-    Raises
-    ------
-    Exception
-        If the 'axi_aion_trig' device is not found in the IIO context.
+    Raises:
+        Exception: If the 'axi_aion_trig' device is not found in the IIO
+            context.
 
-    Examples
-    --------
-    >>> trig = axi_aion_trig("ip:192.168.1.100")
-    >>> trig.trig0_en = True
-    >>> print(trig.trig0_status)
+    Examples:
+        >>> trig = axi_aion_trig("ip:192.168.1.100")
+        >>> trig.trig0_en = True
+        >>> print(trig.trig0_status)
     """
 
     _device_name = "axi_aion_trig"

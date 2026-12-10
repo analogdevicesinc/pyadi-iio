@@ -6,8 +6,9 @@ import adi
 
 
 class cn0575:
-    """ CN0575 class, exposing onboard temperature sensor, pushbutton,
-    and LED. Also reads the platform CPU's temperature, which under
+    """CN0575 class, exposing onboard temperature sensor, pushbutton, and LED.
+
+    Also reads the platform CPU's temperature, which under
     most operating conditions should be higher than the onboard sensor.
     """
 
@@ -29,5 +30,5 @@ class cn0575:
 
     @led.setter
     def led(self, value):
-        """Set LED state"""
+        """Set LED state."""
         self.gpios.gpio_ext_led = value

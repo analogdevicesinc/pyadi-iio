@@ -7,8 +7,7 @@ from adi.context_manager import context_manager
 
 
 class ada4961(context_manager, attribute):
-
-    """ Low Distortion, 3.2 GHz, RF DGA """
+    """Low Distortion, 3.2 GHz, RF DGA."""
 
     _device_name = ""
 
@@ -23,8 +22,11 @@ class ada4961(context_manager, attribute):
 
     @property
     def hardwaregain(self):
-        """hardwaregain: Set hardware gain. Options are:
-        up to 15 dB"""
+        """hardwaregain: Set hardware gain.
+
+        Options are:
+        up to 15 dB.
+        """
         return self._get_iio_attr("voltage0", "hardwaregain", False, self._ctrl)
 
     @hardwaregain.setter
