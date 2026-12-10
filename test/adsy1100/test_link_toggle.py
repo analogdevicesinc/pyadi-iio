@@ -275,7 +275,12 @@ def _loopback_setup(bench, side):
 def _capture_tone(bench, side, tx, baseband):
     errors = {}
     ports = [p for p in bench.rx_ports if p.name[0] == side]
-    expected = {p.name: bench.expected_offset(tx, p) + baseband for p in ports}
+    # The JESD loopback returns the TX samples before any NCO, so the tone sits
+    # at the DMA baseband frequency. (test_rf_loopback adds the NCO offset,
+    # which is 0 there because it sets the TX and RX NCOs equal first; a state
+    # machine restart puts the profile's NCOs back, and that offset was then
+    # reported as a 1.405 GHz frequency error on a -6 dBFS tone.)
+    expected = {p.name: baseband for p in ports}
     data = bench.capture(ports, errors=errors)
     if errors:
         return {"capture_errors": errors}
