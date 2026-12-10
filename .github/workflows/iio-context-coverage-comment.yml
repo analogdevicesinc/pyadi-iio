@@ -50,7 +50,7 @@ jobs:
           echo "number=$pr" >> "$GITHUB_OUTPUT"
       - name: Post coverage report as PR comment
         if: steps.pr.outputs.number != ''
-        uses: mshick/add-pr-comment@v2
+        uses: mshick/add-pr-comment@v3
         with:
           message-id: iio-context-coverage
           message-path: ${{ runner.temp }}/iio-coverage-report/coverage_pr_comment.md
