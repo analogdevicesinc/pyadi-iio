@@ -395,13 +395,15 @@ def link_drop_state(board_command):
 # an unlocked PLL goes with the drop or with every revB1 boot, and whether it
 # unlocks later. (The ADF4030 sits behind the FPGA, so there is nothing to
 # read before SelectMAP.) The kernel lines are this boot's alignment tries,
-# BSYNC delay and MCS calibration result (dmesg starts empty on every boot).
+# BSYNC delay and MCS calibration result (dmesg starts empty on every boot),
+# plus the lock sampler and relock lines of the debug kernel's ADF4030 patch.
 ADF4030_STATE_COMMANDS = {
     "adf4030_status": LINK_DROP_COMMANDS["adf4030_status"],
     "adf4030_registers": LINK_DROP_COMMANDS["adf4030_registers"],
     "sysref_kernel_lines": (
         "dmesg | grep -E 'try 4|BSYNC path delay|delta_t[01]|init_err_codes|"
-        "mcs_cal_init_run|SYSREF_PHASE = .*TRY0' | cut -c1-160 | tail -n 40"
+        "mcs_cal_init_run|SYSREF_PHASE = .*TRY0|adf4030-dbg' | cut -c1-160 "
+        "| tail -n 80"
     ),
 }
 
