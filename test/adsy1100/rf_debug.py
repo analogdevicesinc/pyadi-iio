@@ -523,6 +523,41 @@ def set_adf4030_mode(strategy, mode):
     strategy.pre_load_commands = commands
 
 
+def reset_broken_strategy(strategy):
+    """Make a latched-broken BootSelMap usable again; True if it was broken.
+
+    The adi_lg_plugins strategies latch their first failure (``never_retry``
+    stores it in ``strategy.broken``) and refuse every later transition. A boot
+    that hangs (revB1: AD9088 startup stuck after SEQ_DP_CONFIG, ZynqMP gone
+    from the network) is a property of that boot, not of the session: clear
+    the latch and the status so the next ``transition("shell")`` starts again
+    from a power cycle.
+    """
+    if getattr(strategy, "broken", None) is None:
+        return False
+    strategy.broken = None
+    status = getattr(strategy, "status", None)
+    if status is not None:
+        strategy.status = type(status)["unknown"]
+    return True
+
+
+def hard_power_off(strategy):
+    """Switch the board off through the strategy's power driver; True if done.
+
+    For cleanup after a failed or latched-broken boot, where ``soft_off`` would
+    first have to reach a shell (from ``unknown`` that means a full boot).
+    """
+    try:
+        strategy.target.activate(strategy.power)
+        strategy.power.off()
+    except Exception as exc:  # cleanup must not mask the original failure
+        print("[rf_debug] power off failed: {}: {}".format(type(exc).__name__, exc))
+        return False
+    print("[rf_debug] board powered off")
+    return True
+
+
 ADF4030_DBG_LOG_COMMAND = (
     "grep -h -E 'adf4030-dbg|BSYNC path delay|init_err_codes|mcs_cal_init_run|"
     "MCS Initcal|SYSREF_PHASE = .*TRY0' {} 2>/dev/null | cut -c1-260 | head -n 150; "

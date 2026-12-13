@@ -222,11 +222,39 @@ def board(request):
     strategy = request.getfixturevalue("strategy")
     _add_dyndbg_pre_load(request.config, strategy)
     _set_adf4030_mode(request.config, strategy, 1)
-    strategy.transition("shell")
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import rf_debug
+
+    try:
+        strategy.transition("shell")
+    except Exception as exc:
+        # One retry from a power cycle: a single hung boot (revB1 AD9088
+        # startup) must not cost the whole session.
+        if not rf_debug.reset_broken_strategy(strategy):
+            rf_debug.hard_power_off(strategy)
+            raise
+        print("[conftest] first boot failed ({}); retrying once".format(exc))
+        try:
+            strategy.transition("shell")
+        except Exception:
+            # setup failed: the teardown below never runs, so switch off here
+            rf_debug.hard_power_off(strategy)
+            raise
 
     yield target
 
-    strategy.transition("soft_off")
+    # A latched-broken strategy (last boot hung) refuses soft_off, and after a
+    # reset soft_off would boot the board first: switch it off directly.
+    if getattr(strategy, "broken", None) is not None:
+        rf_debug.hard_power_off(strategy)
+        return
+    try:
+        strategy.transition("soft_off")
+    except Exception as exc:
+        print("[conftest] soft_off failed ({}); powering off".format(exc))
+        rf_debug.hard_power_off(strategy)
 
 
 @pytest.fixture(scope="session")

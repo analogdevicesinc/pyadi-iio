@@ -117,6 +117,13 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             if index > 1:
                 if mode:
                     rf_debug.set_adf4030_mode(strategy, mode)
+                # an earlier hung boot latched the strategy broken: boot afresh
+                if rf_debug.reset_broken_strategy(strategy):
+                    print(
+                        "[boot {}] strategy was broken; booting from power off".format(
+                            index
+                        )
+                    )
                 started = time.monotonic()
                 strategy.transition("soft_off")
                 strategy.transition("shell")
