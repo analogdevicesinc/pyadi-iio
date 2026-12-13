@@ -83,6 +83,13 @@ def pytest_addoption(parser):
         "boot, through the BootSelMap pre_load_commands (needs the debug kernel)",
     )
     _add_safe(
+        "--adf4030-modes",
+        default="",
+        help="Comma-separated ADF4030 align experiment modes (trace, tdc_first, "
+        "skip_align; debug kernel patch 0004), one per boot of the session, "
+        "cycled; set through the BootSelMap pre_load_commands",
+    )
+    _add_safe(
         "--boot-repeats",
         type=int,
         default=0,
@@ -185,6 +192,21 @@ def _add_dyndbg_pre_load(config, strategy):
     print("[conftest] pre-load command for dynamic debug: {}".format(command))
 
 
+def _set_adf4030_mode(config, strategy, index):
+    """Pre-load command for boot ``index``'s ``--adf4030-modes`` entry."""
+    if not hasattr(strategy, "pre_load_commands"):
+        return
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import rf_debug
+
+    mode = rf_debug.adf4030_mode_for(config.getoption("--adf4030-modes"), index)
+    if mode:
+        rf_debug.set_adf4030_mode(strategy, mode)
+        print("[conftest] boot {}: ADF4030 mode {}".format(index, mode))
+
+
 @pytest.fixture(scope="session")
 def board(request):
     """Boot the DUT once for the whole test session and yield the labgrid target.
@@ -199,6 +221,7 @@ def board(request):
     target = request.getfixturevalue("target")
     strategy = request.getfixturevalue("strategy")
     _add_dyndbg_pre_load(request.config, strategy)
+    _set_adf4030_mode(request.config, strategy, 1)
     strategy.transition("shell")
 
     yield target

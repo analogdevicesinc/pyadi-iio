@@ -28,9 +28,18 @@ REPORT_PATH = os.path.join(HERE, "boot_logs", "boot_repeat.json")
 pytestmark = pytest.mark.stage(20)
 
 
-def _one_boot(index, board_command, fallback_uri, debug_hdl, baseline=False):
+def _one_boot(
+    index, board_command, fallback_uri, debug_hdl, baseline=False, adf4030_mode=None
+):
     entry = {"boot": index}
+    if adf4030_mode:
+        entry["adf4030_mode"] = adf4030_mode
     entry["adf4030_after_boot"] = rf_debug.adf4030_state(board_command)
+    if adf4030_mode:
+        try:
+            entry["adf4030_dbg_log"] = board_command(rf_debug.ADF4030_DBG_LOG_COMMAND)
+        except Exception as exc:  # the boot's other records still count
+            entry["adf4030_dbg_log"] = "{}: {}".format(type(exc).__name__, exc)
     try:
         _boot_checks(entry, board_command, fallback_uri, debug_hdl, baseline)
     finally:
@@ -93,15 +102,21 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
         pytest.skip("boot repeat test needs the labgrid board shell")
     debug_hdl = request.config.getoption("--rf-debug-hdl")
     strategy = request.getfixturevalue("strategy")
+    modes = request.config.getoption("--adf4030-modes")
     report = {"repeats": repeats, "debug_hdl": debug_hdl, "boots": []}
+    if modes:
+        report["adf4030_modes"] = modes
     failed_in_a_row = 0
     have_baseline = False
     for index in range(1, repeats + 1):
         if failed_in_a_row >= MAX_FAILED_BOOTS_IN_A_ROW:
             report["stopped"] = "{} boots in a row failed".format(failed_in_a_row)
             break
+        mode = rf_debug.adf4030_mode_for(modes, index)
         try:
             if index > 1:
+                if mode:
+                    rf_debug.set_adf4030_mode(strategy, mode)
                 started = time.monotonic()
                 strategy.transition("soft_off")
                 strategy.transition("shell")
@@ -109,13 +124,19 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             else:
                 boot_s = None
             entry = _one_boot(
-                index, board_command, rf_uri, debug_hdl, baseline=not have_baseline
+                index,
+                board_command,
+                rf_uri,
+                debug_hdl,
+                baseline=not have_baseline,
+                adf4030_mode=mode,
             )
             have_baseline = have_baseline or "baseline_state" in entry
             entry["boot_s"] = boot_s
         except Exception as exc:  # one bad boot must not lose the others
             entry = {
                 "boot": index,
+                "adf4030_mode": mode,
                 "error": "{}: {}".format(type(exc).__name__, exc),
                 "traceback": traceback.format_exc(limit=-6),
             }
@@ -163,6 +184,11 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             for b in boots
             if (b.get("adf4030_after_boot") or {}).get("mcs_cal_failed")
         ],
+        "adf4030_mode_boots": {
+            m: [b["boot"] for b in boots if b.get("adf4030_mode") == m]
+            for m in rf_debug.ADF4030_MODES
+            if any(b.get("adf4030_mode") == m for b in boots)
+        },
         "knob_steps_that_revived": [
             "{}{}:{}".format(b["boot"], side, knob["revived_by"])
             for b in boots

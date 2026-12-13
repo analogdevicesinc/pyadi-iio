@@ -457,6 +457,79 @@ def dyndbg_command(files):
     )
 
 
+# ADF4030 align experiment of debug kernel patch 0004: per boot, the driver's
+# module parameters (built-in driver: /sys/module/adf4030/parameters) are set
+# by a pre-load command, i.e. before the overlay makes the ADF4030 probe.
+#   trace       time PLL_LD loss / TDC_ERR / FSM end inside every align try
+#   tdc_first   + one plain TDC measurement per channel before the stage-4 align
+#   skip_align  + no stage-4 align (post-setup still aligns channel 1)
+# The same command starts a kernel log reader into ADF4030_DBG_LOG, so the
+# stage-4 lines survive the dmesg ring buffer wrapping on the debug kernel.
+ADF4030_PARAM_DIR = "/sys/module/adf4030/parameters"
+ADF4030_DBG_LOG = "/run/adf4030-dbg.log"
+ADF4030_MODE_TAG = "adf4030-mode:"
+ADF4030_MODES = {
+    "trace": ("Y", "N", "N"),
+    "tdc_first": ("Y", "Y", "N"),
+    "skip_align": ("Y", "N", "Y"),
+}
+_ADF4030_PARAMS = ("dbg_align_trace", "dbg_tdc_first", "dbg_skip_align")
+
+
+def adf4030_mode_command(mode, param_dir=ADF4030_PARAM_DIR, log=ADF4030_DBG_LOG):
+    """Pre-load shell command for one :data:`ADF4030_MODES` entry (exits 0)."""
+    values = ADF4030_MODES[mode]
+    writes = "; ".join(
+        "echo {} > $p/{}".format(value, name)
+        for name, value in zip(_ADF4030_PARAMS, values)
+    )
+    reads = " ".join("$p/{}".format(name) for name in _ADF4030_PARAMS)
+    return (
+        "p={dir}; if [ -w $p/dbg_skip_align ]; then {writes}; "
+        'echo "{tag} {mode} $(cat {reads} | tr "\\n" " ")"; '
+        'else echo "{tag} {mode} not set: no patch 0004 parameters"; fi; '
+        "rm -f {log}; setsid sh -c '(dmesg -w 2>/dev/null || cat /dev/kmsg) "
+        '| grep --line-buffered -E "adf4030|ad9088|SYSREF"\' '
+        "< /dev/null > {log} 2>&1 & true"
+    ).format(
+        dir=param_dir, writes=writes, tag=ADF4030_MODE_TAG, mode=mode, reads=reads,
+        log=log,
+    )
+
+
+def adf4030_mode_for(modes, index):
+    """Mode of boot ``index`` (1-based) from the ``--adf4030-modes`` list, cycled."""
+    modes = [m.strip() for m in (modes or "").split(",") if m.strip()]
+    if not modes:
+        return None
+    unknown = [m for m in modes if m not in ADF4030_MODES]
+    if unknown:
+        raise ValueError(
+            "unknown --adf4030-modes {}; known: {}".format(
+                unknown, sorted(ADF4030_MODES)
+            )
+        )
+    return modes[(index - 1) % len(modes)]
+
+
+def set_adf4030_mode(strategy, mode):
+    """Replace the strategy's ADF4030 mode pre-load command (None: remove it)."""
+    existing = strategy.pre_load_commands or []
+    if isinstance(existing, str):
+        existing = [existing]
+    commands = [c for c in existing if ADF4030_MODE_TAG not in c]
+    if mode:
+        commands.append(adf4030_mode_command(mode))
+    strategy.pre_load_commands = commands
+
+
+ADF4030_DBG_LOG_COMMAND = (
+    "grep -h -E 'adf4030-dbg|BSYNC path delay|init_err_codes|mcs_cal_init_run|"
+    "MCS Initcal|SYSREF_PHASE = .*TRY0' {} 2>/dev/null | cut -c1-260 | head -n 150; "
+    "grep -H . {}/dbg_* 2>/dev/null"
+).format(ADF4030_DBG_LOG, ADF4030_PARAM_DIR)
+
+
 DYNDBG_CHECK_COMMAND = (
     "grep -E 'ad9088_mcs|ad9088_jesd204_fsm|adf4030' /proc/dynamic_debug/control "
     "2>/dev/null | grep -c '=pfl'"
