@@ -464,6 +464,12 @@ def dyndbg_command(files):
 #   trace       time PLL_LD loss / TDC_ERR / FSM end inside every align try
 #   tdc_first   + one plain TDC measurement per channel before the stage-4 align
 #   skip_align  + no stage-4 align (post-setup still aligns channel 1)
+# and of patch 0005 (per-channel skip, 0002 relock switch):
+#   skip_ch9           stage-4 align of ch2 and ch1 only (0002 relock on)
+#   skip_ch9_norelock  same, without the 0002 relock, as the production driver
+#   trace_norelock     all stage-4 aligns, without the 0002 relock
+# Every mode writes every parameter, so one boot's mode does not depend on the
+# defaults; a parameter the kernel lacks is reported as missing.
 # The same command starts a kernel log reader into ADF4030_DBG_LOG, so the
 # stage-4 lines survive the dmesg ring buffer wrapping on the debug kernel.
 # The log is on the ext4 root (not /run, a tmpfs, and not /boot, the FAT boot
@@ -486,12 +492,38 @@ ADF4030_DBG_PATTERN = (
     "BSYNC path delay|init_err_codes|mcs_cal_init_run|MCS Initcal|SYSREF_PHASE"
 )
 ADF4030_MODE_TAG = "adf4030-mode:"
-ADF4030_MODES = {
-    "trace": ("Y", "N", "N"),
-    "tdc_first": ("Y", "Y", "N"),
-    "skip_align": ("Y", "N", "Y"),
+_ADF4030_PARAMS = (
+    "dbg_align_trace",
+    "dbg_tdc_first",
+    "dbg_skip_align",
+    "dbg_skip_align_mask",
+    "dbg_relock",
+)
+_ADF4030_DEFAULTS = {
+    "dbg_align_trace": "Y",
+    "dbg_tdc_first": "N",
+    "dbg_skip_align": "N",
+    "dbg_skip_align_mask": "0",
+    "dbg_relock": "Y",
 }
-_ADF4030_PARAMS = ("dbg_align_trace", "dbg_tdc_first", "dbg_skip_align")
+
+
+def _adf4030_mode(**changes):
+    values = dict(_ADF4030_DEFAULTS, **changes)
+    return tuple(values[name] for name in _ADF4030_PARAMS)
+
+
+# mode -> value per _ADF4030_PARAMS entry
+ADF4030_MODES = {
+    "trace": _adf4030_mode(),
+    "tdc_first": _adf4030_mode(dbg_tdc_first="Y"),
+    "skip_align": _adf4030_mode(dbg_skip_align="Y"),
+    "skip_ch9": _adf4030_mode(dbg_skip_align_mask=str(1 << 9)),
+    "skip_ch9_norelock": _adf4030_mode(
+        dbg_skip_align_mask=str(1 << 9), dbg_relock="N"
+    ),
+    "trace_norelock": _adf4030_mode(dbg_relock="N"),
+}
 
 
 def _prev_log(log):
@@ -508,15 +540,20 @@ def adf4030_mode_command(
     reader's output goes to /dev/null so the ssh command returns at once.
     """
     values = ADF4030_MODES[mode]
+    # a parameter the kernel lacks (no 0005: dbg_skip_align_mask, dbg_relock)
+    # is listed as missing; its value prints as "-"
     writes = "; ".join(
-        "echo {} > $p/{}".format(value, name)
+        'if [ -w $p/{n} ]; then echo {v} > $p/{n}; else m="$m {n}"; fi'.format(
+            n=name, v=value
+        )
         for name, value in zip(_ADF4030_PARAMS, values)
     )
-    reads = " ".join("$p/{}".format(name) for name in _ADF4030_PARAMS)
+    names = " ".join(_ADF4030_PARAMS)
     return (
-        "p={dir}; if [ -w $p/dbg_skip_align ]; then {writes}; "
-        'echo "{tag} {mode} $(cat {reads} | tr "\\n" " ")"; '
-        'else echo "{tag} {mode} not set: no patch 0004 parameters"; fi; '
+        "p={dir}; m=; if [ -d $p ]; then {writes}; "
+        'echo "{tag} {mode} $(for f in {names}; do cat $p/$f 2>/dev/null '
+        '|| echo -; done | tr "\\n" " ")${{m:+missing:$m}}"; '
+        'else echo "{tag} {mode} not set: no adf4030 parameters"; fi; '
         "if [ -f {log} ]; then mv -f {log} {prev}; fi; "
         'echo "{header} session {session} boot {boot} mode {mode} boot_id '
         '$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)" > {log}; sync; '
@@ -525,7 +562,7 @@ def adf4030_mode_command(
         '| while IFS= read -r l; do printf "%s\\n" "$l" >> {log}; sync; done\' '
         "< /dev/null > /dev/null 2>&1 & true"
     ).format(
-        dir=param_dir, writes=writes, tag=ADF4030_MODE_TAG, mode=mode, reads=reads,
+        dir=param_dir, writes=writes, tag=ADF4030_MODE_TAG, mode=mode, names=names,
         log=log, prev=_prev_log(log), header=ADF4030_LOG_HEADER,
         session=session or ADF4030_SESSION, boot=boot if boot else 0,
         pattern=ADF4030_DBG_PATTERN,

@@ -86,7 +86,8 @@ def pytest_addoption(parser):
         "--adf4030-modes",
         default="",
         help="Comma-separated ADF4030 align experiment modes (trace, tdc_first, "
-        "skip_align; debug kernel patch 0004), one per boot of the session, "
+        "skip_align: debug kernel patch 0004; skip_ch9, skip_ch9_norelock, "
+        "trace_norelock: patch 0005), one per boot of the session, "
         "cycled; set through the BootSelMap pre_load_commands",
     )
     _add_safe(

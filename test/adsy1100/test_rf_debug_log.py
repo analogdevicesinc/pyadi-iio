@@ -42,7 +42,7 @@ def _fake_bin(tmp_path):
         path.chmod(path.stat().st_mode | stat.S_IXUSR)
     params = tmp_path / "params"
     params.mkdir()
-    for name in ("dbg_align_trace", "dbg_tdc_first", "dbg_skip_align"):
+    for name in rf_debug._ADF4030_PARAMS:
         (params / name).write_text("N\n")
     env = dict(os.environ, PATH="{}:{}".format(bindir, os.environ["PATH"]))
     env["FAKE_DIR"] = str(tmp_path)
@@ -103,7 +103,8 @@ def test_reader_writes_each_line_before_the_next(tmp_path):
     )
     assert time.monotonic() - started < 2, "ssh command must not wait for the reader"
     assert out.returncode == 0
-    assert "adf4030-mode: trace Y N N" in out.stdout
+    assert "adf4030-mode: trace Y N N 0 Y" in out.stdout
+    assert "missing" not in out.stdout
 
     # the old log was kept, not deleted
     assert _lines(prev) == ["adf4030-dbg-log: session old boot 9 mode trace boot_id x"]
@@ -122,6 +123,36 @@ def test_reader_writes_each_line_before_the_next(tmp_path):
     assert len(lines) == 5
     calls = _lines(tmp_path / "sync.calls")
     assert len(calls) >= 5
+
+
+def _run_mode(mode, env, params, tmp_path):
+    cmd = rf_debug.adf4030_mode_command(
+        mode, boot=1, session="s1", param_dir=params, log=str(tmp_path / "x.log")
+    )
+    out = subprocess.run(
+        ["sh", "-c", cmd], env=env, capture_output=True, text=True, timeout=5
+    )
+    assert out.returncode == 0
+    return out.stdout
+
+
+def test_skip_ch9_modes_write_mask_and_relock(tmp_path):
+    env, params = _fake_bin(tmp_path)
+    out = _run_mode("skip_ch9_norelock", env, params, tmp_path)
+    assert "adf4030-mode: skip_ch9_norelock Y N N 512 N" in out
+    assert (tmp_path / "params" / "dbg_skip_align_mask").read_text() == "512\n"
+    assert (tmp_path / "params" / "dbg_relock").read_text() == "N\n"
+    out = _run_mode("skip_ch9", env, params, tmp_path)
+    assert "adf4030-mode: skip_ch9 Y N N 512 Y" in out
+
+
+def test_mode_on_kernel_without_0005(tmp_path):
+    env, params = _fake_bin(tmp_path)
+    for name in ("dbg_skip_align_mask", "dbg_relock"):
+        (tmp_path / "params" / name).unlink()
+    out = _run_mode("skip_ch9", env, params, tmp_path)
+    assert "adf4030-mode: skip_ch9 Y N N - - missing: dbg_skip_align_mask dbg_relock" in out
+    assert not (tmp_path / "params" / "dbg_skip_align_mask").exists()
 
 
 def test_log_header_round_trip():
