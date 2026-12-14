@@ -36,10 +36,16 @@ def _one_boot(
         entry["adf4030_mode"] = adf4030_mode
     entry["adf4030_after_boot"] = rf_debug.adf4030_state(board_command)
     if adf4030_mode:
-        try:
-            entry["adf4030_dbg_log"] = board_command(rf_debug.ADF4030_DBG_LOG_COMMAND)
-        except Exception as exc:  # the boot's other records still count
-            entry["adf4030_dbg_log"] = "{}: {}".format(type(exc).__name__, exc)
+        # this boot's log, and the one before it: if that boot hung (or was
+        # a retried first attempt), its lines are only on the SD card
+        for key, command in (
+            ("adf4030_dbg_log", rf_debug.ADF4030_DBG_LOG_COMMAND),
+            ("adf4030_dbg_log_prev", rf_debug.ADF4030_DBG_PREV_LOG_COMMAND),
+        ):
+            try:
+                entry[key] = board_command(command)
+            except Exception as exc:  # the boot's other records still count
+                entry[key] = "{}: {}".format(type(exc).__name__, exc)
     try:
         _boot_checks(entry, board_command, fallback_uri, debug_hdl, baseline)
     finally:
@@ -116,7 +122,7 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
         try:
             if index > 1:
                 if mode:
-                    rf_debug.set_adf4030_mode(strategy, mode)
+                    rf_debug.set_adf4030_mode(strategy, mode, index)
                 # an earlier hung boot latched the strategy broken: boot afresh
                 if rf_debug.reset_broken_strategy(strategy):
                     print(
@@ -190,6 +196,10 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             b["boot"]
             for b in boots
             if (b.get("adf4030_after_boot") or {}).get("mcs_cal_failed")
+        ],
+        "adf4030_unread_logs": [
+            {k: u[k] for k in ("boot", "mode", "boot_id", "read_at_boot")}
+            for u in rf_debug.adf4030_unread_logs(boots)
         ],
         "adf4030_mode_boots": {
             m: [b["boot"] for b in boots if b.get("adf4030_mode") == m]

@@ -203,7 +203,7 @@ def _set_adf4030_mode(config, strategy, index):
 
     mode = rf_debug.adf4030_mode_for(config.getoption("--adf4030-modes"), index)
     if mode:
-        rf_debug.set_adf4030_mode(strategy, mode)
+        rf_debug.set_adf4030_mode(strategy, mode, index)
         print("[conftest] boot {}: ADF4030 mode {}".format(index, mode))
 
 

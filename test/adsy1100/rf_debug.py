@@ -15,6 +15,7 @@ address selects the FPGA core). All board access goes through the labgrid
 shell (``board_command``), so every command here is kept short.
 """
 
+import os
 import re
 import time
 
@@ -465,8 +466,25 @@ def dyndbg_command(files):
 #   skip_align  + no stage-4 align (post-setup still aligns channel 1)
 # The same command starts a kernel log reader into ADF4030_DBG_LOG, so the
 # stage-4 lines survive the dmesg ring buffer wrapping on the debug kernel.
+# The log is on the ext4 root (not /run, a tmpfs, and not /boot, the FAT boot
+# partition) and every kept line is followed by a sync, so a boot that hangs
+# (revB1: no ssh after AD9088 startup) leaves its lines on the SD card. The
+# next boot's pre-load command moves it to ADF4030_DBG_PREV_LOG, and the boot
+# loop reads both; the first line of each log names the session, boot, mode
+# and kernel boot_id it belongs to (adf4030_unread_logs()).
 ADF4030_PARAM_DIR = "/sys/module/adf4030/parameters"
-ADF4030_DBG_LOG = "/run/adf4030-dbg.log"
+ADF4030_DBG_LOG = "/root/adf4030-dbg.log"
+ADF4030_DBG_PREV_LOG = "/root/adf4030-dbg.prev.log"
+ADF4030_LOG_HEADER = "adf4030-dbg-log:"
+# one id per pytest session, so a log left by another CI job is not counted
+ADF4030_SESSION = "{:x}-{}".format(int(time.time()), os.getpid())
+# lines worth a sync: the 0002/0004 trace, the align tries, the AD9088
+# startup steps and the JESD FSM, enough to place a hang (tens per boot)
+ADF4030_DBG_PATTERN = (
+    "adf4030-dbg|Auto-aligning|adf4030 .*(fail|error|Error)|"
+    "ADI_APOLLO_STARTUP_SEQ|seq_[a-z_]+: OK|JESD204\\[0:0\\] transition|"
+    "BSYNC path delay|init_err_codes|mcs_cal_init_run|MCS Initcal|SYSREF_PHASE"
+)
 ADF4030_MODE_TAG = "adf4030-mode:"
 ADF4030_MODES = {
     "trace": ("Y", "N", "N"),
@@ -476,8 +494,19 @@ ADF4030_MODES = {
 _ADF4030_PARAMS = ("dbg_align_trace", "dbg_tdc_first", "dbg_skip_align")
 
 
-def adf4030_mode_command(mode, param_dir=ADF4030_PARAM_DIR, log=ADF4030_DBG_LOG):
-    """Pre-load shell command for one :data:`ADF4030_MODES` entry (exits 0)."""
+def _prev_log(log):
+    return log[: -len(".log")] + ".prev.log" if log.endswith(".log") else log + ".prev"
+
+
+def adf4030_mode_command(
+    mode, boot=None, session=None, param_dir=ADF4030_PARAM_DIR, log=ADF4030_DBG_LOG
+):
+    """Pre-load shell command for one :data:`ADF4030_MODES` entry (exits 0).
+
+    Sets the module parameters, keeps the previous boot's log as the
+    ``.prev.log``, writes this boot's header and starts the log reader. The
+    reader's output goes to /dev/null so the ssh command returns at once.
+    """
     values = ADF4030_MODES[mode]
     writes = "; ".join(
         "echo {} > $p/{}".format(value, name)
@@ -488,12 +517,18 @@ def adf4030_mode_command(mode, param_dir=ADF4030_PARAM_DIR, log=ADF4030_DBG_LOG)
         "p={dir}; if [ -w $p/dbg_skip_align ]; then {writes}; "
         'echo "{tag} {mode} $(cat {reads} | tr "\\n" " ")"; '
         'else echo "{tag} {mode} not set: no patch 0004 parameters"; fi; '
-        "rm -f {log}; setsid sh -c '(dmesg -w 2>/dev/null || cat /dev/kmsg) "
-        '| grep --line-buffered -E "adf4030|ad9088|SYSREF"\' '
-        "< /dev/null > {log} 2>&1 & true"
+        "if [ -f {log} ]; then mv -f {log} {prev}; fi; "
+        'echo "{header} session {session} boot {boot} mode {mode} boot_id '
+        '$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)" > {log}; sync; '
+        "setsid sh -c '(dmesg -w 2>/dev/null || cat /dev/kmsg) "
+        '| grep --line-buffered -E "{pattern}" '
+        '| while IFS= read -r l; do printf "%s\\n" "$l" >> {log}; sync; done\' '
+        "< /dev/null > /dev/null 2>&1 & true"
     ).format(
         dir=param_dir, writes=writes, tag=ADF4030_MODE_TAG, mode=mode, reads=reads,
-        log=log,
+        log=log, prev=_prev_log(log), header=ADF4030_LOG_HEADER,
+        session=session or ADF4030_SESSION, boot=boot if boot else 0,
+        pattern=ADF4030_DBG_PATTERN,
     )
 
 
@@ -512,14 +547,14 @@ def adf4030_mode_for(modes, index):
     return modes[(index - 1) % len(modes)]
 
 
-def set_adf4030_mode(strategy, mode):
+def set_adf4030_mode(strategy, mode, boot=None):
     """Replace the strategy's ADF4030 mode pre-load command (None: remove it)."""
     existing = strategy.pre_load_commands or []
     if isinstance(existing, str):
         existing = [existing]
     commands = [c for c in existing if ADF4030_MODE_TAG not in c]
     if mode:
-        commands.append(adf4030_mode_command(mode))
+        commands.append(adf4030_mode_command(mode, boot=boot))
     strategy.pre_load_commands = commands
 
 
@@ -559,10 +594,55 @@ def hard_power_off(strategy):
 
 
 ADF4030_DBG_LOG_COMMAND = (
-    "grep -h -E 'adf4030-dbg|BSYNC path delay|init_err_codes|mcs_cal_init_run|"
-    "MCS Initcal|SYSREF_PHASE = .*TRY0' {} 2>/dev/null | cut -c1-260 | head -n 150; "
-    "grep -H . {}/dbg_* 2>/dev/null"
+    "cut -c1-260 {} 2>/dev/null | head -n 300; grep -H . {}/dbg_* 2>/dev/null"
 ).format(ADF4030_DBG_LOG, ADF4030_PARAM_DIR)
+ADF4030_DBG_PREV_LOG_COMMAND = "cut -c1-260 {} 2>/dev/null | head -n 300".format(
+    ADF4030_DBG_PREV_LOG
+)
+_HEADER_RE = re.compile(
+    re.escape(ADF4030_LOG_HEADER)
+    + r" session (\S+) boot (\d+) mode (\S+) boot_id ?(\S*)"
+)
+
+
+def parse_adf4030_log_header(text):
+    """Session, boot, mode and kernel boot_id from a log's first line, or None."""
+    m = _HEADER_RE.match((text or "").lstrip())
+    if not m:
+        return None
+    return {
+        "session": m.group(1),
+        "boot": int(m.group(2)),
+        "mode": m.group(3),
+        "boot_id": m.group(4),
+    }
+
+
+def adf4030_unread_logs(boots):
+    """Logs of this session's boots that never reached a shell (hung boots).
+
+    Each boot records its own log (``adf4030_dbg_log``) and the one before it
+    (``adf4030_dbg_log_prev``). A previous log whose (session, boot, kernel
+    boot_id) matches no boot's own log belongs to a boot that was never read: a
+    hung loop boot, or the first attempt of a retried boot. Logs of other
+    sessions (older CI jobs) are ignored.
+    """
+    def key(h):  # boot_id alone if the kernel gave none would merge boots
+        return (h["session"], h["boot"], h["boot_id"])
+
+    own = [parse_adf4030_log_header(b.get("adf4030_dbg_log")) for b in boots]
+    own = [h for h in own if h]
+    sessions = {h["session"] for h in own}
+    seen = {key(h) for h in own}
+    unread = []
+    for b in boots:
+        text = b.get("adf4030_dbg_log_prev")
+        h = parse_adf4030_log_header(text)
+        if not h or h["session"] not in sessions or key(h) in seen:
+            continue
+        seen.add(key(h))
+        unread.append(dict(h, read_at_boot=b.get("boot"), log=text))
+    return unread
 
 
 DYNDBG_CHECK_COMMAND = (
