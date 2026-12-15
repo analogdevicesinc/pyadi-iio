@@ -401,12 +401,17 @@ def link_drop_state(board_command):
 ADF4030_STATE_COMMANDS = {
     "adf4030_status": LINK_DROP_COMMANDS["adf4030_status"],
     "adf4030_registers": LINK_DROP_COMMANDS["adf4030_registers"],
+    # MCS Initcal / Apollo API / "Failed to" / ad9088-dbg: whether this boot's
+    # multi-chip sync completed, and the BSYNC delta-t inputs of the 0006 patch
     "sysref_kernel_lines": (
         "dmesg | grep -E 'try 4|BSYNC path delay|delta_t[01]|init_err_codes|"
-        "mcs_cal_init_run|SYSREF_PHASE = .*TRY0|adf4030-dbg' | cut -c1-160 "
-        "| tail -n 80"
+        "mcs_cal_init_run|MCS Initcal|Apollo API call|Failed to|"
+        "SYSREF_PHASE = .*TRY0|adf4030-dbg|ad9088-dbg' | cut -c1-200 "
+        "| tail -n 120"
     ),
 }
+
+SYSREF_PHASE_RE = re.compile(r"SYSREF_PHASE = (-?\d+) \(TRY0\)")
 
 
 def parse_adf4030_status(text):
@@ -432,9 +437,53 @@ def adf4030_state(board_command):
     tdc = fields.get("TDC Error")
     state["pll_locked"] = None if pll is None else pll == "Locked"
     state["tdc_error"] = None if tdc is None else tdc != "OK"
-    state["align_try4_count"] = state["sysref_kernel_lines"].count("(try 4)")
-    state["mcs_cal_failed"] = "mcs_cal_init_run failed" in state["sysref_kernel_lines"]
+    lines = state["sysref_kernel_lines"]
+    state["align_try4_count"] = lines.count("(try 4)")
+    state["mcs_cal_failed"] = (
+        "mcs_cal_init_run failed" in lines or "MCS Initcal Status: Failed" in lines
+    )
     return state
+
+
+def sync_state(entry):
+    """Did this boot's multi-chip (SYSREF) sync complete?
+
+    Links in DATA do not show it: run 49373791731 boot 8 kept all four links
+    in DATA and both RX sides delivering, yet its MCS never finished. Judged
+    from the after-checks ADF4030 read (the after-boot read can come before
+    MCS has run), falling back to the after-boot one, and the link status.
+    Unsynced when any of these holds: MCS init cal failed, no
+    ``SYSREF_PHASE (TRY0)`` line (printed at the end of post-setup stage 4),
+    ADF4030 TDC error, a JESD link reporting a SYSREF alignment error.
+    ``None`` reasons are not judged (status not read).
+    """
+    state = entry.get("adf4030_after_checks") or entry.get("adf4030_after_boot") or {}
+    lines = state.get("sysref_kernel_lines") or ""
+    phases = [int(p) for p in SYSREF_PHASE_RE.findall(lines)]
+    reasons = []
+    if state.get("mcs_cal_failed"):
+        reasons.append("MCS init cal failed")
+    if not phases:
+        reasons.append("no SYSREF_PHASE line")
+    if state.get("tdc_error"):
+        reasons.append("ADF4030 TDC error")
+    align_errors = sorted(
+        name
+        for name, link in (entry.get("links") or {}).items()
+        if link.get("sysref_align_error")
+    )
+    if align_errors:
+        reasons.append("SYSREF alignment error: {}".format(",".join(align_errors)))
+    tdc_lines = re.findall(r"adf4030-dbg: tdc ch\d+->\d+ try (\d+):", lines)
+    return {
+        "synced": not reasons,
+        "reasons": reasons,
+        "sysref_phase": phases[-1] if phases else None,
+        # 0006 debug kernel: TDC measurements that were retried, and those
+        # whose error survived every retry
+        "tdc_retries": sum(int(t) > 0 for t in tdc_lines),
+        "tdc_error_kept": lines.count("TDC error after"),
+    }
 
 
 # Dynamic debug for the SYSREF (BSYNC) measurement and alignment code,
@@ -893,6 +942,10 @@ def parse_link_status(text):
             links[current]["enabled"] = line == "Link is enabled"
         elif line.startswith("Link status:"):
             links[current]["status"] = line.split(":", 1)[1].strip()
+        elif line.startswith("SYSREF alignment error:"):
+            links[current]["sysref_align_error"] = (
+                line.split(":", 1)[1].strip() == "Yes"
+            )
     return links
 
 

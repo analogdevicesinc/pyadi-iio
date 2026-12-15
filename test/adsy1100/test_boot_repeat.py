@@ -51,6 +51,15 @@ def _one_boot(
     finally:
         # again after the checks (a minute or more later): did the PLL unlock?
         entry["adf4030_after_checks"] = rf_debug.adf4030_state(board_command)
+    entry["sync"] = rf_debug.sync_state(entry)
+    if not entry["sync"]["synced"]:
+        # the boot's whole SYSREF / MCS story, for the boots that need it
+        try:
+            entry["sync_kernel_log"] = board_command(
+                rf_debug.LINK_DROP_COMMANDS["sysref_kernel_log"]
+            )
+        except Exception as exc:  # the boot's other records still count
+            entry["sync_kernel_log"] = "{}: {}".format(type(exc).__name__, exc)
     return entry
 
 
@@ -161,11 +170,13 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             for name, state in rf_debug.rx_links(entry.get("links", {})).items()
             if not rf_debug.link_up(state)
         )
+        sync = entry.get("sync") or {}
         print(
-            "[boot {}/{}] RX links not in DATA: {}; {}".format(
+            "[boot {}/{}] RX links not in DATA: {}; sync: {}; {}".format(
                 index,
                 repeats,
                 ",".join(rx_down) or "none",
+                "ok" if sync.get("synced") else ", ".join(sync.get("reasons") or ["-"]),
                 entry.get("error") or rf_debug.summarize(entry),
             )
         )
@@ -196,6 +207,22 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             b["boot"]
             for b in boots
             if (b.get("adf4030_after_boot") or {}).get("mcs_cal_failed")
+            or (b.get("adf4030_after_checks") or {}).get("mcs_cal_failed")
+        ],
+        # links in DATA do not mean the SYSREF sync completed (rf_debug.sync_state)
+        "unsynced_boots": {
+            b["boot"]: b["sync"]["reasons"]
+            for b in boots
+            if b.get("sync") and not b["sync"]["synced"]
+        },
+        "sysref_phases": sorted(
+            {(b.get("sync") or {}).get("sysref_phase") for b in boots} - {None}
+        ),
+        "tdc_retry_boots": [
+            b["boot"] for b in boots if (b.get("sync") or {}).get("tdc_retries")
+        ],
+        "tdc_error_kept_boots": [
+            b["boot"] for b in boots if (b.get("sync") or {}).get("tdc_error_kept")
         ],
         "adf4030_unread_logs": [
             {k: u[k] for k in ("boot", "mode", "boot_id", "read_at_boot")}
