@@ -48,11 +48,20 @@ class compat_libiio_v1_rx:
             nb_blocks=self._rx_buffer_num_blocks,
         )
 
+    def _rx_destroy_buffer(self):
+        self._rx_stream = None
+        self._rx_buffer_mask = None
+        self._rxbuf = None
+
     def _rx_buffered_data(self):
         if not self._rx_stream:
             self._rx_init_channels()
 
-        block = next(self._rx_stream)
+        try:
+            block = next(self._rx_stream)
+        except Exception:
+            self._rx_destroy_buffer()
+            raise
 
         data_channel_interleaved = []
         for chan in self._rx_buffer_mask.channels:
@@ -104,18 +113,30 @@ class compat_libiio_v1_tx:
             self._tx_buf_stream = self._txbuf.open(self._tx_buffer_mask)
             self._tx_block = iio.Block(self._tx_buf_stream, self._tx_buffer_size)
 
+    def _tx_destroy_buffer(self):
+        # Destroy Block before BufferStream, and streams before mask/buffer
+        self._tx_block = None
+        self._tx_buf_stream = None
+        self._tx_stream = None
+        self._tx_buffer_mask = None
+        self._txbuf = None
+
     def _tx_buffer_push(self, data):
         """Push data to TX buffer.
 
         data: bytearray
         """
-        if self._tx_cyclic_buffer:
-            self._tx_block.write(data)
-            self._tx_block.enqueue(None, self._tx_cyclic_buffer)
-            self._tx_buf_stream.started = True
-        else:
-            block = next(self._tx_stream)
-            block.write(data)
+        try:
+            if self._tx_cyclic_buffer:
+                self._tx_block.write(data)
+                self._tx_block.enqueue(None, self._tx_cyclic_buffer)
+                self._tx_buf_stream.started = True
+            else:
+                block = next(self._tx_stream)
+                block.write(data)
+        except Exception:
+            self._tx_destroy_buffer()
+            raise
 
 
 class compat_libiio_v0_rx:
@@ -139,6 +160,9 @@ class compat_libiio_v0_rx:
                 v = self._rxadc.find_channel(self._rx_channel_names[m])
                 v.enabled = True
         self._rxbuf = iio.Buffer(self._rxadc, self._rx_buffer_size, False)
+
+    def _rx_destroy_buffer(self):
+        self._rxbuf = None
 
     def _rx_buffered_data(self) -> Union[List[np.ndarray], np.ndarray]:
         """_rx_buffered_data: Read data from RX buffer.
@@ -213,6 +237,9 @@ class compat_libiio_v0_tx:
         self._txbuf = iio.Buffer(
             self._txdac, self._tx_buffer_size, self._tx_cyclic_buffer
         )
+
+    def _tx_destroy_buffer(self):
+        self._txbuf = None
 
     def _tx_buffer_push(self, data):
         self._txbuf.write(bytearray(data))

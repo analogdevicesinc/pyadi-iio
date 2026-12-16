@@ -178,10 +178,10 @@ class rx_core(rx_tx_common, metaclass=ABCMeta):
 
     def rx_destroy_buffer(self):
         """rx_destroy_buffer: Clears RX buffer."""
-        self._rxbuf = None
+        self._rx_destroy_buffer()
 
     def __del__(self):
-        self._rxbuf = []
+        self._rx_destroy_buffer()
         if hasattr("self", "_rxadc") and self._rxadc:
             for m in self._rx_channel_names:
                 v = self._rxadc.find_channel(m)
@@ -317,7 +317,7 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
         dds.__init__(self)
 
     def __del__(self):
-        self._txbuf = []
+        self._tx_destroy_buffer()
         if hasattr("self", "_txdac") and self._txdac:
             for m in self._tx_channel_names:
                 v = self._txdac.find_channel(m)
@@ -421,7 +421,7 @@ class tx_core(dds, rx_tx_common, metaclass=ABCMeta):
 
     def tx_destroy_buffer(self):
         """tx_destroy_buffer: Clears TX buffer."""
-        self._txbuf = None
+        self._tx_destroy_buffer()
 
     def __get_tx_channel_scales(self):
         tx_scale = []

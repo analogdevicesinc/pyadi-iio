@@ -19,22 +19,22 @@ def iio_dev_interface(uri, attrtype, dev_name, chan_name, inout, attr, val, tol)
 
     if attr_tl == "context":
         ats = sdr.attrs
-        ats[attr].Value = str(val)
-        rval = float(sdr.attrs[attr].Value)
+        ats[attr].value = str(val)
+        rval = float(sdr.attrs[attr].value)
     elif attr_tl == "debug":
         raise Exception("Not supported")
     elif attr_tl == "device":
         dev = sdr.find_device(dev_name)
         assert dev, "Device Not Found"
-        dev.attrs[attr].Value = str(val)
-        rval = float(dev.attrs[attr].Value)
+        dev.attrs[attr].value = str(val)
+        rval = float(dev.attrs[attr].value)
     elif attr_tl == "channel":
         dev = sdr.find_device(dev_name)
         assert dev, "Device Not Found"
         chan = dev.find_channel(chan_name, inout)
         assert chan, "Channel Not Found"
-        chan.attrs[attr].Value = str(val)
-        rval = float(chan.attrs[attr].Value)
+        chan.attrs[attr].value = str(val)
+        rval = float(chan.attrs[attr].value)
     else:
         raise Exception("Device type unknown " + str(attrtype))
 
