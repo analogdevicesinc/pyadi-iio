@@ -8,9 +8,9 @@
 
     <title>Connectivity &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=081d7bdb" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
+    <script async="async" src="../../_static/app.umd.js?v=6d6e615b"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -314,7 +314,7 @@ Content on this topic
             
   <section id="connectivity">
 <h1>Connectivity<a class="headerlink" href="#connectivity" title="Link to this heading"></a></h1>
-<p>Since pyadi-iio is built on top of libiio, it can use the different <a class="icon link reference external" href="https://wiki.analog.com/resources/tools-software/linux-software/libiio" target="_blank">backends</a> which allow device control and data transfer to and from devices remotely. These backends include serial, Ethernet, PCIe, USB, and of course locally connected devices can be controlled through the local backend. Connecting to a board remotely over a specific backend is done by defining a specific universal resource indicator (URI) and passing it to the class constructors for a specific device. Here is a simple example that uses the Ethernet backend with a target board with IP address 192.168.2.1:</p>
+<p>Since pyadi-iio is built on top of libiio, it can use the different <a class="icon dokuwiki reference external" href="https://wiki.analog.com/resources/tools-software/linux-software/libiio" target="_blank">backends</a> which allow device control and data transfer to and from devices remotely. These backends include serial, Ethernet, PCIe, USB, and of course locally connected devices can be controlled through the local backend. Connecting to a board remotely over a specific backend is done by defining a specific universal resource indicator (URI) and passing it to the class constructors for a specific device. Here is a simple example that uses the Ethernet backend with a target board with IP address 192.168.2.1:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import the library</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">adi</span>
 
@@ -344,7 +344,7 @@ Content on this topic
 <span class="nb">print</span><span class="p">(</span><span class="n">sdr</span><span class="o">.</span><span class="n">tx_rf_bandwidth</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>If you are not sure of the device URI you can utilize libiio command-line tools like <a class="icon link reference external" href="https://wiki.analog.com/resources/tools-software/linux-software/libiio/iio_info" target="_blank">iio_info</a> and <a class="icon link reference external" href="https://wiki.analog.com/resources/tools-software/linux-software/libiio/iio_attr" target="_blank">iio_attr</a>.</p>
+<p>If you are not sure of the device URI you can utilize libiio command-line tools like <a class="icon dokuwiki reference external" href="https://wiki.analog.com/resources/tools-software/linux-software/libiio/iio_info" target="_blank">iio_info</a> and <a class="icon dokuwiki reference external" href="https://wiki.analog.com/resources/tools-software/linux-software/libiio/iio_attr" target="_blank">iio_attr</a>.</p>
 </section>
 
 

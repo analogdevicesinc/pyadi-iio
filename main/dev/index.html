@@ -8,9 +8,9 @@
 
     <title>Developers &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=ee5f9556" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=081d7bdb" />
     <link rel="stylesheet" type="text/css" href="../_static/css/style.css?v=632a43e7" />
-    <script async="async" src="../_static/app.umd.js?v=caf7608a"></script>
+    <script async="async" src="../_static/app.umd.js?v=6d6e615b"></script>
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex/" />
     <link rel="search" title="Search" href="../search/" />
@@ -376,7 +376,7 @@ Content on this topic
 <section id="test-configuration">
 <h3>Test Configuration<a class="headerlink" href="#test-configuration" title="Link to this heading"></a></h3>
 <p>There are several advanced features of pytest that are utilized by pyadi-iio. Specifically custom markers and custom plugins.</p>
-<p>Markers are a way of labeling tests, which can be then used to filter specific tests. Markers are provided through the <a class="icon link reference external" href="https://github.com/analogdevicesinc/pyadi-iio/blob/master/test/test_map.py" target="_blank">test_map.py</a> file in the test directory. These markers are used to map FPGA based boards with daughtercards to specific tests. <a class="icon link reference external" href="https://wiki.analog.com/resources/tools-software/linux-software/embedded_arm_images" target="_blank">Reference design folder names</a> from the ADI SD cards are using as the markers, which them can be passed through the <em>-m</em> flag to enabled certain tests. For example, the following would enable all tests related to <em>ADRV9009</em>, assuming the hardware is available:</p>
+<p>Markers are a way of labeling tests, which can be then used to filter specific tests. Markers are provided through the <a class="icon git reference external" href="https://github.com/analogdevicesinc/pyadi-iio/blob/master/test/test_map.py" target="_blank">test_map.py</a> file in the test directory. These markers are used to map FPGA based boards with daughtercards to specific tests. <a class="icon dokuwiki reference external" href="https://wiki.analog.com/resources/tools-software/linux-software/embedded_arm_images" target="_blank">Reference design folder names</a> from the ADI SD cards are using as the markers, which them can be passed through the <em>-m</em> flag to enabled certain tests. For example, the following would enable all tests related to <em>ADRV9009</em>, assuming the hardware is available:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python3 -m pytest -m zynqmp-zcu102-rev10-adrv9009</span>
 </pre></div>
 </div>
@@ -467,7 +467,7 @@ pipenv<span class="w"> </span>shell
 </section>
 <section id="emulation">
 <h2>Emulation<a class="headerlink" href="#emulation" title="Link to this heading"></a></h2>
-<p>By leveraging <a class="icon link reference external" href="https://github.com/analogdevicesinc/iio-emu" target="_blank">iio-emu</a>, hardware or contexts can be emulated for testing without physical devices. However, currently this emulation does not validate attribute rates, states of drivers, or equivalent data sources. This feature should be used to test a library itself rather than hardware drivers.</p>
+<p>By leveraging <a class="icon git reference external" href="https://github.com/analogdevicesinc/iio-emu" target="_blank">iio-emu</a>, hardware or contexts can be emulated for testing without physical devices. However, currently this emulation does not validate attribute rates, states of drivers, or equivalent data sources. This feature should be used to test a library itself rather than hardware drivers.</p>
 <p><strong>pyadi-iio</strong> uses <em>iio-emu</em> through <em>pytest-libiio</em>, which handles loading the correct context files based on the fixtures used for each test. Essentially, when <em>pytest</em> is run, based on the fixture below, <em>pytest-libiio</em> will spawn the correct context with <em>iio-emu</em> and pass the URI of that context to the test.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
