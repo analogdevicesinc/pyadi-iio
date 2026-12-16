@@ -39,6 +39,10 @@ class context_manager(object):
 
     def close(self):
         """Close the IIO context."""
+        if hasattr(self, "rx_destroy_buffer"):
+            self.rx_destroy_buffer()
+        if hasattr(self, "tx_destroy_buffer"):
+            self.tx_destroy_buffer()
         if self._ctx:
             del self._ctx
             self._ctx = None
