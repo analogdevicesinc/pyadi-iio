@@ -215,6 +215,13 @@ def test_boot_repeat(request, board_command, rf_uri, record_property):
             for b in boots
             if b.get("sync") and not b["sync"]["synced"]
         },
+        # boots whose MCS tracking had not locked at the after-checks read
+        "mcs_track_unlocked_boots": [
+            b["boot"]
+            for b in boots
+            if (b.get("adf4030_after_checks") or {}).get("mcs_track")
+            and (b["adf4030_after_checks"]["mcs_track"].get("track_lock[0]") != 1)
+        ],
         "sysref_phases": sorted(
             {(b.get("sync") or {}).get("sysref_phase") for b in boots} - {None}
         ),

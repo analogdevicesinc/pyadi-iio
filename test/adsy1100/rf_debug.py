@@ -409,7 +409,43 @@ ADF4030_STATE_COMMANDS = {
         "SYSREF_PHASE = .*TRY0|adf4030-dbg|ad9088-dbg' | cut -c1-200 "
         "| tail -n 120"
     ),
+    # AD9084 MCS tracking calibration of the ADF4382 delay: whether tracking
+    # locked (track_lock) and where it left the delay (coarse / fine,
+    # end-of-range flags). With the wrong DELADJ / DELSTR GPIOs (driver
+    # defaults 16 / 15, ADSY1100 wires 29 / 30) the firmware runs the delay to
+    # the end of its range and never locks. The read takes about 6 s.
+    "mcs_track_status": _IIO_DEBUGFS.format(
+        pattern="axi-ad9084-rx-hpc", body='cat "$d/mcs_track_status" 2>&1'
+    ),
 }
+
+MCS_TRACK_FIELDS = (
+    "track_lock[0]",
+    "track_lock[1]",
+    "track_state[0]",
+    "track_state[1]",
+    "foreground_done",
+    "adf4382_specific_status[0].current_coarse_value",
+    "adf4382_specific_status[0].current_fine_value",
+    "adf4382_specific_status[0].EOR_POS",
+    "adf4382_specific_status[0].EOR_NEG",
+    "adf4382_specific_status[0].EOR_Coarse",
+)
+
+
+def parse_mcs_track_status(text):
+    """``{"track_lock[0]": 1, ...}`` for :data:`MCS_TRACK_FIELDS` found in the
+    ``mcs_track_status`` debugfs text (``name: value.`` lines)."""
+    fields = {}
+    for line in (text or "").splitlines():
+        key, sep, value = line.partition(":")
+        key = key.strip()
+        if sep and key in MCS_TRACK_FIELDS:
+            try:
+                fields[key] = int(value.strip().rstrip("."))
+            except ValueError:
+                pass
+    return fields
 
 SYSREF_PHASE_RE = re.compile(r"SYSREF_PHASE = (-?\d+) \(TRY0\)")
 
@@ -442,6 +478,7 @@ def adf4030_state(board_command):
     state["mcs_cal_failed"] = (
         "mcs_cal_init_run failed" in lines or "MCS Initcal Status: Failed" in lines
     )
+    state["mcs_track"] = parse_mcs_track_status(state["mcs_track_status"])
     return state
 
 

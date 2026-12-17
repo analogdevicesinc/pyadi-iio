@@ -28,6 +28,26 @@ Temp Align Error:\tOK
 GOOD_LINES = """[  132.860848] ad9088 spi6.0: Total BSYNC path delay 27061 fs
 [  135.619913] ad9088 spi6.0: SYSREF_PHASE = 40 (TRY0)"""
 
+TRACK_STATUS = """== axi-ad9084-rx-hpc
+errorCode: 0.
+percentComplete: 100.
+performanceMetric: 0.
+iterCount: 12.
+updateCount: 3.
+
+foreground_done: 1.
+track_state[0]: 2.
+track_state[1]: 0.
+track_lock[0]: 0.
+track_lock[1]: 0.
+halt_active: 0.
+
+adf4382_specific_status[0].bleed_pol: 0.
+adf4382_specific_status[0].current_coarse_value: 15.
+adf4382_specific_status[0].current_fine_value: 511.
+adf4382_specific_status[0].EOR_POS: 1.
+"""
+
 BOOT8_LINES = "[  137.544654] ad9088 spi6.0: Total BSYNC path delay 4840633 fs"
 
 
@@ -36,6 +56,7 @@ def _entry(lines, tdc, err):
         "adf4030_status": STATUS.format(tdc=tdc),
         "adf4030_registers": "",
         "sysref_kernel_lines": lines,
+        "mcs_track_status": TRACK_STATUS,
     }
     state = rf_debug.adf4030_state(
         lambda command: next(
@@ -97,3 +118,17 @@ def test_tdc_retries_of_the_0006_kernel_are_counted():
     sync = rf_debug.sync_state(_entry(lines, "OK", "No"))
     assert sync["synced"]
     assert sync["tdc_retries"] == 1 and sync["tdc_error_kept"] == 0
+
+
+def test_mcs_track_status_is_parsed():
+    state = _entry(GOOD_LINES, "OK", "No")["adf4030_after_checks"]
+    assert state["mcs_track"] == {
+        "foreground_done": 1,
+        "track_state[0]": 2,
+        "track_state[1]": 0,
+        "track_lock[0]": 0,
+        "track_lock[1]": 0,
+        "adf4382_specific_status[0].current_coarse_value": 15,
+        "adf4382_specific_status[0].current_fine_value": 511,
+        "adf4382_specific_status[0].EOR_POS": 1,
+    }
