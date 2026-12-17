@@ -855,12 +855,9 @@ fractional sub-LSB offset in the [0.0, 1.0) range.</p>
 <dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.raw_push">
 <span class="sig-name descname"><span class="pre">raw_push</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cyclic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.raw_push" title="Link to this definition"></a></dt>
 <dd><p>Push raw samples to the Parallel Port.</p>
-<dl>
-<dt>Args:</dt><dd><dl class="simple">
-<dt>data_np (numpy.ndarray): Raw samples of the enabled Parallel</dt><dd><p>Port channels, see <code class="docutils literal notranslate"><span class="pre">tx_enabled_channels</span></code>.</p>
-</dd>
-</dl>
-<p>cyclic (bool): Whether the samples are transmitted cyclically.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>data_np (numpy.ndarray): Raw samples of <code class="docutils literal notranslate"><span class="pre">tx_enabled_channels</span></code>.
+cyclic (bool): Whether the samples are transmitted cyclically.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -890,12 +887,9 @@ fractional sub-LSB offset in the [0.0, 1.0) range.</p>
 <dd><p>Load amplitude numpy array (in mA) into RAM.</p>
 <p>Amplitudes are clamped to the DAC full scale output current, see
 <code class="docutils literal notranslate"><span class="pre">dac_full_scale_current</span></code>.</p>
-<dl>
+<dl class="simple">
 <dt>Args:</dt><dd><p>amplitude_np (numpy.ndarray): Amplitude values in mA.
-filename (Path): Optional file path to save the RAM firmware</p>
-<blockquote>
-<div><p>image to.</p>
-</div></blockquote>
+filename (Path): Optional path to save the RAM firmware image to.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -908,12 +902,8 @@ filename (Path): Optional file path to save the RAM firmware</p>
 configuration and the given data words, and uploads it to the
 device.</p>
 <dl class="simple">
-<dt>Args:</dt><dd><dl class="simple">
-<dt>data (numpy.ndarray): Array of 32-bit RAM words. Length must</dt><dd><p>not exceed <code class="docutils literal notranslate"><span class="pre">ad9910.RAM_SIZE_MAX_WORDS</span></code>.</p>
-</dd>
-<dt>filename (Path): Optional file path to save the RAM firmware</dt><dd><p>image to.</p>
-</dd>
-</dl>
+<dt>Args:</dt><dd><p>data (numpy.ndarray): Up to <code class="docutils literal notranslate"><span class="pre">RAM_SIZE_MAX_WORDS</span></code> 32-bit RAM words.
+filename (Path): Optional path to save the RAM firmware image to.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -949,14 +939,9 @@ part of the RAM firmware image.</p>
 <dd><p>Load firmware data into RAM FW interface.</p>
 <p>The device rejects RAM writes while RAM playback is enabled, so
 RAM has to be disabled (<code class="docutils literal notranslate"><span class="pre">enable</span> <span class="pre">=</span> <span class="pre">0</span></code>) before loading new data.</p>
-<dl>
+<dl class="simple">
 <dt>Args:</dt><dd><p>data (bytes): RAM firmware image.
-load_config (bool): Whether to parse the RAM profile</p>
-<blockquote>
-<div><p>configuration from the firmware image and apply it. If
-False, the image is loaded as-is without applying any
-configuration.</p>
-</div></blockquote>
+load_config (bool): Parse and apply the RAM configuration in the image.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -973,12 +958,9 @@ when the RAM destination is NOT set to ‘frequency’.</p>
 <dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.frequency_load">
 <span class="sig-name descname"><span class="pre">frequency_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.frequency_load" title="Link to this definition"></a></dt>
 <dd><p>Load frequency numpy array (in Hz) into RAM.</p>
-<dl>
+<dl class="simple">
 <dt>Args:</dt><dd><p>frequency_np (numpy.ndarray): Frequency values in Hz.
-filename (Path): Optional file path to save the RAM firmware</p>
-<blockquote>
-<div><p>image to.</p>
-</div></blockquote>
+filename (Path): Optional path to save the RAM firmware image to.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1027,12 +1009,9 @@ when the RAM destination is NOT set to phase or polar.</p>
 <dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.phase_deg_load">
 <span class="sig-name descname"><span class="pre">phase_deg_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phase_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.phase_deg_load" title="Link to this definition"></a></dt>
 <dd><p>Load phase numpy array (in degrees) into RAM.</p>
-<dl>
+<dl class="simple">
 <dt>Args:</dt><dd><p>phase_np (numpy.ndarray): Phase values in degrees.
-filename (Path): Optional file path to save the RAM firmware</p>
-<blockquote>
-<div><p>image to.</p>
-</div></blockquote>
+filename (Path): Optional path to save the RAM firmware image to.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1041,12 +1020,9 @@ filename (Path): Optional file path to save the RAM firmware</p>
 <dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.phase_rad_load">
 <span class="sig-name descname"><span class="pre">phase_rad_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phase_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.phase_rad_load" title="Link to this definition"></a></dt>
 <dd><p>Load phase numpy array (in radians) into RAM.</p>
-<dl>
+<dl class="simple">
 <dt>Args:</dt><dd><p>phase_np (numpy.ndarray): Phase values in radians.
-filename (Path): Optional file path to save the RAM firmware</p>
-<blockquote>
-<div><p>image to.</p>
-</div></blockquote>
+filename (Path): Optional path to save the RAM firmware image to.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1058,13 +1034,8 @@ filename (Path): Optional file path to save the RAM firmware</p>
 <p>Element magnitudes are amplitudes in mA, clamped to the DAC full
 scale output current, see <code class="docutils literal notranslate"><span class="pre">dac_full_scale_current</span></code>.</p>
 <dl class="simple">
-<dt>Args:</dt><dd><dl class="simple">
-<dt>complex_np (numpy.ndarray): Complex values, whose magnitude is</dt><dd><p>the amplitude in mA and whose angle is the phase in
-radians.</p>
-</dd>
-<dt>filename (Path): Optional file path to save the RAM firmware</dt><dd><p>image to.</p>
-</dd>
-</dl>
+<dt>Args:</dt><dd><p>complex_np (numpy.ndarray): Amplitude (mA) and phase (rad) values.
+filename (Path): Optional path to save the RAM firmware image to.</p>
 </dd>
 </dl>
 </dd></dl>
