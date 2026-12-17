@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Bases: tx, device_base" name="description" />
+
+    <title>adi.ad9910 module &#8212; Analog Devices Hardware Python Interfaces 0.0.22 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=632a43e7" />
+    <script async="async" src="../../_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex/" />
+    <link rel="search" title="Search" href="../../search/" />
+    <link rel="next" title="ada4355" href="../adi.ada4355/" />
+    <link rel="prev" title="ad9739a" href="../adi.ad9739a/" />
+   
+  
+  
+  
+  <meta name="repository" content="pyadi-iio">
+  <meta name="version" content="0.0.22">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../../">
+          <div>pyadi-iio</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root>
+  <a href="../../index.html" class="current">pyadi-iio</a>
+</root>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">adi.ad9910 module</a></li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="../../">
+      <img class="only-light" src="../../_static/logos/PyADI-IIO_Logo_300_cropped.png"/>
+      <img class="only-dark" src="../../_static/logos/PyADI-IIO_Logo_w_300_cropped.png"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root>
+  <a href="../../index.html" class="current">pyadi-iio</a>
+</root>
+
+</div>
+<div class="toc-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../guides/quick/">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../attr/">Attributes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/examples/">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/connectivity/">Connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../buffers/">Buffers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fpga/">FPGA Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mcp/">MCP Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../libiio/">libiio Direct Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../support/">Support</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../../dev/">Developers</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/test_attr/">Attribute Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/test_dma/">DMA Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/test_generics/">Generic Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/test_jesd/">JESD204 Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/device_base/">Device Base Classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2" checked=""/><div class="collapse"><a class="reference internal" href="../">Supported Devices</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../adi.QuadMxFE_multi/">QuadMxFE_multi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad2s1210/">ad2s1210</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad353xr/">ad353xr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad3552r/">ad3552r</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad3552r_hs/">ad3552r_hs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad4020/">ad4020</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad405x/">ad405x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad4080/">ad4080</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad4110/">ad4110</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad4130/">ad4130</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad4170/">ad4170</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad4630/">ad4630</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad469x/">ad469x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad4858/">ad4858</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad514x/">ad514x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad552xr/">ad552xr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad5592r/">ad5592r</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad5627/">ad5627</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad5686/">ad5686</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad5706r/">ad5706r</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad5710r/">ad5710r</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad5754r/">ad5754r</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad579x/">ad579x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad5940/">ad5940</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad6676/">ad6676</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7091rx/">ad7091rx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7124/">ad7124</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7134/">ad7134</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad717x/">ad717x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad719x/">ad719x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7291/">ad7291</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad738x/">ad738x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7405/">ad7405</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7490/">ad7490</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7606/">ad7606</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7689/">ad7689</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7746/">ad7746</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7768/">ad7768</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad777x/">ad777x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad7799/">ad7799</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9081/">ad9081</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9081_mc/">ad9081_mc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9083/">ad9083</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9084/">ad9084</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9084_mc/">ad9084_mc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9088/">ad9088</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9094/">ad9094</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9136/">ad9136</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9144/">ad9144</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9152/">ad9152</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9162/">ad9162</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9166/">ad9166</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9172/">ad9172</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9213/">ad9213</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9250/">ad9250</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9265/">ad9265</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad936x/">ad936x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad937x/">ad937x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9434/">ad9434</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9467/">ad9467</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9625/">ad9625</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9680/">ad9680</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ad9739a/">ad9739a</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">adi.ad9910 module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ada4355/">ada4355</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ada4356_lidar/">ada4356_lidar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ada4961/">ada4961</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adaq8092/">adaq8092</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adar1000/">adar1000</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4030/">adf4030</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4151x/">adf4151x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4159/">adf4159</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4355/">adf4355</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4371/">adf4371</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4377/">adf4377</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf4382/">adf4382</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf5610/">adf5610</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adf5611/">adf5611</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adg2128/">adg2128</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16375/">adis16375</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16460/">adis16460</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16475/">adis16475</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16480/">adis16480</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16485/">adis16485</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16488/">adis16488</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16490/">adis16490</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16495/">adis16495</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16497/">adis16497</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16507/">adis16507</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16545/">adis16545</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16547/">adis16547</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adis16550/">adis16550</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adl5240/">adl5240</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adl5960/">adl5960</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adl8113/">adl8113</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.admt4000/">admt4000</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.admt4000ard1z/">admt4000ard1z</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.admv8818/">admv8818</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adpd1080/">adpd1080</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adpd188/">adpd188</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adpd410x/">adpd410x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adrf5720/">adrf5720</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adrv9002/">adrv9002</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adrv9009/">adrv9009</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adrv9009_zu11eg/">adrv9009_zu11eg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adrv9009_zu11eg_fmcomms8/">adrv9009_zu11eg_fmcomms8</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adrv9009_zu11eg_multi/">adrv9009_zu11eg_multi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adt7420/">adt7420</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adxl313/">adxl313</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adxl345/">adxl345</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adxl355/">adxl355</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adxl380/">adxl380</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.adxrs290/">adxrs290</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.axi_aion_trig/">axi_aion_trig</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.cn0511/">cn0511</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.cn0532/">cn0532</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.cn0540/">cn0540</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.cn0554/">cn0554</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.cn0556/">cn0556</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.cn0565/">cn0565</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.cn0566/">cn0566</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.cn0575/">cn0575</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.cn0579/">cn0579</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.daq2/">daq2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.daq3/">daq3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.fmc_vna/">fmc_vna</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.fmcadc3/">fmcadc3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.fmcjesdadc1/">fmcjesdadc1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.fmclidar1/">fmclidar1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.fmcomms11/">fmcomms11</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.fmcomms5/">fmcomms5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.gen_mux/">gen_mux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.hmc7044/">hmc7044</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.jesd/">jesd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.lm75/">lm75</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ltc2314_14/">ltc2314_14</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ltc2378/">ltc2378</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ltc2387/">ltc2387</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ltc2499/">ltc2499</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ltc2664/">ltc2664</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ltc2672/">ltc2672</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ltc2688/">ltc2688</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.ltc2983/">ltc2983</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.max11205/">max11205</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.max14001/">max14001</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.max31855/">max31855</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.max31865/">max31865</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.max9611/">max9611</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.maxm86161/">maxm86161</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.one_bit_adc_dac/">one_bit_adc_dac</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.tdd/">tdd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.tddn/">tddn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.tmc5240/">tmc5240</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adi.trigger/">trigger</a></li>
+</ul>
+</li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="../">Supported Devices</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="module-adi.ad9910">
+<span id="adi-ad9910-module"></span><h1>adi.ad9910 module<a class="headerlink" href="#module-adi.ad9910" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">adi.ad9910.</span></span><span class="sig-name descname"><span class="pre">ad9910</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../../buffers/#adi.rx_tx.tx" title="adi.rx_tx.tx"><code class="xref py py-class docutils literal notranslate"><span class="pre">tx</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">device_base</span></code></p>
+<p>Driver for AD9910 1 GSPS 14-Bit DDS with integrated DAC.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ASF_MAX">
+<span class="sig-name descname"><span class="pre">ASF_MAX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">16383</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ASF_MAX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.NUM_PROFILES">
+<span class="sig-name descname"><span class="pre">NUM_PROFILES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#adi.ad9910.ad9910.NUM_PROFILES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.RAM_SIZE_MAX_WORDS">
+<span class="sig-name descname"><span class="pre">RAM_SIZE_MAX_WORDS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1024</span></span><a class="headerlink" href="#adi.ad9910.ad9910.RAM_SIZE_MAX_WORDS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">channel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.channel" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>AD9910 IIO Channel Enumeration.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.DRG_AMP">
+<span class="sig-name descname"><span class="pre">DRG_AMP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent130'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.DRG_AMP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.DRG_AMP_RAMP_DOWN">
+<span class="sig-name descname"><span class="pre">DRG_AMP_RAMP_DOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent132'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.DRG_AMP_RAMP_DOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.DRG_AMP_RAMP_UP">
+<span class="sig-name descname"><span class="pre">DRG_AMP_RAMP_UP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent131'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.DRG_AMP_RAMP_UP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.DRG_FREQ">
+<span class="sig-name descname"><span class="pre">DRG_FREQ</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'frequency130'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.DRG_FREQ" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.DRG_FREQ_RAMP_DOWN">
+<span class="sig-name descname"><span class="pre">DRG_FREQ_RAMP_DOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'frequency132'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.DRG_FREQ_RAMP_DOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.DRG_FREQ_RAMP_UP">
+<span class="sig-name descname"><span class="pre">DRG_FREQ_RAMP_UP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'frequency131'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.DRG_FREQ_RAMP_UP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.DRG_PHASE">
+<span class="sig-name descname"><span class="pre">DRG_PHASE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'phase130'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.DRG_PHASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.DRG_PHASE_RAMP_DOWN">
+<span class="sig-name descname"><span class="pre">DRG_PHASE_RAMP_DOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'phase132'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.DRG_PHASE_RAMP_DOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.DRG_PHASE_RAMP_UP">
+<span class="sig-name descname"><span class="pre">DRG_PHASE_RAMP_UP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'phase131'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.DRG_PHASE_RAMP_UP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.OSK">
+<span class="sig-name descname"><span class="pre">OSK</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent150'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.OSK" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PARALLEL_AMP">
+<span class="sig-name descname"><span class="pre">PARALLEL_AMP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent120'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PARALLEL_AMP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PARALLEL_FREQ">
+<span class="sig-name descname"><span class="pre">PARALLEL_FREQ</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'frequency120'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PARALLEL_FREQ" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PARALLEL_PHASE">
+<span class="sig-name descname"><span class="pre">PARALLEL_PHASE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'phase120'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PARALLEL_PHASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PARALLEL_POLAR_AMP">
+<span class="sig-name descname"><span class="pre">PARALLEL_POLAR_AMP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent121'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PARALLEL_POLAR_AMP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PARALLEL_POLAR_PHASE">
+<span class="sig-name descname"><span class="pre">PARALLEL_POLAR_PHASE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'phase121'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PARALLEL_POLAR_PHASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PHY">
+<span class="sig-name descname"><span class="pre">PHY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent100'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PHY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PROFILE_0">
+<span class="sig-name descname"><span class="pre">PROFILE_0</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent110'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PROFILE_0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PROFILE_1">
+<span class="sig-name descname"><span class="pre">PROFILE_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent111'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PROFILE_1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PROFILE_2">
+<span class="sig-name descname"><span class="pre">PROFILE_2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent112'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PROFILE_2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PROFILE_3">
+<span class="sig-name descname"><span class="pre">PROFILE_3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent113'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PROFILE_3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PROFILE_4">
+<span class="sig-name descname"><span class="pre">PROFILE_4</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent114'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PROFILE_4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PROFILE_5">
+<span class="sig-name descname"><span class="pre">PROFILE_5</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent115'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PROFILE_5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PROFILE_6">
+<span class="sig-name descname"><span class="pre">PROFILE_6</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent116'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PROFILE_6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.PROFILE_7">
+<span class="sig-name descname"><span class="pre">PROFILE_7</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent117'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.PROFILE_7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.channel.RAM">
+<span class="sig-name descname"><span class="pre">RAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'altcurrent140'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.channel.RAM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.compatible_parts">
+<span class="sig-name descname"><span class="pre">compatible_parts</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['ad9910']</span></span><a class="headerlink" href="#adi.ad9910.ad9910.compatible_parts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.dac_full_scale_current">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dac_full_scale_current</span></span><a class="headerlink" href="#adi.ad9910.ad9910.dac_full_scale_current" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the DAC full scale output current in mA.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.dac_scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dac_scale</span></span><a class="headerlink" href="#adi.ad9910.ad9910.dac_scale" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the DAC amplitude scale in mA per LSB.</p>
+<p>This is derived from the full scale output current of the DAC and it is
+shared by all amplitude channels.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.destination">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">destination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.destination" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>AD9910 Destination Enumeration.</p>
+<p>Matches the CFR1 RAM playback destination and CFR2 DRG destination
+field encodings.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.destination.AMPLITUDE">
+<span class="sig-name descname"><span class="pre">AMPLITUDE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#adi.ad9910.ad9910.destination.AMPLITUDE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.destination.FREQUENCY">
+<span class="sig-name descname"><span class="pre">FREQUENCY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#adi.ad9910.ad9910.destination.FREQUENCY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.destination.PHASE">
+<span class="sig-name descname"><span class="pre">PHASE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#adi.ad9910.ad9910.destination.PHASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.destination.POLAR">
+<span class="sig-name descname"><span class="pre">POLAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#adi.ad9910.ad9910.destination.POLAR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">digital_ramp_generator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910" title="adi.ad9910.ad9910"><span class="pre">ad9910</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Digital Ramp Generator (DRG) Channel Class.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.active_ramp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">active_ramp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp" title="adi.ad9910.ad9910.digital_ramp_generator.ramp"><span class="pre">ramp</span></a></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.active_ramp" title="Link to this definition"></a></dt>
+<dd><p>Get the active ramp control.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.disable" title="Link to this definition"></a></dt>
+<dd><p>Disable the DRG.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.enable">
+<span class="sig-name descname"><span class="pre">enable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910.destination" title="adi.ad9910.ad9910.destination"><span class="pre">destination</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.enable" title="Link to this definition"></a></dt>
+<dd><p>Set the enable state of the DRG on the selected destination.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
+<dt>destination (ad9910.destination): DRG destination, one of</dt><dd><p>frequency, phase or amplitude.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.mode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.mode" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>DRG Operating Mode Enumeration Class.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.mode.BIDIRECTIONAL">
+<span class="sig-name descname"><span class="pre">BIDIRECTIONAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bidirectional'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.mode.BIDIRECTIONAL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.mode.BIDIRECTIONAL_CONTINUOUS">
+<span class="sig-name descname"><span class="pre">BIDIRECTIONAL_CONTINUOUS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bidirectional_continuous'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.mode.BIDIRECTIONAL_CONTINUOUS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.mode.RAMP_DOWN">
+<span class="sig-name descname"><span class="pre">RAMP_DOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ramp_down'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.mode.RAMP_DOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.mode.RAMP_UP">
+<span class="sig-name descname"><span class="pre">RAMP_UP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ramp_up'</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.mode.RAMP_UP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.operating_mode">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">operating_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#adi.ad9910.ad9910.digital_ramp_generator.mode" title="adi.ad9910.ad9910.digital_ramp_generator.mode"><span class="pre">mode</span></a></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.operating_mode" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the operating mode of the DRG.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ramp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910" title="adi.ad9910.ad9910"><span class="pre">ad9910</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chan</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910.channel" title="adi.ad9910.ad9910.channel"><span class="pre">channel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rising_chan</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910.channel" title="adi.ad9910.ad9910.channel"><span class="pre">channel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">falling_chan</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910.channel" title="adi.ad9910.ad9910.channel"><span class="pre">channel</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>DRG Ramp Class.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.enable">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">enable</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.enable" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the enable state of the DRG for this destination.</p>
+<p>Writing 1 also selects this destination as the DRG destination.
+Writing 0 is a no-op if this is not the selected destination.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.max">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.max" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the upper ramp limit in destination units.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.min">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">min</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.min" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the lower ramp limit in destination units.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.negative_ctl_time">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">negative_ctl_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.negative_ctl_time" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the duration of the negative direction control in seconds.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.negative_slope">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">negative_slope</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.negative_slope" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the negative slope in destination units per second.</p>
+<p>Hz/s for frequency, rad/s for phase and mA/s for amplitude.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.negative_slope_rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">negative_slope_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.negative_slope_rate" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the rate at which the ramp is decremented in Hz.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.negative_slope_time">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">negative_slope_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.negative_slope_time" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the time to sweep the whole ramp range downwards in seconds.</p>
+<p>This is derived from the ramp limits and the negative slope, so
+the limits have to be configured before setting it. Setting it
+to 0 selects the steepest slope, i.e. a single step at the
+current decrement rate.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.no_dwell_high">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">no_dwell_high</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.no_dwell_high" title="Link to this definition"></a></dt>
+<dd><p>Get/Set whether the ramp dwells at the upper limit.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.no_dwell_low">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">no_dwell_low</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.no_dwell_low" title="Link to this definition"></a></dt>
+<dd><p>Get/Set whether the ramp dwells at the lower limit.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.operating_mode">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">operating_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#adi.ad9910.ad9910.digital_ramp_generator.mode" title="adi.ad9910.ad9910.digital_ramp_generator.mode"><span class="pre">mode</span></a></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.operating_mode" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the operating mode of the ramp.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.positive_ctl_time">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">positive_ctl_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.positive_ctl_time" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the duration of the positive direction control in seconds.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.positive_slope">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">positive_slope</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.positive_slope" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the positive slope in destination units per second.</p>
+<p>Hz/s for frequency, rad/s for phase and mA/s for amplitude.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.positive_slope_rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">positive_slope_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.positive_slope_rate" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the rate at which the ramp is incremented in Hz.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.positive_slope_time">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">positive_slope_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.positive_slope_time" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the time to sweep the whole ramp range upwards in seconds.</p>
+<p>This is derived from the ramp limits and the positive slope, so
+the limits have to be configured before setting it. Setting it
+to 0 selects the steepest slope, i.e. a single step at the
+current increment rate.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.raw_max">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw_max</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.raw_max" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the upper ramp limit as a raw code.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.raw_min">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw_min</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.raw_min" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the lower ramp limit as a raw code.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.digital_ramp_generator.ramp.scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.digital_ramp_generator.ramp.scale" title="Link to this definition"></a></dt>
+<dd><p>Get the scale of this destination in destination units per LSB.</p>
+<p>Hz per LSB for frequency, radians per LSB for phase and mA per
+LSB for amplitude. The frequency scale, and with it the limits
+and the slopes derived from it, is expressed at system level.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.disable_dds">
+<span class="sig-name descname"><span class="pre">disable_dds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.disable_dds" title="Link to this definition"></a></dt>
+<dd><p>Disable all DDS channels and set all output sources to zero.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.output_shift_keying">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">output_shift_keying</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910" title="adi.ad9910.ad9910"><span class="pre">ad9910</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.output_shift_keying" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>OSK Channel Class.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.output_shift_keying.amplitude">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amplitude</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.output_shift_keying.amplitude" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the OSK amplitude in mA.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.output_shift_keying.enable">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">enable</span></span><a class="headerlink" href="#adi.ad9910.ad9910.output_shift_keying.enable" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the enable state of the OSK channel.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.output_shift_keying.rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rate</span></span><a class="headerlink" href="#adi.ad9910.ad9910.output_shift_keying.rate" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the amplitude ramp rate of the OSK channel in Hz.</p>
+<p>This is the frequency at which the amplitude scale factor is
+updated when OSK is in automatic mode.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.output_shift_keying.raw">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#adi.ad9910.ad9910.output_shift_keying.raw" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the raw amplitude scale factor (ASF) code [0, 16383].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.output_shift_keying.scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.output_shift_keying.scale" title="Link to this definition"></a></dt>
+<dd><p>Get the amplitude scale of the DAC in mA per LSB.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.output_shift_keying.slope">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">slope</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.output_shift_keying.slope" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the OSK amplitude slope in mA/s.</p>
+<p>The device only supports a discrete set of slopes, see
+<code class="docutils literal notranslate"><span class="pre">slope_available</span></code>. The written value is rounded to the closest
+supported one. A slope of 0 puts OSK in manual mode with no pin
+control, while the maximum slope puts OSK in manual mode with pin
+control. Any other value selects automatic mode.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.output_shift_keying.slope_available">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">slope_available</span></span><a class="headerlink" href="#adi.ad9910.ad9910.output_shift_keying.slope_available" title="Link to this definition"></a></dt>
+<dd><p>Get the list of supported OSK amplitude slopes in mA/s.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parallel_data_port</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910" title="adi.ad9910.ad9910"><span class="pre">ad9910</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Parallel Port Channel Class.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.amplitude_scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amplitude_scale</span></span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.amplitude_scale" title="Link to this definition"></a></dt>
+<dd><p>Get the amplitude scale of the Parallel Port channel in mA per LSB.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.frequency_offset">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">frequency_offset</span></span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.frequency_offset" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the frequency offset of the Parallel Port channel.</p>
+<p>The value is expressed in parallel port LSBs (i.e. in the same
+units as the transmitted samples) and it reflects the content of
+the FTW register. Multiply by <code class="docutils literal notranslate"><span class="pre">frequency_scale</span></code> to get Hz.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.frequency_push">
+<span class="sig-name descname"><span class="pre">frequency_push</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cyclic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.frequency_push" title="Link to this definition"></a></dt>
+<dd><p>Push a numpy array of frequency values in Hz to the Parallel Port.</p>
+<p>The frequency scale and offset are configured so that the whole
+frequency span fits into the 16-bit parallel port samples.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>frequency_np (numpy.ndarray): Frequency values in Hz.
+cyclic (bool): Whether the samples are transmitted cyclically.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.frequency_scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">frequency_scale</span></span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.frequency_scale" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the frequency scale of the Parallel Port channel in Hz per LSB.</p>
+<p>The device implements this as a power of two gain (FM gain) applied
+to the transmitted samples, so the value written is rounded up to
+the closest supported setting. Read the attribute back to get the
+effective scale.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.phase_scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">phase_scale</span></span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.phase_scale" title="Link to this definition"></a></dt>
+<dd><p>Get the phase scale of the Parallel Port channel in radians per LSB.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.polar_amplitude_offset">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">polar_amplitude_offset</span></span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.polar_amplitude_offset" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the amplitude offset of the Parallel Port polar channel.</p>
+<p>The value is expressed in polar parallel port LSBs and reflects the
+content of the 6 LSBs of the ASF register, therefore it is a
+fractional sub-LSB offset in the [0.0, 1.0) range.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.polar_amplitude_scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">polar_amplitude_scale</span></span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.polar_amplitude_scale" title="Link to this definition"></a></dt>
+<dd><p>Get the amplitude scale of the Parallel Port polar channel in mA per LSB.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.polar_phase_offset">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">polar_phase_offset</span></span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.polar_phase_offset" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the phase offset of the Parallel Port polar channel.</p>
+<p>The value is expressed in polar parallel port LSBs and reflects the
+content of the 8 LSBs of the POW register, therefore it is a
+fractional sub-LSB offset in the [0.0, 1.0) range.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.polar_phase_scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">polar_phase_scale</span></span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.polar_phase_scale" title="Link to this definition"></a></dt>
+<dd><p>Get the phase scale of the Parallel Port polar channel in radians per LSB.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rate</span></span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.rate" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the sampling frequency of the Parallel Port channel in Hz.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.parallel_data_port.raw_push">
+<span class="sig-name descname"><span class="pre">raw_push</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cyclic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.parallel_data_port.raw_push" title="Link to this definition"></a></dt>
+<dd><p>Push raw samples to the Parallel Port.</p>
+<dl>
+<dt>Args:</dt><dd><dl class="simple">
+<dt>data_np (numpy.ndarray): Raw samples of the enabled Parallel</dt><dd><p>Port channels, see <code class="docutils literal notranslate"><span class="pre">tx_enabled_channels</span></code>.</p>
+</dd>
+</dl>
+<p>cyclic (bool): Whether the samples are transmitted cyclically.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.powerdown">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">powerdown</span></span><a class="headerlink" href="#adi.ad9910.ad9910.powerdown" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the software power-down state of the DDS core.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.profile">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">profile</span></span><a class="headerlink" href="#adi.ad9910.ad9910.profile" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the current active profile.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ram_control</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910" title="adi.ad9910.ad9910"><span class="pre">ad9910</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>RAM Control Channel Class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.amplitude_load">
+<span class="sig-name descname"><span class="pre">amplitude_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitude_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.amplitude_load" title="Link to this definition"></a></dt>
+<dd><p>Load amplitude numpy array (in mA) into RAM.</p>
+<p>Amplitudes are clamped to the DAC full scale output current, see
+<code class="docutils literal notranslate"><span class="pre">dac_full_scale_current</span></code>.</p>
+<dl>
+<dt>Args:</dt><dd><p>amplitude_np (numpy.ndarray): Amplitude values in mA.
+filename (Path): Optional file path to save the RAM firmware</p>
+<blockquote>
+<div><p>image to.</p>
+</div></blockquote>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.config_load">
+<span class="sig-name descname"><span class="pre">config_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.config_load" title="Link to this definition"></a></dt>
+<dd><p>Load configuration and data into RAM.</p>
+<p>Builds a version 1 RAM firmware image out of the staged RAM
+configuration and the given data words, and uploads it to the
+device.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
+<dt>data (numpy.ndarray): Array of 32-bit RAM words. Length must</dt><dd><p>not exceed <code class="docutils literal notranslate"><span class="pre">ad9910.RAM_SIZE_MAX_WORDS</span></code>.</p>
+</dd>
+<dt>filename (Path): Optional file path to save the RAM firmware</dt><dd><p>image to.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.dest">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dest</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#adi.ad9910.ad9910.destination" title="adi.ad9910.ad9910.destination"><span class="pre">destination</span></a></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.dest" title="Link to this definition"></a></dt>
+<dd><p>Get/Set RAM destination mode. One of ‘frequency’, ‘phase’, ‘amplitude’, ‘polar’.</p>
+<p>The destination is staged locally and only applied to the device as
+part of the RAM firmware image.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.enable">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">enable</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.enable" title="Link to this definition"></a></dt>
+<dd><p>Get/Set RAM enable.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.file_load">
+<span class="sig-name descname"><span class="pre">file_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.file_load" title="Link to this definition"></a></dt>
+<dd><p>Load a RAM firmware image from a binary file.</p>
+<p>The RAM configuration is parsed from the image and applied.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>file (Path): Path to the RAM firmware image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.firmware_load">
+<span class="sig-name descname"><span class="pre">firmware_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">load_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.firmware_load" title="Link to this definition"></a></dt>
+<dd><p>Load firmware data into RAM FW interface.</p>
+<p>The device rejects RAM writes while RAM playback is enabled, so
+RAM has to be disabled (<code class="docutils literal notranslate"><span class="pre">enable</span> <span class="pre">=</span> <span class="pre">0</span></code>) before loading new data.</p>
+<dl>
+<dt>Args:</dt><dd><p>data (bytes): RAM firmware image.
+load_config (bool): Whether to parse the RAM profile</p>
+<blockquote>
+<div><p>configuration from the firmware image and apply it. If
+False, the image is loaded as-is without applying any
+configuration.</p>
+</div></blockquote>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.frequency">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">frequency</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.frequency" title="Link to this definition"></a></dt>
+<dd><p>Get/Set frequency of the signal when in RAM mode.</p>
+<p>The value reflects content of the FTW register, so it is only effective
+when the RAM destination is NOT set to ‘frequency’.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.frequency_load">
+<span class="sig-name descname"><span class="pre">frequency_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.frequency_load" title="Link to this definition"></a></dt>
+<dd><p>Load frequency numpy array (in Hz) into RAM.</p>
+<dl>
+<dt>Args:</dt><dd><p>frequency_np (numpy.ndarray): Frequency values in Hz.
+filename (Path): Optional file path to save the RAM firmware</p>
+<blockquote>
+<div><p>image to.</p>
+</div></blockquote>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.mode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.mode" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>RAM Control Operating Mode Enumeration.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.mode.BIDIRECTIONAL">
+<span class="sig-name descname"><span class="pre">BIDIRECTIONAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.mode.BIDIRECTIONAL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.mode.BIDIRECTIONAL_CONTINUOUS">
+<span class="sig-name descname"><span class="pre">BIDIRECTIONAL_CONTINUOUS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.mode.BIDIRECTIONAL_CONTINUOUS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.mode.DIRECT_SWITCH">
+<span class="sig-name descname"><span class="pre">DIRECT_SWITCH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.mode.DIRECT_SWITCH" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.mode.RAMP_UP">
+<span class="sig-name descname"><span class="pre">RAMP_UP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.mode.RAMP_UP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.mode.RAMP_UP_CONTINUOUS">
+<span class="sig-name descname"><span class="pre">RAMP_UP_CONTINUOUS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.mode.RAMP_UP_CONTINUOUS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.phase">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">phase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.phase" title="Link to this definition"></a></dt>
+<dd><p>Get/Set phase of the signal in radians when in RAM mode.</p>
+<p>The value reflects content of the POW register, so it is only effective
+when the RAM destination is NOT set to phase or polar.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.phase_deg_load">
+<span class="sig-name descname"><span class="pre">phase_deg_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phase_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.phase_deg_load" title="Link to this definition"></a></dt>
+<dd><p>Load phase numpy array (in degrees) into RAM.</p>
+<dl>
+<dt>Args:</dt><dd><p>phase_np (numpy.ndarray): Phase values in degrees.
+filename (Path): Optional file path to save the RAM firmware</p>
+<blockquote>
+<div><p>image to.</p>
+</div></blockquote>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.phase_rad_load">
+<span class="sig-name descname"><span class="pre">phase_rad_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phase_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.phase_rad_load" title="Link to this definition"></a></dt>
+<dd><p>Load phase numpy array (in radians) into RAM.</p>
+<dl>
+<dt>Args:</dt><dd><p>phase_np (numpy.ndarray): Phase values in radians.
+filename (Path): Optional file path to save the RAM firmware</p>
+<blockquote>
+<div><p>image to.</p>
+</div></blockquote>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.polar_load">
+<span class="sig-name descname"><span class="pre">polar_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">complex_np</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.polar_load" title="Link to this definition"></a></dt>
+<dd><p>Load numpy array of complex numbers into RAM using polar coordinates.</p>
+<p>Element magnitudes are amplitudes in mA, clamped to the DAC full
+scale output current, see <code class="docutils literal notranslate"><span class="pre">dac_full_scale_current</span></code>.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
+<dt>complex_np (numpy.ndarray): Complex values, whose magnitude is</dt><dd><p>the amplitude in mA and whose angle is the phase in
+radians.</p>
+</dd>
+<dt>filename (Path): Optional file path to save the RAM firmware</dt><dd><p>image to.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.profile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910" title="adi.ad9910.ad9910"><span class="pre">ad9910</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.profile" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>RAM Profile Class.</p>
+<p>RAM profile settings are staged locally and only applied to the
+device as part of the RAM firmware image, see
+<a class="reference internal" href="#adi.ad9910.ad9910.ram_control.config_load" title="adi.ad9910.ad9910.ram_control.config_load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ad9910.ram_control.config_load()</span></code></a>.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.profile.address_range">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">address_range</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.profile.address_range" title="Link to this definition"></a></dt>
+<dd><p>Get/Set RAM profile address range.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.profile.from_word">
+<span class="sig-name descname"><span class="pre">from_word</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">word</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.profile.from_word" title="Link to this definition"></a></dt>
+<dd><p>Unpack the profile settings from its 64-bit register value.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.profile.no_dwell_high">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">no_dwell_high</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.profile.no_dwell_high" title="Link to this definition"></a></dt>
+<dd><p>Get/Set RAM profile no-dwell-high behavior.</p>
+<p>When set, the RAM playback returns to the start address instead
+of holding the last word at the end of the address range.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.profile.operating_mode">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">operating_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#adi.ad9910.ad9910.ram_control.mode" title="adi.ad9910.ad9910.ram_control.mode"><span class="pre">mode</span></a></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.profile.operating_mode" title="Link to this definition"></a></dt>
+<dd><p>Get/Set RAM profile operating mode.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.profile.rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.profile.rate" title="Link to this definition"></a></dt>
+<dd><p>Get/Set RAM profile sampling frequency in Hz.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.profile.to_word">
+<span class="sig-name descname"><span class="pre">to_word</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.profile.to_word" title="Link to this definition"></a></dt>
+<dd><p>Pack the profile settings into its 64-bit register value.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.profile.zero_crossing">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">zero_crossing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.profile.zero_crossing" title="Link to this definition"></a></dt>
+<dd><p>Get/Set RAM profile zero-crossing behavior.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.profile_control">
+<span class="sig-name descname"><span class="pre">profile_control</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">continuous</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.profile_control" title="Link to this definition"></a></dt>
+<dd><p>Configure the RAM Internal Profile Control.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
+<dt>profile (int): RAM Internal Profile Control target. 0 means</dt><dd><p>that internal profile control is disabled and the RAM mode
+is controlled by the selected profile mode.</p>
+</dd>
+<dt>continuous (bool): Whether to enable continuous mode for the</dt><dd><p>selected profile.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.ram_control.rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rate</span></span><a class="headerlink" href="#adi.ad9910.ad9910.ram_control.rate" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the RAM playback rate of the active profile in Hz.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">reg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.reg" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>AD9910 Register Enumeration.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.ASF">
+<span class="sig-name descname"><span class="pre">ASF</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.ASF" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.AUX_DAC">
+<span class="sig-name descname"><span class="pre">AUX_DAC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.AUX_DAC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.CFR1">
+<span class="sig-name descname"><span class="pre">CFR1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.CFR1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.CFR2">
+<span class="sig-name descname"><span class="pre">CFR2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.CFR2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.CFR3">
+<span class="sig-name descname"><span class="pre">CFR3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.CFR3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.DRG_LIMIT">
+<span class="sig-name descname"><span class="pre">DRG_LIMIT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.DRG_LIMIT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.DRG_RATE">
+<span class="sig-name descname"><span class="pre">DRG_RATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">13</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.DRG_RATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.DRG_STEP">
+<span class="sig-name descname"><span class="pre">DRG_STEP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.DRG_STEP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.FTW">
+<span class="sig-name descname"><span class="pre">FTW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.FTW" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.IO_UPDATE_RATE">
+<span class="sig-name descname"><span class="pre">IO_UPDATE_RATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.IO_UPDATE_RATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.MULTICHIP_SYNC">
+<span class="sig-name descname"><span class="pre">MULTICHIP_SYNC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.MULTICHIP_SYNC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.POW">
+<span class="sig-name descname"><span class="pre">POW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.POW" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.PROFILE0">
+<span class="sig-name descname"><span class="pre">PROFILE0</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.PROFILE0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.PROFILE1">
+<span class="sig-name descname"><span class="pre">PROFILE1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.PROFILE1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.PROFILE2">
+<span class="sig-name descname"><span class="pre">PROFILE2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">16</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.PROFILE2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.PROFILE3">
+<span class="sig-name descname"><span class="pre">PROFILE3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">17</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.PROFILE3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.PROFILE4">
+<span class="sig-name descname"><span class="pre">PROFILE4</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">18</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.PROFILE4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.PROFILE5">
+<span class="sig-name descname"><span class="pre">PROFILE5</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">19</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.PROFILE5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.PROFILE6">
+<span class="sig-name descname"><span class="pre">PROFILE6</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.PROFILE6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg.PROFILE7">
+<span class="sig-name descname"><span class="pre">PROFILE7</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">21</span></span><a class="headerlink" href="#adi.ad9910.ad9910.reg.PROFILE7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg_read">
+<span class="sig-name descname"><span class="pre">reg_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910.reg" title="adi.ad9910.ad9910.reg"><span class="pre">reg</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.reg_read" title="Link to this definition"></a></dt>
+<dd><p>Direct Register Read Access via debugfs.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>reg (ad9910.reg): Register to read.</p>
+</dd>
+<dt>Returns:</dt><dd><p>int: Register value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.reg_write">
+<span class="sig-name descname"><span class="pre">reg_write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910.reg" title="adi.ad9910.ad9910.reg"><span class="pre">reg</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.reg_write" title="Link to this definition"></a></dt>
+<dd><p>Direct Register Write Access via debugfs.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>reg (ad9910.reg): Register to write.
+value (int): Value to write to the register.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.scan_index">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scan_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.scan_index" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>AD9910 Parallel Port Scan Element Enumeration.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.scan_index.AMP">
+<span class="sig-name descname"><span class="pre">AMP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#adi.ad9910.ad9910.scan_index.AMP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.scan_index.FREQ">
+<span class="sig-name descname"><span class="pre">FREQ</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#adi.ad9910.ad9910.scan_index.FREQ" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.scan_index.PHASE">
+<span class="sig-name descname"><span class="pre">PHASE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#adi.ad9910.ad9910.scan_index.PHASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.scan_index.POLAR_AMP">
+<span class="sig-name descname"><span class="pre">POLAR_AMP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#adi.ad9910.ad9910.scan_index.POLAR_AMP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.scan_index.POLAR_PHASE">
+<span class="sig-name descname"><span class="pre">POLAR_PHASE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#adi.ad9910.ad9910.scan_index.POLAR_PHASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">single_tone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910" title="adi.ad9910.ad9910"><span class="pre">ad9910</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Single Tone Channel Class.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.amplitude">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amplitude</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.amplitude" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the amplitude of the currently selected profile in mA.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.frequency">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">frequency</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.frequency" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the frequency of currently selected single tone profile in Hz.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.phase">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">phase</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.phase" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the phase of currently selected single tone profile in radians.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.profile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910" title="adi.ad9910.ad9910"><span class="pre">ad9910</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#adi.ad9910.ad9910.channel" title="adi.ad9910.ad9910.channel"><span class="pre">channel</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.profile" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Single Tone Profile Class.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.profile.amplitude">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amplitude</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.profile.amplitude" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the amplitude of single tone profile in mA.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.profile.enable">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">enable</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.profile.enable" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the enable state of this single tone profile.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.profile.frequency">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">frequency</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.profile.frequency" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the frequency of single tone profile in Hz.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.profile.phase">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">phase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.profile.phase" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the phase of single tone profile in radians.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.profile.raw">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.profile.raw" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the raw amplitude scale factor (ASF) code [0, 16383].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.profile.scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.profile.scale" title="Link to this definition"></a></dt>
+<dd><p>Get the amplitude scale of the DAC in mA per LSB.</p>
+<p>This attribute is shared by all amplitude channels and derives
+from the full scale output current of the DAC.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.raw">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.raw" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the raw ASF code of the currently selected profile.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.single_tone.scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scale</span></span><a class="headerlink" href="#adi.ad9910.ad9910.single_tone.scale" title="Link to this definition"></a></dt>
+<dd><p>Get the amplitude scale in mA per LSB.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adi.ad9910.ad9910.sysclk_frequency">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sysclk_frequency</span></span><a class="headerlink" href="#adi.ad9910.ad9910.sysclk_frequency" title="Link to this definition"></a></dt>
+<dd><p>Get/Set the system clock frequency in Hz.</p>
+<p>This property can be set as a multiple of the input reference clock
+frequency if the PLL is enabled in the device-tree, otherwise it can
+only be used to bypass (default) or not the input reference divider.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="../adi.ad9739a/" title="Previous document (Alt+Shift+LeftArrow)" class="prev">ad9739a</a>
+    <a href="../adi.ada4355/" title="Next document (Alt+Shift+RightArrow)" class="next">ada4355</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2019-2026, Analog Devices, Inc
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>
