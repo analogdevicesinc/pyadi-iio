@@ -1,0 +1,3 @@
+# Auto-add 'llm review' label to all new PRs
+llm review:
+  - '*'
