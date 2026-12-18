@@ -58,3 +58,63 @@ def test_drivers(board):
 
     for driver_found in drivers_found:
         print(f"Driver found on the board: {driver_found}")
+
+
+def _jesd_status_from_libiio(ctx):
+    """Return {name: {"enabled": ..., "Link status": ...}} if libiio exposes JESD link status.
+
+    The ADI JESD204 link layers normally live in sysfs rather than IIO, so this
+    usually returns None and the caller falls back to the pyadi-iio jesd class.
+    """
+    found = {}
+    for dev in ctx.devices:
+        name = str(dev.name)
+        if "jesd" not in name or "tpl" in name:
+            continue
+        for attr in ("status", "link_status"):
+            if attr in dev.attrs:
+                text = dev.attrs[attr].value
+                found[name] = _decode_jesd_status(text)
+                break
+    return found or None
+
+
+def _decode_jesd_status(text):
+    status = {}
+    for line in text.replace(",", "\n").split("\n"):
+        if ":" in line:
+            key, value = line.split(":", 1)
+            status[key.strip().replace("/", "")] = value.strip()
+        if "Link is" in line:
+            status["enabled"] = line.split(" ")[-1].strip()
+    return status
+
+
+def test_jesd_links_in_data_mode(board):
+    import iio
+
+    ssh = board.get_driver("SSHDriver")
+    ctx = iio.Context(f"ip:{ssh.address}")
+
+    statuses = _jesd_status_from_libiio(ctx)
+    if statuses is None:
+        from adi import jesd
+
+        assert jesd is not None, "pyadi-iio jesd support is unavailable (paramiko missing?)"
+        service = ssh.networkservice
+        link = jesd(
+            ssh.address,
+            username=getattr(service, "username", None) or "root",
+            password=getattr(service, "password", None) or "analog",
+        )
+        statuses = link.get_all_statuses()
+
+    assert statuses, "No JESD204 links found on the board"
+
+    enabled = {n: s for n, s in statuses.items() if s.get("enabled") == "enabled"}
+    assert enabled, f"No JESD204 link is enabled: {statuses}"
+
+    not_data = {n: s.get("Link status") for n, s in enabled.items() if s.get("Link status") != "DATA"}
+    for name, st in enabled.items():
+        print(f"JESD link {name}: {st.get('Link status')}")
+    assert not not_data, f"JESD links not in DATA mode: {not_data}"
