@@ -161,13 +161,78 @@ def test_ada4356_quad_tdd_channel(iio_uri, channel, attr, vals):
 @pytest.mark.iio_hardware(hardware)
 @pytest.mark.parametrize("channel", range(5))
 @pytest.mark.parametrize(
-    "attr, vals", [("on_ms", [0.0012, 0.0008]), ("off_ms", [0.002, 0.0016])],
+    "attr, vals",
+    [("on_ms", [0.0012, 0.0008]), ("off_ms", [0.002, 0.0016])],
 )
 def test_ada4356_quad_tdd_channel_ms(iio_uri, channel, attr, vals):
     dev = adi.ada4356_quad(uri=iio_uri)
     for val in vals:
         setattr(dev.tdd.channel[channel], attr, val)
         assert getattr(dev.tdd.channel[channel], attr) == pytest.approx(val, rel=1e-3)
+
+
+#########################################
+# Read only: OUT4..OUT7 clock the ADCs, so a test never switches an output.
+@pytest.mark.iio_hardware(hardware)
+@pytest.mark.parametrize("output", range(8))
+def test_ada4356_quad_ad9517_output(iio_uri, output):
+    dev = adi.ada4356_quad(uri=iio_uri)
+    assert getattr(dev.ad9517, f"altvoltage{output}_frequency") > 0
+    assert getattr(dev.ad9517, f"altvoltage{output}_raw") in (0, 1)
+
+
+#########################################
+@pytest.mark.iio_hardware(hardware)
+def test_ada4356_quad_ad9517_adc_clocks(iio_uri):
+    dev = adi.ada4356_quad(uri=iio_uri)
+    for output in range(4, 8):
+        assert getattr(dev.ad9517, f"altvoltage{output}_raw") == 1
+        assert getattr(dev.ad9517, f"altvoltage{output}_frequency") == (
+            dev.sampling_frequency
+        )
+
+
+#########################################
+def test_ada4356_quad_ad9517_delay_estimate():
+    assert adi.ad9517.delay_estimate_ps(0x39, 0) == adi.ad9517.DELAY_OFFSET_PS
+    assert adi.ad9517.delay_estimate_ps(0x39, 63) == pytest.approx(3117.2)
+
+
+#########################################
+# Rejected before any register is written.
+@pytest.mark.iio_hardware(hardware)
+@pytest.mark.parametrize(
+    "method, args",
+    [
+        ("set_clock_delay", ("E", 0)),
+        ("set_clock_delay", ("A", -1)),
+        ("set_clock_delay", ("A", 0, 0x40)),
+        ("set_clock_delay", ("A", 47)),
+        ("set_clock_phase", ("AC", 0)),
+        ("set_clock_phase", ("AB", 16)),
+    ],
+)
+def test_ada4356_quad_clock_invalid(iio_uri, method, args):
+    dev = adi.ada4356_quad(uri=iio_uri)
+    with pytest.raises(ValueError):
+        getattr(dev, method)(*args)
+
+
+#########################################
+@pytest.mark.iio_hardware(hardware)
+@pytest.mark.parametrize(
+    "method, args",
+    [
+        ("set_output_delay", (3, 0, 0x39)),
+        ("set_output_delay", (4, 48, 0x39)),
+        ("set_divider_phase", (1, 0)),
+        ("set_divider_phase", (2, -1)),
+    ],
+)
+def test_ada4356_quad_ad9517_invalid(iio_uri, method, args):
+    dev = adi.ada4356_quad(uri=iio_uri)
+    with pytest.raises(ValueError):
+        getattr(dev.ad9517, method)(*args)
 
 
 #########################################

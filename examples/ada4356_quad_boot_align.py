@@ -30,11 +30,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import adi
-from adi.ada4356_quad import (
-    AD9517_DELAY_SAFE_PS,
-    CHANNEL_LABELS,
-    ad9517_delay_estimate_ps,
-)
+from adi.ad9517 import ad9517
+from adi.ada4356_quad import AD9517_DELAY_SAFE_PS, CHANNEL_LABELS
 
 TDD_CLOCK_HZ = 125_000_000
 FULL_SCALE = 8192.0
@@ -117,7 +114,10 @@ def averaged(dev, tone, n):
 
 def max_fraction():
     f = 0
-    while f < 47 and ad9517_delay_estimate_ps(RAMP, f + 1) <= AD9517_DELAY_SAFE_PS:
+    while (
+        f < ad9517.MAX_FRACTION
+        and ad9517.delay_estimate_ps(RAMP, f + 1) <= AD9517_DELAY_SAFE_PS
+    ):
         f += 1
     return f
 
@@ -220,9 +220,9 @@ def quality(x, f0, fs):
 
     worst = max(spur, harm.max() if harm.size else 0.0)
     sfdr = 20 * np.log10(a1 / worst) if worst > 0 else np.inf
-    thd = 10 * np.log10(np.sum(harm ** 2) / a1 ** 2) if harm.size else -np.inf
+    thd = 10 * np.log10(np.sum(harm**2) / a1**2) if harm.size else -np.inf
     snr_fs = 20 * np.log10((FULL_SCALE / np.sqrt(2)) / noise_rms)
-    sinad = 10 * np.log10((a1 ** 2 / 2) / (noise_rms ** 2 + np.sum(harm ** 2) / 2))
+    sinad = 10 * np.log10((a1**2 / 2) / (noise_rms**2 + np.sum(harm**2) / 2))
     sinad_fs = sinad + 20 * np.log10(FULL_SCALE / a1)
     enob = (sinad_fs - 1.76) / 6.02
     return (

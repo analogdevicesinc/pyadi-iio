@@ -8,6 +8,7 @@ from threading import Thread
 
 import numpy as np
 
+from adi.ad9517 import ad9517
 from adi.ada4355 import ada4355
 from adi.ada4356_align import ALIGN_GUARD, CHANNEL_LABELS, _ada4356_alignment
 from adi.context_manager import context_manager
@@ -58,28 +59,13 @@ class _ada4356_ch_d(ada4355):
 
 _CHANNEL_CLASSES = [_ada4356_ch_a, _ada4356_ch_b, _ada4356_ch_c, _ada4356_ch_d]
 
-# Written via debugfs; SDO readback is broken (0xFF), so state is what we last wrote.
-AD9517_DEVICE = "ad9517-4"
-# OUT4..7 = ADC A..D (A and D confirmed on hardware).
-_AD9517_OUT_INDEX = {"A": 0, "B": 1, "C": 2, "D": 3}
-_AD9517_DELAY_BYPASS = 0xA0  # + 3 * index; ramp at +1, fraction at +2
-# Divider 2 -> OUT4/5 (A+B), divider 3 -> OUT6/7 (C+D).
-_AD9517_PHASE_REG = {"AB": 0x19A, "CD": 0x19F}
-_AD9517_SOFT_SYNC = 0x230
+# AD9517-4 output and divider per ADC (A and D confirmed on hardware).
+_AD9517_OUTPUT = {"A": 4, "B": 5, "C": 6, "D": 7}
+_AD9517_DIVIDER = {"AB": 2, "CD": 3}
 AD9517_DEFAULT_RAMP = 0x39  # the only ramp characterised: 0.040-0.043 ns/LSB
-AD9517_MAX_FRACTION = 47
 # Fractions 44 and 47 at ramp 0x39 froze the board; do not raise the cap
 # without measuring above fraction 41.
 AD9517_DELAY_SAFE_PS = 2200
-AD9517_DELAY_OFFSET_PS = 460  # datasheet; measured 380-410 ps
-
-
-def ad9517_delay_estimate_ps(ramp, fraction):
-    """Fine-delay estimate for an AD9517 output, from the datasheet formula."""
-    caps = 4 - bin((ramp >> 3) & 0x7).count("1")
-    iramp_ua = 200 * ((ramp & 0x7) + 1)
-    range_ps = 265720 * (caps + 3) / iramp_ua
-    return range_ps * fraction / 63 + AD9517_DELAY_OFFSET_PS
 
 
 class ada4356_quad(_ada4356_alignment):
@@ -108,6 +94,7 @@ class ada4356_quad(_ada4356_alignment):
         self.channels = [self.ch_a, self.ch_b, self.ch_c, self.ch_d]
 
         self.tdd = _tddn_quad(uri=uri)
+        self.ad9517 = ad9517(uri=uri)
 
         self._align_delays = None
         self._align_frac = None
@@ -299,18 +286,12 @@ class ada4356_quad(_ada4356_alignment):
     # Moves the analog sampling instant and that ADC's FPGA capture clock together.
     # A constant shift may also pin the per-boot whole-sample draw (untested).
 
-    def _ad9517(self):
-        dev = self.ch_a._ctx.find_device(AD9517_DEVICE)
-        if dev is None:
-            raise RuntimeError(f"{AD9517_DEVICE} not found in context")
-        return dev
-
-    def _ad9517_write(self, reg, val):
-        self._ad9517().reg_write(reg, val)
-
     @property
     def clock_delay(self):
         """Fine delay last written per channel by this object (None = never written).
+
+        The board cannot read the AD9517-4 back (SDO is not driven), so this is
+        the state this object wrote, not a readback.
 
         Each entry is {'enabled', 'ramp', 'fraction', 'estimate_ps'}. A reboot
         restores the firmware state: all bypassed.
@@ -327,18 +308,12 @@ class ada4356_quad(_ada4356_alignment):
         'd vs A' goes down.
         """
         label = channel.upper()
-        if label not in _AD9517_OUT_INDEX:
+        if label not in _AD9517_OUTPUT:
             raise ValueError(
                 f"channel must be one of {CHANNEL_LABELS}, got {channel!r}"
             )
         fraction, ramp = int(fraction), int(ramp)
-        if not 0 <= ramp <= 0x3F:
-            raise ValueError(f"ramp must be 0..0x3F, got {ramp:#x}")
-        if not 0 <= fraction <= AD9517_MAX_FRACTION:
-            raise ValueError(
-                f"fraction must be 0..{AD9517_MAX_FRACTION}, got {fraction}"
-            )
-        est = ad9517_delay_estimate_ps(ramp, fraction)
+        est = ad9517.delay_estimate_ps(ramp, fraction)
         if est > AD9517_DELAY_SAFE_PS:
             raise ValueError(
                 f"ramp {ramp:#04x} fraction {fraction} ~{est:.0f} ps exceeds the "
@@ -346,13 +321,7 @@ class ada4356_quad(_ada4356_alignment):
             )
 
         enable = bool(fraction) if enable is None else bool(enable)
-        base = _AD9517_DELAY_BYPASS + 3 * _AD9517_OUT_INDEX[label]
-        # Bypass first, so no intermediate ramp/fraction pair can exceed the cap.
-        self._ad9517_write(base, 1)
-        self._ad9517_write(base + 1, ramp)
-        self._ad9517_write(base + 2, fraction)
-        if enable:
-            self._ad9517_write(base, 0)
+        self.ad9517.set_output_delay(_AD9517_OUTPUT[label], fraction, ramp, enable)
 
         self._clk_delay[label] = {
             "enabled": enable,
@@ -375,20 +344,16 @@ class ada4356_quad(_ada4356_alignment):
         afterwards.
         """
         pair = pair.upper()
-        if pair not in _AD9517_PHASE_REG:
+        if pair not in _AD9517_DIVIDER:
             raise ValueError(f"pair must be 'AB' or 'CD', got {pair!r}")
-        offset = int(offset)
-        if not 0 <= offset <= 15:
-            raise ValueError(f"offset must be 0..15, got {offset}")
-        # .2 stage is bypassed by the firmware, so its PO[7:4] stays 0.
-        self._ad9517_write(_AD9517_PHASE_REG[pair], offset)
+        # .2 stage is bypassed by the firmware, so clearing its phase is harmless.
+        self.ad9517.set_divider_phase(_AD9517_DIVIDER[pair], offset)
         if sync:
             self.clock_sync()
 
     def clock_sync(self):
         """AD9517 soft sync: realigns every divider, briefly stopping all ADC clocks."""
-        self._ad9517_write(_AD9517_SOFT_SYNC, 1)
-        self._ad9517_write(_AD9517_SOFT_SYNC, 0)
+        self.ad9517.soft_sync()
         self._reset_alignment()
 
     # ------------------------------------------------------------------

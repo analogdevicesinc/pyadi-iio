@@ -67,6 +67,7 @@ Supported Devices
    adi.ad937x
    adi.ad9434
    adi.ad9467
+   adi.ad9517
    adi.ad9625
    adi.ad9680
    adi.ad9739a
