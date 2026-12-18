@@ -40,11 +40,8 @@ def _tone_phase(x, f_hz, fs):
 def _frac_shift(x, samples):
     """Delay x by a fractional number of samples; negative advances it.
 
-    Windowed-sinc interpolation, deliberately not the FFT phase-ramp trick: the
-    buffer holds a non-integer number of cycles, so the FFT's implied wrap is a
-    step discontinuity and shifting it rings at ~180 codes against ~6 codes of
-    noise.  This is local instead, so the damage is confined to _FRAC_TAPS // 2
-    samples at each end, which the guard region absorbs.
+    Windowed-sinc FIR rather than an FFT phase ramp, which rings at the buffer
+    edges; the edge damage stays inside the guard region.
 
     parameters:
         x: type=numpy.array
@@ -126,10 +123,15 @@ class _ada4356_alignment:
             return [np.asarray(x)[edge : edge + n] for x in data]
 
         base = min(self._align_delays)
-        frac = self._align_frac or [0.0] * len(data)
+        if self._align_frac is None:
+            # Whole-sample shift only: keep the raw integer data.
+            return [
+                np.asarray(x)[(d - base) + edge : (d - base) + edge + n]
+                for x, d in zip(data, self._align_delays)
+            ]
 
         out = []
-        for x, d, fr in zip(data, self._align_delays, frac):
+        for x, d, fr in zip(data, self._align_delays, self._align_frac):
             x = np.asarray(x, dtype=np.float64)
             if fr:
                 x = _frac_shift(x, -fr)
@@ -147,10 +149,7 @@ class _ada4356_alignment:
     def set_alignment(self, offsets, frac=None):
         """Apply a previously measured alignment without re-measuring.
 
-        Exists so a calibration taken under one set of conditions can be checked
-        against a capture taken under another -- a different tone, say.  Verifying
-        with the same tone the correction was fitted to cannot fail, so it proves
-        very little on its own.
+        Lets a calibration be checked against a capture with a different tone.
 
         parameters:
             offsets: type=list[int]
@@ -185,23 +184,11 @@ class _ada4356_alignment:
     def calibrate_alignment(self, tone_hz, subsample=True):
         """Lock the four channels onto a common sample index, for this boot.
 
-        Needs the same tone on all four inputs; J11 already feeds all of them.
-
-        The FPGA re-draws each channel's BUFR /4 divider phase every time it is
-        configured, so B/C/D come up a whole number of samples behind A and the
-        draw is different on every boot.  TDD only lines the DMA starts up to
-        one adc_clk period, so it cannot see this, and re-pulsing the shared
-        SERDES reset was measured to leave 8.8-16.8 ns of spread.  Measuring the
-        draw once and shifting the buffers is deterministic instead.
-
-        With subsample=True the fixed analog delay is taken out as well, by
-        interpolating the buffer (the windowed-sinc FIR in _frac_shift()).  That
-        also makes the result independent of how the measured delay splits into
-        integer and fraction, which matters when a channel lands near a half
-        sample: at 4.54k/200R channel C sits at +0.49, so integer-only rounding
-        can flip between boots and swing the corrected skew by a whole 8 ns
-        sample.  Pass subsample=False to shift by whole samples only, leaving the
-        data untouched by any filtering.
+        Needs the same tone on all four inputs. The FPGA comes up with a
+        different whole-sample offset per channel on every boot; this measures
+        it once and rx() removes it. With subsample=True the fractional delay is
+        interpolated out as well (_frac_shift()), so a channel near half a sample
+        cannot round differently between boots.
 
         Call this once per boot, after the TDD is enabled and the tone is
         applied.
@@ -262,7 +249,6 @@ class _ada4356_alignment:
 
         self._align_delays = offsets
         self._align_frac = residual if subsample else None
-        self._push_buffer_size()
 
         if not subsample and max(abs(r) for r in residual) > 0.4:
             # Integer rounding near half a sample can flip between boots: 8 ns.

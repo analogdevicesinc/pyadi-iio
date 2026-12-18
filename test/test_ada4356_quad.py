@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 
 import adi
@@ -52,6 +53,24 @@ def test_ada4356_quad_rx_buffer_size(iio_uri, size):
     dev.set_alignment([0, 1, 2, 3])
     assert dev.rx_buffer_size == size
     assert [ch.rx_buffer_size for ch in dev.channels] == [size + ALIGN_GUARD] * 4
+
+
+#########################################
+# Synthetic buffers: no capture needed.
+@pytest.mark.iio_hardware(hardware)
+def test_ada4356_quad_apply_alignment_dtype(iio_uri):
+    dev = adi.ada4356_quad(uri=iio_uri)
+    dev.rx_buffer_size = 1024
+    data = [np.arange(1024 + ALIGN_GUARD, dtype=np.int16) for _ in range(4)]
+
+    dev.set_alignment([0, 1, 2, 3])
+    out = dev.apply_alignment(data)
+    assert all(x.dtype == np.int16 and len(x) == 1024 for x in out)
+    assert out[1][0] - out[0][0] == 1
+
+    dev.set_alignment([0, 1, 2, 3], frac=[0, 0.3, 0.3, 0.3])
+    out = dev.apply_alignment(data)
+    assert all(x.dtype == np.float64 and len(x) == 1024 for x in out)
 
 
 #########################################
@@ -169,6 +188,17 @@ def test_ada4356_quad_tdd_channel_ms(iio_uri, channel, attr, vals):
     for val in vals:
         setattr(dev.tdd.channel[channel], attr, val)
         assert getattr(dev.tdd.channel[channel], attr) == pytest.approx(val, rel=1e-3)
+
+
+#########################################
+@pytest.mark.iio_hardware(hardware)
+def test_ada4356_quad_shared_context(iio_uri):
+    with adi.ada4356_quad(uri=iio_uri) as dev:
+        assert dev.ctx is not None
+        for sub in [*dev.channels, dev.tdd, dev.ad9517]:
+            assert sub.ctx is dev.ctx
+    assert dev.ctx is None
+    assert all(ch.ctx is None for ch in dev.channels)
 
 
 #########################################

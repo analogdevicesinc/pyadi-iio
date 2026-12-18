@@ -929,6 +929,7 @@ ada4356_quad:
   - ad9517-4
   - pyadi_iio_class_support:
       - ada4356_quad
+      - ad9517
   - emulate:
       - filename: ada4356_quad.xml
       - data_devices:

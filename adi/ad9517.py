@@ -2,6 +2,8 @@
 #
 # SPDX short identifier: ADIBSD
 
+import iio
+
 from adi.attribute import attribute
 from adi.context_manager import context_manager
 
@@ -14,8 +16,8 @@ class ad9517(context_manager, attribute):
     written through debugfs.
 
     parameters:
-        uri: type=string
-            URI of IIO context with the AD9517-4.
+        uri: type=string|iio.Context
+            URI of IIO context with the AD9517-4, or the context.
 
     Raises:
         Exception: If the AD9517-4 device is not found in the IIO context.
@@ -31,6 +33,8 @@ class ad9517(context_manager, attribute):
     _SOFT_SYNC_REG = 0x230
 
     def __init__(self, uri=""):
+        if isinstance(uri, iio.Context):
+            self._ctx = uri
         context_manager.__init__(self, uri, self._device_name)
         self._ctrl = self._ctx.find_device(self._device_name)
         if not self._ctrl:
