@@ -8,9 +8,9 @@ from threading import Thread
 
 import numpy as np
 
+from adi._ada4356_align import ALIGN_GUARD, CHANNEL_LABELS, _ada4356_alignment
 from adi.ad9517 import ad9517
 from adi.ada4355 import ada4355
-from adi.ada4356_align import ALIGN_GUARD, CHANNEL_LABELS, _ada4356_alignment
 from adi.context_manager import context_manager
 from adi.tddn import tddn
 

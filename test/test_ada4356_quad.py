@@ -1,7 +1,7 @@
 import pytest
 
 import adi
-from adi.ada4356_align import ALIGN_GUARD
+from adi._ada4356_align import ALIGN_GUARD
 
 hardware = "ada4356_quad"
 classname = "adi.ada4356_quad"
