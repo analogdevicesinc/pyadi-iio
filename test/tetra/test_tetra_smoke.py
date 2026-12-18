@@ -1,4 +1,24 @@
+import pathlib
+
 import pytest
+
+# The hw-test template uploads everything in boot_logs/ to Prism and as an artifact.
+BOOT_LOGS = pathlib.Path(__file__).parent / "boot_logs"
+
+
+def capture_dmesg(board, name):
+    """Save the board's kernel log to boot_logs/<name>.log; never fails the test."""
+    try:
+        shell = board.get_driver("ADIShellDriver")
+        ssh = board.get_driver("SSHDriver")
+        ssh.address = str(shell.get_ip_addresses("eth0")[0].ip)
+        output = "\n".join(ssh.run_check("dmesg --color=never"))
+        BOOT_LOGS.mkdir(parents=True, exist_ok=True)
+        (BOOT_LOGS / f"{name}.log").write_text(output + "\n")
+        return output
+    except Exception as exc:  # logging must not mask the real result
+        print(f"Could not capture dmesg ({name}): {exc}")
+        return ""
 
 @pytest.fixture(scope="module")
 def board(strategy, target):
@@ -11,8 +31,11 @@ def board(strategy, target):
     stdout = shell.run_check('cat /proc/version')
     print(f"Test result: {stdout}")
 
+    capture_dmesg(target, "dmesg-boot")
+
     yield target
 
+    capture_dmesg(target, "dmesg-final")
     strategy.transition("soft_off")
 
 
@@ -117,4 +140,8 @@ def test_jesd_links_in_data_mode(board):
     not_data = {n: s.get("Link status") for n, s in enabled.items() if s.get("Link status") != "DATA"}
     for name, st in enabled.items():
         print(f"JESD link {name}: {st.get('Link status')}")
+    if not_data:
+        for line in capture_dmesg(board, "dmesg-jesd-failure").splitlines():
+            if "jesd" in line.lower():
+                print(line)
     assert not not_data, f"JESD links not in DATA mode: {not_data}"
