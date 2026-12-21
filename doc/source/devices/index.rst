@@ -85,6 +85,7 @@ Supported Devices
    adi.adf5610
    adi.adf5611
    adi.adg2128
+   adi.adgm3053
    adi.adis16375
    adi.adis16460
    adi.adis16475

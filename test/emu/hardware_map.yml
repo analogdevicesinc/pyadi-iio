@@ -986,3 +986,30 @@ admt4000ard2z:
       - filename: admt4000ard2z.xml
       - data_devices:
           - iio:device1
+
+adgm3053:
+  - dev_adgm3053
+  - pyadi_iio_class_support:
+      - adgm3053
+  - emulate:
+      - filename: adgm3053.xml
+      - data_devices:
+          - iio:device0
+
+adgm1144:
+  - dev_adgm1144
+  - pyadi_iio_class_support:
+      - adgm1144
+  - emulate:
+      - filename: adgm1144.xml
+      - data_devices:
+          - iio:device0
+
+adgm1121:
+  - dev_adgm1121
+  - pyadi_iio_class_support:
+      - adgm1121
+  - emulate:
+      - filename: adgm1121.xml
+      - data_devices:
+          - iio:device0
