@@ -67,11 +67,13 @@ Supported Devices
    adi.ad937x
    adi.ad9434
    adi.ad9467
+   adi.ad9517
    adi.ad9625
    adi.ad9680
    adi.ad9739a
    adi.ada4355
    adi.ada4356_lidar
+   adi.ada4356_quad
    adi.ada4961
    adi.adaq8092
    adi.adar1000

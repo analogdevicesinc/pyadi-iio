@@ -60,10 +60,12 @@ from adi.ad9250 import ad9250
 from adi.ad9265 import ad9265
 from adi.ad9434 import ad9434
 from adi.ad9467 import ad9467
+from adi.ad9517 import ad9517
 from adi.ad9625 import ad9625
 from adi.ad9680 import ad9680
 from adi.ada4355 import ada4355
 from adi.ada4356_lidar import ada4356_lidar
+from adi.ada4356_quad import ada4356_quad
 from adi.ada4961 import ada4961
 from adi.adaq8092 import adaq8092
 from adi.adar1000 import adar1000, adar1000_array
