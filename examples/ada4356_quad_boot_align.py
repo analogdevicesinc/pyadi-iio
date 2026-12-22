@@ -127,6 +127,11 @@ def need_samples(s):
     return (np.round(s) - s) % 1.0
 
 
+def residual(s):
+    """Distance of s from the nearest whole sample, in samples."""
+    return abs(s - np.round(s))
+
+
 def plan(need, insertion, slope_ns, fs, fmax):
     """(fraction, enable) closest to need, given the enable step and the slope."""
     rest_ns = (need - insertion) / fs * 1e9
@@ -160,9 +165,16 @@ def clock_trim(dev, before, args, fs):
 
     settings = {}
     for j, lab in enumerate(labs):
-        st = plan(need_samples(before[j]), mid[j] - before[j], SLOPE_NS, fs, fmax)
-        # Out of reach: take the maximum safe delay.
-        settings[lab] = st or (fmax, True)
+        insertion = mid[j] - before[j]
+        st = plan(need_samples(before[j]), insertion, SLOPE_NS, fs, fmax)
+        if st is None:
+            # Out of reach: the maximum safe delay, unless bypass already sits
+            # closer to a whole sample -- delay only adds, so a channel just
+            # early of a whole sample would be pushed away from it (D at
+            # -0.98 samp went from ~0.15 ns to +2.4 ns, 2026-12-22).
+            at_max = before[j] + insertion + fmax * SLOPE_NS * fs / 1e9
+            st = (fmax, True) if residual(at_max) < residual(before[j]) else (0, False)
+        settings[lab] = st
     set_delays(dev, settings)
     time.sleep(args.settle)
     after, _ = averaged(dev, args.tone, args.captures)
