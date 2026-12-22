@@ -68,6 +68,10 @@ def setup(dev, args):
     # Gain and filter move the group delay: set them first.
     dev.gain_mode = args.gain
     dev.filter_mode = args.filter
+    # A source left off or a divider left on (e.g. from IIO Oscilloscope)
+    # removes or shrinks the tone the alignment measures.
+    dev.source_enable = "on"
+    dev.current_divider = "off"
     dev.rx_buffer_size = args.samples
     tdd = dev.tdd
     tdd.enable = False

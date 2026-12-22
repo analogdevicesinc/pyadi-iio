@@ -11,7 +11,9 @@ labels = ["A", "B", "C", "D"]
 
 #########################################
 @pytest.mark.iio_hardware(hardware)
-@pytest.mark.parametrize("attr", ["gain_mode", "filter_mode"])
+@pytest.mark.parametrize(
+    "attr", ["gain_mode", "filter_mode", "source_enable", "current_divider"]
+)
 def test_ada4356_quad_mode(iio_uri, attr):
     dev = adi.ada4356_quad(uri=iio_uri)
     available = getattr(dev, attr + "_available")
@@ -23,7 +25,9 @@ def test_ada4356_quad_mode(iio_uri, attr):
 
 #########################################
 @pytest.mark.iio_hardware(hardware)
-@pytest.mark.parametrize("attr", ["gain_mode", "filter_mode"])
+@pytest.mark.parametrize(
+    "attr", ["gain_mode", "filter_mode", "source_enable", "current_divider"]
+)
 def test_ada4356_quad_mode_invalid(iio_uri, attr):
     dev = adi.ada4356_quad(uri=iio_uri)
     with pytest.raises(ValueError):
@@ -32,7 +36,9 @@ def test_ada4356_quad_mode_invalid(iio_uri, attr):
 
 #########################################
 @pytest.mark.iio_hardware(hardware)
-@pytest.mark.parametrize("attr", ["gain_mode", "filter_mode"])
+@pytest.mark.parametrize(
+    "attr", ["gain_mode", "filter_mode", "source_enable", "current_divider"]
+)
 def test_ada4356_quad_mode_resets_alignment(iio_uri, attr):
     dev = adi.ada4356_quad(uri=iio_uri)
     dev.set_alignment([0, 1, 2, 3])
@@ -87,7 +93,12 @@ def test_ada4356_quad_channels_match(iio_uri):
     dev = adi.ada4356_quad(uri=iio_uri)
     rates = [float(ch.sampling_frequency) for ch in dev.channels]
     assert rates == [dev.sampling_frequency] * 4
-    for attr in ["gain_mode_available", "filter_mode_available"]:
+    for attr in [
+        "gain_mode_available",
+        "filter_mode_available",
+        "source_enable_available",
+        "current_divider_available",
+    ]:
         ref = getattr(dev, attr)
         for ch in dev.channels:
             assert ch._get_iio_attr_str("voltage0", attr, False).split() == ref

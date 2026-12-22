@@ -245,11 +245,13 @@ class ada4356_quad(context_manager, _ada4356_alignment):
         if value not in available:
             raise ValueError(f"gain_mode must be one of {available}, got {value!r}")
 
+        # Transimpedance moves the front-end delay.  Dropping the calibration
+        # also stops the buffers, which must happen first: the driver refuses
+        # the switch (EBUSY) while a capture buffer is enabled.
+        self._reset_alignment()
+
         for ch in self.channels:
             ch._set_iio_attr("voltage0", "gain_mode", False, value)
-
-        # Transimpedance moves the front-end delay.
-        self._reset_alignment()
 
     @property
     def filter_mode_available(self):
@@ -274,11 +276,76 @@ class ada4356_quad(context_manager, _ada4356_alignment):
         if value not in available:
             raise ValueError(f"filter_mode must be one of {available}, got {value!r}")
 
+        # Group-delay effect not measured, so do not trust the old calibration.
+        # Runs first to stop the buffers, as for gain_mode.
+        self._reset_alignment()
+
         for ch in self.channels:
             ch._set_iio_attr("voltage0", "filter_mode", False, value)
 
-        # Group-delay effect not measured, so do not trust the old calibration.
+    @property
+    def source_enable_available(self):
+        """SRC_EN settings the driver accepts, e.g. ['off', 'on']."""
+        return (
+            self.ch_a._get_iio_attr_str("voltage0", "source_enable_available", False)
+            .strip()
+            .split()
+        )
+
+    @property
+    def source_enable(self):
+        """Per-channel Howland current source, as a dict keyed by A..D."""
+        return {
+            label: ch._get_iio_attr_str("voltage0", "source_enable", False).strip()
+            for label, ch in zip(CHANNEL_LABELS, self.channels)
+        }
+
+    @source_enable.setter
+    def source_enable(self, value):
+        available = self.source_enable_available
+        if value not in available:
+            raise ValueError(f"source_enable must be one of {available}, got {value!r}")
+
+        # With the source off a channel carries no tone; the old calibration
+        # no longer describes the data.  Runs first to stop the buffers, as
+        # for gain_mode.
         self._reset_alignment()
+
+        for ch in self.channels:
+            ch._set_iio_attr("voltage0", "source_enable", False, value)
+
+    @property
+    def current_divider_available(self):
+        """CURR_DIV_EN settings the driver accepts, e.g. ['off', 'on']."""
+        return (
+            self.ch_a._get_iio_attr_str("voltage0", "current_divider_available", False)
+            .strip()
+            .split()
+        )
+
+    @property
+    def current_divider(self):
+        """Per-channel external current divider, as a dict keyed by A..D."""
+        return {
+            label: ch._get_iio_attr_str("voltage0", "current_divider", False).strip()
+            for label, ch in zip(CHANNEL_LABELS, self.channels)
+        }
+
+    @current_divider.setter
+    def current_divider(self, value):
+        available = self.current_divider_available
+        if value not in available:
+            raise ValueError(
+                f"current_divider must be one of {available}, got {value!r}"
+            )
+
+        # The divider sits in the input path; its delay effect is not
+        # measured, so do not trust the old calibration.  Runs first to stop
+        # the buffers, as for gain_mode.
+        self._reset_alignment()
+
+        for ch in self.channels:
+            ch._set_iio_attr("voltage0", "current_divider", False, value)
 
     @property
     def clock_delay(self):
